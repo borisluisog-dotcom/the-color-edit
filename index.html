@@ -202,7 +202,7 @@ main { position: relative; z-index: 1; }
 .apertura__pega { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #1a120d; }
 .apertura__pega::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #140b07; opacity: calc(var(--velo, 0) * .42); pointer-events: none; }
 .apertura__abierta { display: block; }
-.apertura__foto img, .apertura__flor { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0%; animation: fotoEntra 2.2s cubic-bezier(.2, .7, .2, 1) both; }
+.apertura__foto img, .apertura__flor { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 36% 28%; animation: fotoEntra 2.2s cubic-bezier(.2, .7, .2, 1) both; }
 /* flores cerradas al llegar; se abren cuando empieza el recorrido (capullos encima de la foto, misma posición) */
 .apertura__capullos, .apertura__flor { position: absolute; inset: 0; display: block; }
 .apertura__foto.espera .apertura__abierta { visibility: hidden; }
@@ -536,7 +536,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .firma-luz--filo i { background: radial-gradient(50% 50% at 50% 50%, rgba(255, 240, 210, .76) 0%, rgba(255, 230, 190, .5) 34%, rgba(255, 220, 170, .15) 66%, rgba(255, 210, 140, 0) 100%); }
 .firma-luz--halo i { background: radial-gradient(50% 50% at 50% 50%, rgba(255, 251, 242, 1) 0%, rgba(255, 238, 204, .7) 42%, rgba(255, 226, 180, 0) 100%); }
 /* portada y cierre: la máscara se encuadra igual que la foto (cover y mismo punto de anclaje) */
-.apertura__pega > .firma-luz { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: 50% 0%; mask-position: 50% 0%; animation: fotoEntra 2.2s cubic-bezier(.2, .7, .2, 1) both; }
+.apertura__pega > .firma-luz { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: 36% 28%; mask-position: 36% 28%; animation: fotoEntra 2.2s cubic-bezier(.2, .7, .2, 1) both; }
 .cierre__mueve > .firma-luz { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: 48% 40%; mask-position: 48% 40%; }
 @media (min-width: 980px) and (min-aspect-ratio: 5/4) {
   .apertura__pega > .firma-luz { -webkit-mask-position: 100% 30%; mask-position: 100% 30%; }
@@ -552,10 +552,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; animation: oroLuz 1.7s cubic-bezier(.42, .06, .32, 1) both; }
 @keyframes oroLuz { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) { .firma-luz { display: none; } .oro-luz { animation: none; background: none; -webkit-text-fill-color: currentColor; } }
-</style>
-<style id="portada-logo">/* portada: en pantallas verticales se usa la versión alta (logo arriba, la tarjeta no lo tapa) y su máscara de luz */
-.apertura__pega > picture { display: block; width: 100%; height: 100%; }
-@media not all and (min-width: 980px) and (min-aspect-ratio: 5/4) { .apertura__pega > .firma-luz { -webkit-mask-image: url(a/brillo/portada7_v.webp) !important; mask-image: url(a/brillo/portada7_v.webp) !important; } }
 </style>
 </head>
 <body>
@@ -578,14 +574,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 <main id="libro">
 <section class="apertura" id="p0" data-n="0" aria-label="Apertura" data-aria-es="Apertura" data-aria-en="Opening">
-  <div class="apertura__foto"><div class="apertura__pega"><picture><source media="(min-width: 980px) and (min-aspect-ratio: 5/4)" srcset="a/portada7.webp" width="2880" height="1620"><img class="apertura__abierta" src="a/portada7_v.webp" width="906" height="1970" alt="Logo de Adrian Torres Salon en dorado sobre papel, con un mechón de cabello rubio en la esquina" data-alt-en="The Adrian Torres Salon logo in gold on paper, with a lock of blonde hair in the corner" fetchpriority="high" decoding="async"></picture><canvas class="apertura__flor" aria-hidden="true"></canvas></div></div>
+  <div class="apertura__foto"><div class="apertura__pega"><img class="apertura__abierta" src="a/portada6.webp" width="1536" height="864" alt="El estilista acomoda una melena larga con balayage rubio y flores; a la derecha, el logo de Adrian Torres Salon" data-alt-en="The stylist arranges a long blonde balayage with flowers; on the right, the Adrian Torres Salon logo" fetchpriority="high" decoding="async"><img class="apertura__capullos" src="a/portada5_capullos.webp" width="1536" height="864" alt="" data-alt-en="" aria-hidden="true" fetchpriority="high" decoding="async"><canvas class="apertura__flor" aria-hidden="true"></canvas></div></div>
   <script>/* las flores empiezan cerradas: no se muestra la foto abierta hasta que llegan los capullos (máx. 2,5 s) */
   (() => { const f = document.querySelector('.apertura__foto'), c = f && f.querySelector('.apertura__capullos'); if (!c) return;
     if (scrollY > 40 || /^#p\d+/.test(location.hash)) { c.remove(); return; }
     f.classList.add('espera'); const ok = () => f.classList.remove('espera');
     if (c.complete && c.naturalWidth) ok(); else { c.addEventListener('load', ok, { once: true }); c.addEventListener('error', () => { c.remove(); ok(); }, { once: true });
       setTimeout(() => { if (f.classList.contains('espera')) { c.remove(); ok(); } }, 2500); } })();</script>
-  <div class="apertura__tira papel"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div><p>Adrian Torres Salon · Coral Gables<b>The Color <em>Edit</em></b><span class="lema"><span class="l-es">La firma de la luz</span><span class="l-en" lang="en">The signature of light</span></span></p>
+  <p class="pendiente-foto"><span class="l-es">[PENDIENTE: foto real del salón]</span><span class="l-en" lang="en">[PENDING: real salon photo]</span></p> <div class="apertura__tira papel"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div><p>Adrian Torres Salon · Coral Gables<b>The Color <em>Edit</em></b><span class="lema"><span class="l-es">La firma de la luz</span><span class="l-en" lang="en">The signature of light</span></span></p>
     <p class="texto"><span class="l-es">Coloración, balayage y salud capilar. Una selección de trabajos reales y las personas que les dan forma.</span><span class="l-en">Color, balayage and hair health. A selection of real work and the people who shape it.</span></p>
     <a class="boton" href="#p2" data-ir="2"><span class="l-es">Abrir el catálogo</span><span class="l-en">Open the catalog</span> <span aria-hidden="true">↓</span></a>
     <a class="enlace l-es" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener">Reservar por WhatsApp <span aria-hidden="true">→</span></a><a class="enlace l-en" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener">Book on WhatsApp <span aria-hidden="true">→</span></a></div>
@@ -2076,7 +2072,7 @@ const Sonido = (() => {
   /* portada */
   (() => {
     const pega = document.querySelector('.apertura__pega'), img = pega && pega.querySelector('.apertura__abierta'); if (!img) return;
-    const b = haz(pega, D + 'portada7.webp');
+    const b = haz(pega, D + 'portada.webp');
     const ai = img.getAnimations ? img.getAnimations()[0] : null;   // la máscara sigue la misma entrada (zoom suave) que la foto
     b.capas.forEach(d => { const ad = d.getAnimations ? d.getAnimations()[0] : null; if (ai && ad && ai.currentTime != null) ad.currentTime = ai.currentTime; });
     const caja = pega.parentNode, lema = document.querySelectorAll('.apertura__tira .lema');
