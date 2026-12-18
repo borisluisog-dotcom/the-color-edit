@@ -1236,13 +1236,13 @@ const Sonido = (() => {
      [archivo, página, modo, tamaño, giro]. En pantallas angostas no hay espacio al costado: ahí las de 'flota' no se muestran.
      · pétalos: caen despacio girando por detrás de las páginas (las páginas los tapan, nunca al revés).
      Son fotos recortadas en planos con perspectiva (2.5D), no modelos 3D. */
-  const ZG_DEF = [   // [objeto, página, modo, tamaño, giro, desplazamiento vertical]. Herramientas flotando al costado (pantallas anchas) y, de la 19 a la 23, los productos y el sello dorado cruzando cada página al entrar (también en el teléfono)
+  const ZG_DEF = [   // [objeto, página, modo, tamaño, giro, desplazamiento vertical]. Herramientas flotando al costado (pantallas anchas) y, de la 18 a la 23, los productos y el sello dorado cruzando cada página al entrar (también en el teléfono)
     ['tijeras_oro', 2, 'flota', .95, 6], ['secador_oro', 5, 'flota', 1.05, -3], ['cepillo_madera', 6, 'flota', .8, 4], ['entresacar', 8, 'flota', .9, -4],
     ['cepillo_redondo', 13, 'flota', .85, -8], ['navaja', 14, 'flota', .82, -6, -.22], ['rizador', 14, 'flota', 1.05, 4, .23],
     ['peine_largo', 16, 'flota', .95, 3, -.24], ['peine_cola', 16, 'flota', .78, -4, .2],
     ['cortadora', 17, 'flota', .85, -4, -.22], ['peine_fino', 17, 'flota', .78, 5, .2],
     ['plancha', 23, 'flota', 1.1, -4, .22],
-    ['olaplex', 19, 'cruza', .85, -6], ['sello_oro', 20, 'cruza', .8, 0], ['k18', 21, 'cruza', .8, 5], ['illumina', 22, 'cruza', .9, -5], ['unite', 23, 'cruza', .5, 6, -.24]];
+    ['olaplex_7', 18, 'cruza', .75, 4], ['olaplex', 19, 'cruza', .85, -6], ['sello_oro', 20, 'cruza', .8, 0], ['k18', 21, 'cruza', .8, 5], ['illumina', 22, 'cruza', .9, -5], ['unite', 23, 'cruza', .5, 6, -.24]];
   const ZG_PROD = new Set(['illumina', 'k18', 'olaplex', 'olaplex_4', 'olaplex_5', 'olaplex_7', 'olaplex_8', 'unite', 'sello_oro']);   // los productos llevan unos pocos pétalos pequeños alrededor
   /* pétalos: [archivo, ancla (página; 3.5 = entre la 3 y la 4), x (fracción del ancho de pantalla), tamaño] */
   const ZG_PET = [['pt1', 1.7, .12, 1], ['pt5', 4.5, .2, .9], ['pt7', 8.3, .08, 1], ['pt6', 12.5, .16, .8], ['pt1', 16.6, .1, .75], ['pt5', 20.4, .14, .8]];
