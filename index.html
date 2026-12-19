@@ -1267,15 +1267,20 @@ const Sonido = (() => {
      [archivo, página, modo, tamaño, giro]. En pantallas angostas no hay espacio al costado: ahí las de 'flota' no se muestran.
      · pétalos: caen despacio girando por detrás de las páginas (las páginas los tapan, nunca al revés).
      Son fotos recortadas en planos con perspectiva (2.5D), no modelos 3D. */
-  const ZG_DEF = [   // [objeto, página, modo, tamaño, giro, desplazamiento vertical]. Desde la pág. 3, los productos y el sello dorado (pequeños) cruzando su página al entrar (también en el teléfono)
+  const ZG_DEF = [   // [objeto, página, modo, tamaño, giro, desplazamiento vertical]. Herramientas flotando al costado (pantallas anchas; ninguna junto a las fotos de la 17, 18 y 19) y, desde la pág. 3, los productos y el sello dorado (pequeños) cruzando su página al entrar (también en el teléfono)
+    ['tijeras_oro', 2, 'flota', .95, 6], ['secador_oro', 5, 'flota', 1.05, -3], ['cepillo_madera', 6, 'flota', .8, 4], ['entresacar', 8, 'flota', .9, -4],
+    ['spray', 9, 'flota', .8, 5], ['rizador', 11, 'flota', 1.05, -6], ['pinza1', 12, 'flota', .5, -8, -.22], ['pinza2', 12, 'flota', .5, 6, .2],
+    ['cepillo_redondo', 13, 'flota', .85, -8], ['navaja', 14, 'flota', .82, -6, -.22], ['peine_cola', 14, 'flota', .8, 4, .23], ['peine_largo', 16, 'flota', .95, 3, -.24],
+    ['cortadora', 16, 'flota', .85, -4, .2], ['tarro', 21, 'flota', .6, 0], ['peine_fino', 22, 'flota', .8, 5], ['peine_chico', 23, 'flota', .7, -4],
+    ['plancha', 24, 'flota', 1.1, -4],
     ['sello_oro', 3, 'cruza', .5, 0], ['olaplex_7', 4, 'cruza', .5, 4], ['k18', 7, 'cruza', .5, 5], ['illumina', 10, 'cruza', .55, -5], ['unite', 15, 'cruza', .34, 6], ['olaplex', 20, 'cruza', .55, -6]];
   const ZG_PROD = new Set(['illumina', 'k18', 'olaplex', 'olaplex_4', 'olaplex_5', 'olaplex_7', 'olaplex_8', 'unite', 'sello_oro']);   // los productos llevan unos pocos pétalos pequeños alrededor
   /* pétalos: [archivo, ancla (página; 3.5 = entre la 3 y la 4), x (fracción del ancho de pantalla), tamaño] */
   // NAVIDAD: pétalos rojos (pr1–pr8) desde la portada hasta el final; para volver a los de siempre, cambiar 'pr' por 'pt' aquí y en los pétalos de los productos
   const ZG_PET = [['pr1', .45, .86, .9], ['pr3', 1.2, .1, .8], ['pr5', 2.6, .88, .85], ['pr7', 3.8, .12, 1], ['pr2', 5.2, .86, .75], ['pr6', 6.7, .14, .85], ['pr4', 8.3, .9, .9], ['pr8', 9.8, .08, .8], ['pr1', 11.4, .87, .75], ['pr3', 12.9, .14, .9], ['pr5', 14.5, .9, .8], ['pr7', 16.1, .1, .85], ['pr2', 17.6, .88, .8], ['pr6', 19.2, .12, .9], ['pr4', 20.8, .86, .8], ['pr8', 22.3, .1, .85]];
   const ZG_PAR = {"pr1": 0.729, "pr2": 1.1692, "pr3": 0.8186, "pr4": 0.5989, "pr5": 0.7368, "pr6": 0.6088, "pr7": 0.7987, "pr8": 0.727, "pt1": 0.729, "pt2": 1.1692, "pt3": 0.8186, "pt4": 0.5989, "pt5": 0.7368, "pt6": 0.6088, "pt7": 0.7987, "pt8": 0.727};
-  const ZG_AR = {"sello_oro": 0.9951, "illumina": 1.7396, "k18": 2.3631, "olaplex": 1.9664, "unite": 4.2095, "tijeras_oro": 1.2079, "entresacar": 1.5294, "navaja": 1.0036, "cepillo_redondo": 1.2485, "cepillo_madera": 1.0204, "secador_oro": 1.1796, "peine_largo": 0.6835, "peine_chico": 0.713, "cortadora": 0.7068, "olaplex_4": 2.1618, "olaplex_5": 2.1527, "olaplex_8": 0.7351, "olaplex_7": 1.7408, "spray": 1.0817, "tarro": 1.0971, "plancha": 0.9233, "rizador": 0.54, "peine_cola": 1.2664, "peine_fino": 1.1887}, ZG_PAD = {"sello_oro": 0.22, "illumina": 0.2812, "k18": 0.4301, "olaplex": 0.3571, "unite": 0.7692, "tijeras_oro": 0.2195, "entresacar": 0.2773, "navaja": 0.1821, "cepillo_redondo": 0.227, "cepillo_madera": 0.1854, "secador_oro": 0.2149, "peine_largo": 0.182, "peine_chico": 0.1821, "cortadora": 0.1821, "olaplex_4": 0.3922, "olaplex_5": 0.3892, "olaplex_8": 0.1821, "olaplex_7": 0.3385, "spray": 0.1961, "tarro": 0.199, "plancha": 0.1822, "rizador": 0.1822, "peine_cola": 0.2303, "peine_fino": 0.217};
-  const ZG_METAL = new Set(['tijeras_oro', 'entresacar', 'navaja', 'cepillo_redondo', 'cortadora', 'secador_oro', 'peine_largo', 'peine_fino', 'peine_chico', 'tarro', 'rizador']);
+  const ZG_AR = {"sello_oro": 0.9951, "illumina": 1.7396, "k18": 2.3631, "olaplex": 1.9664, "unite": 4.2095, "tijeras_oro": 1.2046, "entresacar": 1.5188, "navaja": 1.0142, "cepillo_redondo": 1.2705, "cepillo_madera": 1.0372, "secador_oro": 1.2245, "peine_largo": 0.6782, "peine_chico": 0.7099, "cortadora": 0.736, "olaplex_4": 2.1618, "olaplex_5": 2.1527, "olaplex_8": 0.7351, "olaplex_7": 1.7408, "spray": 1.0927, "tarro": 1.1078, "plancha": 0.9378, "rizador": 0.6078, "peine_cola": 1.2516, "peine_fino": 1.1849, "pinza1": 0.9536, "pinza2": 0.8718}, ZG_PAD = {"sello_oro": 0.22, "illumina": 0.2812, "k18": 0.4301, "olaplex": 0.3571, "unite": 0.7692, "tijeras_oro": 0.1997, "entresacar": 0.2008, "navaja": 0.1993, "cepillo_redondo": 0.2006, "cepillo_madera": 0.1993, "secador_oro": 0.2, "peine_largo": 0.2003, "peine_chico": 0.2006, "cortadora": 0.2003, "olaplex_4": 0.3922, "olaplex_5": 0.3892, "olaplex_8": 0.1821, "olaplex_7": 0.3385, "spray": 0.2003, "tarro": 0.201, "plancha": 0.2, "rizador": 0.2, "peine_cola": 0.1993, "peine_fino": 0.2, "pinza1": 0.1987, "pinza2": 0.1987};
+  const ZG_METAL = new Set(['pinza1', 'pinza2', 'tijeras_oro', 'entresacar', 'navaja', 'cepillo_redondo', 'cortadora', 'secador_oro', 'peine_largo', 'peine_fino', 'peine_chico', 'tarro', 'rizador']);
   const zgAtras = document.getElementById('zg-atras'), zgFrente = document.getElementById('zg-frente');
   const zr = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const zss = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -1442,7 +1447,7 @@ const Sonido = (() => {
     const T = t / 1000, A = calmo ? 0 : 1, mouse = fino && !calmo;
     const base = Math.max(170, Math.min(vw * .19, 320));
     const tapa = [];   // lo que nadie puede tapar: tarjetas, la tarjeta de la apertura y las lupas
-    V.forEach(v => { if (!v) return; tapa.push(v.nt); const lb = v.pg.b - (v.pg.b - v.pg.t) * .09; tapa.push({ l: v.pg.r - 40, r: v.pg.r + 28, t: lb - 56, b: lb + 12 }); });
+    V.forEach(v => { if (!v) return; tapa.push(v.nt); tapa.push(v.pg); const lb = v.pg.b - (v.pg.b - v.pg.t) * .09; tapa.push({ l: v.pg.r - 40, r: v.pg.r + 28, t: lb - 56, b: lb + 12 }); });
     tapa.push({ l: M.tira.x, r: M.tira.x + M.tira.w, t: M.tira.y - y, b: M.tira.y - y + M.tira.h });
     const inter = (q, r) => Math.max(0, Math.min(q.r, r.r) - Math.max(q.l, r.l)) * Math.max(0, Math.min(q.b, r.b) - Math.max(q.t, r.t));
     let vivos = 0;
