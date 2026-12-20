@@ -1367,7 +1367,7 @@ const Sonido = (() => {
     const mainTop = caja(document.getElementById('libro'), sy).y;
     const secY = [apertura, ...pliegos].map(s => { const b = caja(s, sy); return b.y + b.h; });
     svg.style.height = '0px'; svg.style.height = Math.max(doc.scrollHeight, innerHeight) + 'px';
-    M = { mainTop, secY, tira: caja(tira, sy), P: P.map(p => { const sec = caja(p.s, sy); return { sec, c: sec.y + sec.h / 2, hoja: caja(p.hoja, sy), nota: caja(p.nota, sy), disco: caja(p.disco, sy) }; }) };
+    M = { mainTop, secY, barH: Math.max(0, document.querySelector('.barra').getBoundingClientRect().bottom), tira: caja(tira, sy), P: P.map(p => { const sec = caja(p.s, sy); return { sec, c: sec.y + sec.h / 2, hoja: caja(p.hoja, sy), nota: caja(p.nota, sy), disco: caja(p.disco, sy) }; }) };
   }
 
   /* camino ortogonal con codos redondeados */
@@ -1490,17 +1490,18 @@ const Sonido = (() => {
     let vivos = 0;
     ZG.forEach(o => {
       const i0 = PI[o.p], v = i0 === undefined ? null : V[i0];
-      if (!v || (nar && o.modo === 'flota')) return zgOcultar(o);
+      if (!v) return zgOcultar(o);   // en pantallas angostas las de 'flota' solo salen si hay espacio al costado (teléfono girado)
       const dP = (M.P[i0].c - y - vh / 2) / vh;                    // dónde está su página respecto del centro de la pantalla
       if (Math.abs(dP) > 1.15) return zgOcultar(o);
       const pw = v.pg.r - v.pg.l, ph = v.pg.b - v.pg.t, lado = P[i0].izq ? 1 : -1, ar = ZG_AR[o.n];
       let w, cx, cy, rz, rx = 0, ry = 0, sc = 1, op, sdx, sdy, sop, ssc = 1;
       {
         const gL = lado > 0 ? v.pg.r + 36 : 24, gR = lado > 0 ? vw - 74 : v.pg.l - 36, gw = gR - gL;
-        const hay = !nar && gw / 1.2 >= 120;                      // hay espacio libre al costado de la página
+        const hay = gw / 1.2 >= 120;                              // hay espacio libre al costado de la página (también en el teléfono girado)
         if (!hay && o.modo === 'flota') return zgOcultar(o);
-        w = hay ? Math.min(base * o.f, gw / 1.2) : (nar ? Math.min(vw * .4, 200) : base) * o.f;
-        const h = w * ar, pc = (v.pg.t + v.pg.b) / 2, holgura = hay ? Math.max(0, (gw - w * 1.2) / 2) : 0;
+        const bt = nar && hay ? M.barH : 0;   // teléfono girado: la pantalla es baja y arriba está la barra; las herramientas se acomodan debajo de ella
+        w = hay ? Math.min(base * o.f, gw / 1.2, bt ? (vh - bt) * (o.dy ? .42 : .6) / ar : 1e4) : (nar ? Math.min(vw * .4, 200) : base) * o.f;
+        const h = w * ar, pc = (v.pg.t + v.pg.b + bt) / 2, holgura = hay ? Math.max(0, (gw - w * 1.2) / 2) : 0;
         // reposo: flotando en el espacio libre del costado (en el teléfono, fuera de la pantalla)
         let ex = hay ? (gL + gR) / 2 + A * Math.sin(T * .27 * o.fr[0] + o.ph[0]) * Math.min(10, holgura) : (lado > 0 ? vw + w * .8 : -w * .8);
         let ey = hay ? Math.max(v.pg.t + h * .45, Math.min(v.pg.b - h * .45, pc + o.dy * ph + (pc - vh / 2) * .14 + A * Math.sin(T * .33 * o.fr[1] + o.ph[1]) * 10)) : pc;
