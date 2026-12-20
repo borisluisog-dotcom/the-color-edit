@@ -192,6 +192,92 @@ main { position: relative; z-index: 1; }
 .r23__m img { display: block; width: 100%; height: auto; max-width: none; filter: drop-shadow(0 1.1cqw 1.3cqw rgba(30, 16, 6, .5)); transition: scale .45s cubic-bezier(.2, .7, .2, 1); }
 @media (hover: hover) and (pointer: fine) { .r23__m:hover img { scale: 1.035; } }
 #p23 .g18__pie { color: #3B2A1E; text-shadow: none; border-top: 0; background: rgba(251, 246, 238, .8); padding: .75em 1.3em; border-radius: 2px; box-shadow: 0 6px 18px -8px rgba(30, 16, 6, .45); }   /* tira de papel: se lee igual sobre cabello oscuro o claro */
+/* ── PÁGINAS DE LINO: cada página flotante es un conjunto de retazos de lino deshilachado (tejido generado, de varios tonos y tamaños)
+   con las fotos reales incrustadas y el texto encima, en los dos idiomas. Los retazos son imágenes; el texto es texto.
+   La lupa abre la página impresa. --u es la unidad del texto: 1cqw en pantalla ancha, más grande en el teléfono. */
+.pliego--lino .escena { grid-template-columns: minmax(0, 1fr); }
+.pliego--lino .lado { display: none; }
+.hoja--lino { grid-column: 1; justify-self: center; aspect-ratio: 100 / var(--ah); width: min(100%, calc((100vh - 150px) * 100 / var(--ah)), 1320px); }
+@supports (height: 100svh) { .hoja--lino { width: min(100%, calc((100svh - 150px) * 100 / var(--ah)), 1320px); } }
+.hoja--lino .sombra { display: none; }
+.hoja--lino .giro--galeria > .lupa { right: -1%; bottom: 1.5%; }
+.lino { position: absolute; inset: 0; container-type: inline-size; --u: 1cqw; }
+.pz { position: absolute; left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw); width: calc(var(--w) * 1cqw); margin: 0; rotate: var(--r);
+  animation: g18flota var(--d) ease-in-out var(--del) infinite alternate; }
+.pz--sello { z-index: 1; animation: none; }   /* el retazo con el cuño no se mece aparte: el hilo dorado llega justo al cuño */
+.pz:not(.pz--sello) { z-index: 2; }
+.pz__tela img { display: block; width: 100%; height: auto; max-width: none; filter: drop-shadow(-.45cqw 1cqw 1.1cqw rgba(24, 12, 4, .5)); }
+.pz--img .pz__tela img { filter: drop-shadow(0 1.1cqw 1.3cqw rgba(30, 16, 6, .5)); }
+.pz__m { display: none !important; }
+.pliego--lino .nota.pz__sello { position: absolute; z-index: 3; left: calc(var(--sx) * 1%); top: calc(var(--sy) * 1%); width: auto; padding: 0; margin: 0; display: block;
+  background: none; box-shadow: none; translate: -12% -50%; transform: none !important; }
+.pliego--lino .pz__sello > .disco { position: relative; left: auto; top: auto; translate: none; margin: 0; width: 4.4cqw; height: 4.4cqw; }
+.pz__txt { position: absolute; z-index: 2; left: calc(var(--tx) * 1%); top: calc(var(--ty) * 1%); width: calc(var(--tw) * 1%); color: #1E1A17; font-family: var(--f);
+  text-shadow: 0 0 .5em rgba(250, 244, 232, .95), 0 0 .15em rgba(250, 244, 232, .9); }
+.pz__txt .etiqueta { margin: 0 0 calc(1.3 * var(--u)); font: 500 calc(1.02 * var(--u))/1.45 var(--f); letter-spacing: .3em; text-transform: uppercase; color: #4E341B; }
+.pz__txt .titulo { margin: 0; font: 300 var(--tt, 5.2cqw)/1.04 var(--f); letter-spacing: .005em; text-transform: uppercase; color: #1E1A17; text-wrap: balance; }
+.pz__txt .titulo em { display: block; font-style: normal; text-transform: none; color: #86602F; }
+.pz__txt .regla { width: calc(3.4 * var(--u)); height: 0; margin: calc(1.7 * var(--u)) 0 calc(1.5 * var(--u)); border: 0; border-top: 1.5px solid #A8834F; }
+.pz__txt .texto { margin: 0 0 calc(.9 * var(--u)); font: 400 calc(1.45 * var(--u))/1.55 var(--f); color: #1E1A17; }
+.pz__sub { margin: 0 0 calc(.6 * var(--u)); font: 500 calc(1.08 * var(--u))/1.7 var(--f); letter-spacing: .24em; text-transform: uppercase; color: #1E1A17; }
+.pz__txt .acciones { display: flex; flex-direction: column; align-items: flex-start; gap: calc(.35 * var(--u)); margin-top: calc(1 * var(--u)); }
+.pz__txt .enlace { display: inline-flex; gap: .5em; min-height: 0; padding: calc(.35 * var(--u)) 0; font: 500 calc(.98 * var(--u))/1.4 var(--f); letter-spacing: .18em; text-transform: uppercase;
+  color: #1E1A17; text-decoration: none; border-bottom: 1px solid rgba(110, 78, 44, .55); }
+.pz__txt .enlace:hover, .pz__txt .enlace:focus-visible { color: #85633E; }
+.pz__boton { display: inline-block; margin-top: calc(1.2 * var(--u)); padding: calc(.9 * var(--u)) calc(1.7 * var(--u)); background: #1E1A17; color: #FBF6EE !important; text-shadow: none;
+  font: 400 calc(1.12 * var(--u))/1.3 var(--f); letter-spacing: .06em; text-decoration: none; box-shadow: 0 .3cqw .7cqw -.2cqw rgba(20, 10, 4, .5); transition: background .25s; }
+.pz__boton:hover, .pz__boton:focus-visible { background: #85633E; }
+.pz__txt--cap { text-align: center; }
+.pz__cap { display: block; margin: 0; font: 500 calc(.98 * var(--u))/1.5 var(--f); letter-spacing: .26em; text-transform: uppercase; color: #2A231D; text-decoration: none; }
+.pz__cap small { display: block; margin-top: calc(.15 * var(--u)); font: 400 calc(.88 * var(--u))/1.4 var(--f); letter-spacing: .2em; color: #6A4A28; }
+.pz__cap .pz__desc { text-transform: none; letter-spacing: 0; font-size: calc(1.05 * var(--u)); line-height: 1.45; color: #3A2E24; }
+a.pz__cap--ir:hover, a.pz__cap--ir:focus-visible { color: #85633E; }
+.pz__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(1.25 * var(--u)); }
+.pz__lista li { display: grid; grid-template-columns: calc(2.6 * var(--u)) 1fr; column-gap: calc(.8 * var(--u)); }
+.pz__lista b { grid-row: span 2; font: 300 calc(1.55 * var(--u))/1.15 var(--f); color: #86602F; }
+.pz__lista span { font: 500 calc(1 * var(--u))/1.45 var(--f); letter-spacing: .2em; text-transform: uppercase; }
+.pz__lista small { font: 400 calc(1.25 * var(--u))/1.45 var(--f); color: #3A2E24; }
+.pz__nombres { list-style: none; margin: calc(.5 * var(--u)) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(1.4 * var(--u)); text-align: left; }
+.pz__nombres b { display: block; font: 500 calc(.95 * var(--u))/1.45 var(--f); letter-spacing: .2em; text-transform: uppercase; }
+.pz__nombres span { display: block; font: 400 calc(1.05 * var(--u))/1.4 var(--f); color: #3A2E24; }
+.pz__txt--cap .pz__sub { margin-bottom: calc(.4 * var(--u)); }
+.pz__txt .muestras { list-style: none; margin: calc(.6 * var(--u)) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(.8 * var(--u)) calc(1.4 * var(--u)); }
+.pz__txt .muestras li { display: flex; gap: calc(.7 * var(--u)); align-items: center; font: 400 calc(1.15 * var(--u))/1.3 var(--f); }
+.pz__txt .muestras i { flex: none; width: calc(1.5 * var(--u)); height: calc(1.5 * var(--u)); border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15), 0 1px 2px rgba(40, 24, 12, .3); }
+.pz__txt .pasos { list-style: none; margin: calc(.5 * var(--u)) 0 calc(1 * var(--u)); padding: 0; display: grid; gap: calc(.8 * var(--u)); }
+.pz__txt .pasos li { display: grid; grid-template-columns: calc(2 * var(--u)) 1fr; gap: calc(.6 * var(--u)); font: 400 calc(1.3 * var(--u))/1.45 var(--f); }
+.pz__txt .pasos b { font: 300 calc(1.5 * var(--u))/1.1 var(--f); color: #86602F; }
+.pz__txt .nota-salon { margin: 0 0 calc(1.1 * var(--u)); font: 400 calc(1.15 * var(--u))/1.45 var(--f); color: #3A2E24; }
+.pz__txt .fila { display: flex; flex-wrap: wrap; gap: calc(.8 * var(--u)); }
+.pz__txt .boton { min-height: 0; padding: calc(1 * var(--u)) calc(1.4 * var(--u)); font: 500 calc(.92 * var(--u))/1.2 var(--f); letter-spacing: .16em; text-shadow: none; }
+.pz__txt .datos { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(1.2 * var(--u)); }
+.pz__txt .datos span { display: block; font: 500 calc(.9 * var(--u))/1.4 var(--f); letter-spacing: .24em; text-transform: uppercase; color: #6A4A28; }
+.pz__txt .datos a { font: 400 calc(1.35 * var(--u))/1.45 var(--f); color: #1E1A17; text-decoration: underline; text-decoration-color: rgba(110, 78, 44, .4); text-underline-offset: .2em; }
+.pz__video { position: absolute; z-index: 2; left: calc(var(--vx) * 1%); top: calc(var(--vy) * 1%); width: calc(var(--vw) * 1%); height: calc(var(--vh) * 1%); margin: 0; border-radius: 2px; overflow: hidden; }
+.pz .logo-vivo { inset: auto; }
+.pz .salon-video { display: block; }
+.pz .salon-video .salon-video__marco { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; background: none; box-shadow: none; border-radius: 2px; }
+@media (max-width: 979px), (max-aspect-ratio: 5/4) { .hoja--lino { width: min(100%, 1000px); } }
+@media (max-width: 599px) {
+  .hoja--lino { aspect-ratio: 100 / var(--ahm); width: 100%; }
+  .lino { --u: 2.85cqw; }
+  .pz { left: calc(var(--px) * 1cqw); top: calc(var(--py) * 1cqw); width: calc(var(--pw) * 1cqw); rotate: var(--pr); }
+  .pz__d { display: none !important; } .pz__m { display: block !important; }
+  .pz__tela img { filter: drop-shadow(-1cqw 2cqw 2.4cqw rgba(24, 12, 4, .5)); }
+  .pz__txt { left: calc(var(--mtx) * 1%); top: calc(var(--mty) * 1%); width: calc(var(--mtw) * 1%); }
+  .pz__txt .titulo { font-size: var(--ttm, 11.5cqw); }
+  .pz--sello .pz__txt { text-align: center; }
+  .pz--sello .pz__txt .regla { margin-inline: auto; }
+  .pz--sello .pz__txt .acciones { align-items: center; }
+  .pz--sello .pz__txt .fila { justify-content: center; }
+  .pz__txt .pasos, .pz__txt .datos, .pz__txt .pz__lista { text-align: left; }
+  .pz__nombres { grid-template-columns: 1fr; text-align: center; }
+  .pliego--lino .nota.pz__sello { left: calc(var(--msx) * 1%); top: calc(var(--msy) * 1%); translate: -50% -50%; }
+  .pliego--lino .pz__sello > .disco { width: 13cqw; height: 13cqw; }
+  .pz__video { left: calc(var(--mvx) * 1%); top: calc(var(--mvy) * 1%); width: calc(var(--mvw) * 1%); height: calc(var(--mvh) * 1%); }
+  .hoja--lino .giro--galeria > .lupa { right: 1%; bottom: .6%; }
+}
+@media (prefers-reduced-motion: reduce) { .pz { animation: none; } }
 @keyframes g18flota { from { translate: 0 .35cqw; } to { translate: 0 -.7cqw; } }
 @media (hover: hover) and (pointer: fine) { .g18__foto:hover img { scale: 1.03; } }
 
@@ -615,432 +701,541 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
     <a class="boton" href="#p2" data-ir="2"><span class="l-es">Abrir el catálogo</span><span class="l-en">Open the catalog</span> <span aria-hidden="true">↓</span></a>
     <a class="enlace l-es" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener">Reservar por WhatsApp <span aria-hidden="true">→</span></a><a class="enlace l-en" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener">Book on WhatsApp <span aria-hidden="true">→</span></a></div>
 </section>
-<section class="pliego" id="p2" data-n="2" data-lado="der" aria-label="Página 2: El cabello como firma" data-aria-es="Página 2: El cabello como firma" data-aria-en="Page 2: Hair as a signature">
+<section class="pliego pliego--lino" id="p2" data-n="2" data-lado="der" aria-label="Página 2: El cabello como firma" data-aria-es="Página 2: El cabello como firma" data-aria-en="Page 2: Hair as a signature">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div><div class="l-es"><p class="etiqueta etiqueta--oro">Manifiesto editorial</p>
-<h2 class="titulo">El cabello como <em>firma.</em></h2>
-<hr class="regla">
-<p class="texto">Coloración, balayage y salud capilar. Una selección de trabajos reales y las personas que les dan forma.</p>
-<div class="acciones"><a class="enlace" href="#p3" data-ir="3">Conoce al equipo <span aria-hidden="true">→</span></a><a class="enlace" href="#p13" data-ir="13">Explora los trabajos <span aria-hidden="true">→</span></a><a class="enlace" href="#p22" data-ir="22">Nuestros servicios <span aria-hidden="true">→</span></a><a class="enlace" href="#p24" data-ir="24">Reserva tu cita <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">Editorial manifesto</p>
-<h2 class="titulo">Hair as a <em>signature.</em></h2>
-<hr class="regla">
-<p class="texto">Color, balayage and hair health. A selection of real work and the people who shape it.</p>
-<div class="acciones"><a class="enlace" href="#p3" data-ir="3">Meet the team <span aria-hidden="true">→</span></a><a class="enlace" href="#p13" data-ir="13">Explore the work <span aria-hidden="true">→</span></a><a class="enlace" href="#p22" data-ir="22">Our services <span aria-hidden="true">→</span></a><a class="enlace" href="#p24" data-ir="24">Book your appointment <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:2"><div class="giro" data-n="2">
-      <img class="pagina" alt="Página 2 del catálogo: El cabello como firma" data-alt-en="Catalog page 2: Hair as a signature" width="1400" height="2100" decoding="async">
-      <div class="logo-vivo" aria-hidden="true"><video class="logo-vivo__v" muted playsinline webkit-playsinline preload="none" width="636" height="1178"></video></div>
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:5.62%;top:82.37%;width:24.8%;height:3.96%" href="#p3" data-ir="3" aria-label="Ir a la página 3"></a><a class="zona" style="left:32.27%;top:82.37%;width:29.3%;height:3.96%" href="#p13" data-ir="13" aria-label="Ir a la página 13"></a><a class="zona" style="left:63.48%;top:82.37%;width:27.03%;height:3.96%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:5.62%;top:82.37%;width:24.8%;height:3.96%" href="#p3" data-ir="3" aria-label="Go to page 3"></a><a class="zona" style="left:32.27%;top:82.37%;width:29.3%;height:3.96%" href="#p13" data-ir="13" aria-label="Go to page 13"></a><a class="zona" style="left:63.48%;top:82.37%;width:27.03%;height:3.96%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:60.64;--ahm:256.66"><div class="flota" style="--i:2"><div class="giro giro--galeria solo-logo" data-n="2">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:9.50;--y:8.00;--w:40.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:9.46s;--del:-5.69s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/02_0.webp" width="800" height="964" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/02_0_m.webp" width="1000" height="1246" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:8.500;--sy:5.394;--msx:50;--msy:4.574"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div></div>
+          <div class="pz__txt" data-k="2-0-t" style="--tx:8.500;--ty:14.522;--tw:83.000;--mtx:7.700;--mty:13.802;--mtw:84.600;--tt:4.6cqw;--ttm:10.5cqw"><div class="l-es"><p class="etiqueta">Manifiesto editorial</p><h2 class="titulo">El cabello como <em>firma.</em></h2><hr class="regla"><p class="texto">Coloración, balayage y salud capilar. Una selección de trabajos reales y las personas que les dan forma.</p><div class="acciones"><a class="enlace" href="#p3" data-ir="3">Conoce al equipo <span aria-hidden="true">→</span></a><a class="enlace" href="#p13" data-ir="13">Explora los trabajos <span aria-hidden="true">→</span></a><a class="enlace" href="#p22" data-ir="22">Nuestros servicios <span aria-hidden="true">→</span></a><a class="enlace" href="#p24" data-ir="24">Reserva tu cita <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta">Editorial manifesto</p><h2 class="titulo">Hair as a <em>signature.</em></h2><hr class="regla"><p class="texto">Color, balayage and hair health. A selection of real work and the people who shape it.</p><div class="acciones"><a class="enlace" href="#p3" data-ir="3">Meet the team <span aria-hidden="true">→</span></a><a class="enlace" href="#p13" data-ir="13">Explore the work <span aria-hidden="true">→</span></a><a class="enlace" href="#p22" data-ir="22">Our services <span aria-hidden="true">→</span></a><a class="enlace" href="#p24" data-ir="24">Book your appointment <span aria-hidden="true">→</span></a></div></div></div>
+        </figure>
+        <figure class="pz" style="--x:56.50;--y:0.00;--w:34.00;--r:2.2deg;--px:2.64;--py:119.62;--pw:78.00;--pr:-1.2deg;--d:6.58s;--del:-0.51s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/02_1.webp" width="680" height="1153" alt="Logo de Adrian Torres Salon formado con cabello" data-alt-es="Logo de Adrian Torres Salon formado con cabello" data-alt-en="Adrian Torres Salon logo formed with hair" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/02_1_m.webp" width="780" height="1330" alt="Logo de Adrian Torres Salon formado con cabello" data-alt-es="Logo de Adrian Torres Salon formado con cabello" data-alt-en="Adrian Torres Salon logo formed with hair" loading="lazy" decoding="async"></span>
+          <div class="logo-vivo pz__video" aria-hidden="true" style="--vx:13.324;--vy:7.859;--vw:73.353;--vh:84.282;--mvx:12.192;--mvy:7.148;--mvw:75.615;--mvh:85.703"><video class="logo-vivo__v" muted playsinline webkit-playsinline preload="none" width="636" height="1178"></video></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="2" aria-label="Ampliar la página 2" data-aria-es="Ampliar la página 2" data-aria-en="Zoom in on page 2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:2" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p3" data-n="3" data-lado="izq" aria-label="Página 3: Adrian Torres · Fundador" data-aria-es="Página 3: Adrian Torres · Fundador" data-aria-en="Page 3: Adrian Torres · Founder">
+<section class="pliego pliego--lino" id="p3" data-n="3" data-lado="izq" aria-label="Página 3: Adrian Torres · Fundador" data-aria-es="Página 3: Adrian Torres · Fundador" data-aria-en="Page 3: Adrian Torres · Founder">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Fundador</p>
-<h2 class="titulo">Adrian <em>Torres</em></h2>
-<hr class="regla">
-<p class="texto">Fundador y director creativo. Especialista en diseño de imagen y colorimetría. 13+ años de experiencia.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/hairdisigner/" target="_blank" rel="noopener">@hairdisigner <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Founder</p>
-<h2 class="titulo">Adrian <em>Torres</em></h2>
-<hr class="regla">
-<p class="texto">Founder and creative director. Image design and colorimetry specialist. 13+ years of experience.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/hairdisigner/" target="_blank" rel="noopener">@hairdisigner <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:3"><div class="giro" data-n="3">
-      <img class="pagina" alt="Página 3 del catálogo: Adrian Torres · Fundador" data-alt-en="Catalog page 3: Adrian Torres · Founder" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:5.08%;top:69.22%;width:33.4%;height:5.52%" href="https://www.instagram.com/hairdisigner/" target="_blank" rel="noopener" aria-label="Abrir enlace"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:5.08%;top:69.22%;width:33.4%;height:5.52%" href="https://www.instagram.com/hairdisigner/" target="_blank" rel="noopener" aria-label="Open link"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:61.20;--ahm:254.95"><div class="flota" style="--i:3"><div class="giro giro--galeria solo-logo" data-n="3">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:37.50;--y:0.00;--w:60.00;--r:-1deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.16s;--del:-3.27s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/03_0.webp" width="1200" height="1164" alt="Adrian Torres, fundador del salón" data-alt-es="Adrian Torres, fundador del salón" data-alt-en="Adrian Torres, founder of the salon" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/03_0_m.webp" width="1000" height="2058" alt="Adrian Torres, fundador del salón" data-alt-es="Adrian Torres, fundador del salón" data-alt-en="Adrian Torres, founder of the salon" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:6.833;--sy:5.670;--msx:50;--msy:2.770"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="3-0-t" style="--tx:6.833;--ty:13.230;--tw:39.345;--mtx:7.700;--mty:8.358;--mtw:84.600"><div class="l-es"><p class="etiqueta">01 · Fundador</p><h2 class="titulo">Adrian <em>Torres</em></h2><hr class="regla"><p class="pz__sub">Fundador y director creativo</p><a class="pz__boton" href="https://www.instagram.com/hairdisigner/" target="_blank" rel="noopener">@HAIRDISIGNER</a></div><div class="l-en" lang="en"><p class="etiqueta">01 · Founder</p><h2 class="titulo">Adrian <em>Torres</em></h2><hr class="regla"><p class="pz__sub">Founder and creative director</p><a class="pz__boton" href="https://www.instagram.com/hairdisigner/" target="_blank" rel="noopener">@HAIRDISIGNER</a></div></div>
+        </figure>
+        <figure class="pz" style="--x:2.50;--y:24.44;--w:36.00;--r:-2.2deg;--px:0.96;--py:200.79;--pw:92.00;--pr:-1.2deg;--d:7.58s;--del:-3.62s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/03_1.webp" width="720" height="377" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/03_1_m.webp" width="920" height="502" alt="" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="3-1-t" style="--tx:8.944;--ty:17.070;--tw:82.111;--mtx:7.978;--mty:14.635;--mtw:84.043"><div class="l-es"><p class="texto">Especialista en diseño de imagen y colorimetría, creando looks con balayage y AirTouch en Miami.</p><hr class="regla"><p class="pz__sub">13+ años de experiencia</p></div><div class="l-en" lang="en"><p class="texto">Image design and colorimetry specialist, creating balayage and AirTouch looks in Miami.</p><hr class="regla"><p class="pz__sub">13+ years of experience</p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="3" aria-label="Ampliar la página 3" data-aria-es="Ampliar la página 3" data-aria-en="Zoom in on page 3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:3" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p4" data-n="4" data-lado="der" aria-label="Página 4: Nuestro espacio" data-aria-es="Página 4: Nuestro espacio" data-aria-en="Page 4: Our space">
+<section class="pliego pliego--lino" id="p4" data-n="4" data-lado="der" aria-label="Página 4: Nuestro espacio" data-aria-es="Página 4: Nuestro espacio" data-aria-en="Page 4: Our space">
   <div class="escena">
-    <aside class="nota papel nota--video"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Nuestro espacio</p>
-<h2 class="titulo">Nuestro <em>espacio.</em></h2>
-<hr class="regla">
-<p class="texto">Un ambiente pensado para que la clienta se sienta cómoda de principio a fin, con la luz cálida y la pared verde característica del salón.</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Our space</p>
-<h2 class="titulo">Our <em>space.</em></h2>
-<hr class="regla">
-<p class="texto">An atmosphere designed so every client feels at ease from start to finish, with the salon’s warm light and its signature green wall.</p></div><figure class="salon-video"><div class="salon-video__marco"><video class="salon-video__v" src="a/salon.mp4" poster="a/salon_poster.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Recorrido en video por el salón" data-aria-es="Recorrido en video por el salón" data-aria-en="Video tour of the salon"></video><button type="button" class="salon-video__boton" aria-pressed="false" aria-label="Pausar el video" data-aria-es="Pausar el video" data-aria-en="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pausa" d="M8 6v12M16 6v12"/><path class="ic-play" d="M8 5.5v13l11-6.5z"/></svg></button></div><figcaption><span class="l-es">Recorre el salón</span><span class="l-en" lang="en">Take a tour of the salon</span></figcaption></figure></aside>
-    <div class="hoja"><div class="flota" style="--i:4"><div class="giro" data-n="4">
-      <img class="pagina" alt="Página 4 del catálogo: Nuestro espacio" data-alt-en="Catalog page 4: Our space" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:60.94;--ahm:327.22"><div class="flota" style="--i:4"><div class="giro giro--galeria solo-logo" data-n="4">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.50;--y:0.00;--w:66.00;--r:-0.8deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.16s;--del:-0.62s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/04_0.webp" width="1320" height="1044" alt="El salón por dentro" data-alt-es="El salón por dentro" data-alt-en="Inside the salon" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/04_0_m.webp" width="1000" height="1999" alt="El salón por dentro" data-alt-es="El salón por dentro" data-alt-en="Inside the salon" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:6.212;--sy:6.322;--msx:50;--msy:2.852"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="4-0-t" style="--tx:6.212;--ty:14.751;--tw:30.980;--mtx:7.700;--mty:8.605;--mtw:84.600;--tt:4.45cqw"><div class="l-es"><p class="etiqueta">01 · Nuestro espacio</p><h2 class="titulo">Nuestro <em>espacio.</em></h2><hr class="regla"><p class="texto">Un ambiente pensado para que la clienta se sienta cómoda de principio a fin, con la luz cálida y la pared verde característica del salón.</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · Our space</p><h2 class="titulo">Our <em>space.</em></h2><hr class="regla"><p class="texto">An atmosphere designed so every client feels at ease from start to finish, with the salon’s warm light and its signature green wall.</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:71.50;--y:12.00;--w:27.00;--r:2.4deg;--px:3.12;--py:194.88;--pw:74.00;--pr:-1.2deg;--d:7.67s;--del:-0.93s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/04_1.webp" width="540" height="919" alt="Recorrido en video por el salón" data-alt-es="Recorrido en video por el salón" data-alt-en="Video tour of the salon" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/04_1_m.webp" width="740" height="1283" alt="Recorrido en video por el salón" data-alt-es="Recorrido en video por el salón" data-alt-en="Video tour of the salon" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="4-1-c" style="--tx:11.481;--ty:90.119;--tw:77.037;--mtx:8.824;--mty:91.647;--mtw:82.351"><div class="l-es"><p class="pz__cap">Recorre el salón</p></div><div class="l-en" lang="en"><p class="pz__cap">Take a tour of the salon</p></div></div>
+          <figure class="salon-video pz__video" style="--vx:16.667;--vy:9.796;--vw:66.667;--vh:74.402;--mvx:12.608;--mvy:7.270;--mvw:74.784;--mvh:80.053"><div class="salon-video__marco"><video class="salon-video__v" src="a/salon.mp4" poster="a/salon_poster.webp" muted loop playsinline preload="none" width="720" height="1280" aria-label="Recorrido en video por el salón" data-aria-es="Recorrido en video por el salón" data-aria-en="Video tour of the salon"></video><button type="button" class="salon-video__boton" aria-pressed="false" aria-label="Pausar el video" data-aria-es="Pausar el video" data-aria-en="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pausa" d="M8 6v12M16 6v12"/><path class="ic-play" d="M8 5.5v13l11-6.5z"/></svg></button></div></figure>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="4" aria-label="Ampliar la página 4" data-aria-es="Ampliar la página 4" data-aria-en="Zoom in on page 4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:4" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p5" data-n="5" data-lado="izq" aria-label="Página 5: Nuestras especialidades" data-aria-es="Página 5: Nuestras especialidades" data-aria-en="Page 5: Our specialties">
+<section class="pliego pliego--lino" id="p5" data-n="5" data-lado="izq" aria-label="Página 5: Nuestras especialidades" data-aria-es="Página 5: Nuestras especialidades" data-aria-en="Page 5: Our specialties">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Especialidades</p>
-<h2 class="titulo">Nuestras <em>especialidades</em></h2>
-<hr class="regla">
-<p class="texto">Balayage · AirTouch · Diseño de color y colorimetría · Rubios luminosos y platinados · Morena iluminada · Babylights y face framing · Corrección de color · Corte y secado · Maquillaje profesional</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Specialties</p>
-<h2 class="titulo">Our <em>specialties</em></h2>
-<hr class="regla">
-<p class="texto">Balayage · AirTouch · Color design and colorimetry · Luminous and platinum blondes · Brightened brunette · Babylights and face framing · Color correction · Cut and blow-dry · Professional makeup</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:5"><div class="giro" data-n="5">
-      <img class="pagina" alt="Página 5 del catálogo: Nuestras especialidades" data-alt-en="Catalog page 5: Our specialties" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:42.46;--ahm:217.53"><div class="flota" style="--i:5"><div class="giro giro--galeria solo-logo" data-n="5">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:0.50;--y:6.00;--w:32.00;--r:-1.6deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:8.39s;--del:-4.45s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/05_0.webp" width="640" height="385" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/05_0_m.webp" width="1000" height="548" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:11.936;--msx:50;--msy:10.404"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="5-0-t" style="--tx:9.688;--ty:34.769;--tw:80.625;--mtx:7.700;--mty:31.394;--mtw:84.600;--tt:3.2cqw;--ttm:10.52cqw"><div class="l-es"><p class="etiqueta">01 · Especialidades</p><h2 class="titulo">Nuestras <em>especialidades</em></h2></div><div class="l-en" lang="en"><p class="etiqueta">01 · Specialties</p><h2 class="titulo">Our <em>specialties</em></h2></div></div>
+        </figure>
+        <figure class="pz" style="--x:33.50;--y:0.00;--w:32.00;--r:1.4deg;--px:0.96;--py:49.79;--pw:92.00;--pr:-1.2deg;--d:8.94s;--del:-5.65s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/05_1.webp" width="640" height="789" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/05_1_m.webp" width="920" height="960" alt="" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="5-1-t" style="--tx:9.688;--ty:7.856;--tw:80.625;--mtx:7.978;--mty:7.649;--mtw:84.043"><div class="l-es"><ol class="pz__lista"><li><b>01</b><span>Balayage</span><small>Luz natural con transiciones difuminadas.</small></li><li><b>02</b><span>AirTouch</span><small>Rubios de transición suave desde la raíz.</small></li><li><b>03</b><span>Diseño de color y colorimetría</span><small>Colorimetría pensada para cada persona.</small></li><li><b>04</b><span>Rubios luminosos y platinados</span><small>Color luminoso con atención al cabello.</small></li><li><b>05</b><span>Morena iluminada</span><small>Luz y dimensión sobre bases oscuras.</small></li></ol></div><div class="l-en" lang="en"><ol class="pz__lista"><li><b>01</b><span>Balayage</span><small>Natural light with soft, blended transitions.</small></li><li><b>02</b><span>AirTouch</span><small>Blondes with a soft transition from the root.</small></li><li><b>03</b><span>Color design and colorimetry</span><small>Colorimetry designed for each person.</small></li><li><b>04</b><span>Luminous and platinum blondes</span><small>Luminous color with care for the hair.</small></li><li><b>05</b><span>Brightened brunette</span><small>Light and dimension on dark bases.</small></li></ol></div></div>
+        </figure>
+        <figure class="pz" style="--x:67.50;--y:9.00;--w:32.00;--r:-1.2deg;--px:7.04;--py:140.75;--pw:92.00;--pr:1.2deg;--d:8.77s;--del:-5.53s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/05_2.webp" width="640" height="569" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/05_2_m.webp" width="920" height="728" alt="" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="5-2-t" style="--tx:9.688;--ty:10.888;--tw:80.625;--mtx:7.978;--mty:10.085;--mtw:84.043"><div class="l-es"><ol class="pz__lista"><li><b>06</b><span>Babylights y face framing</span><small>Reflejos finos que iluminan el rostro.</small></li><li><b>07</b><span>Corrección de color</span><small>Ajustes de color y recuperación del tono.</small></li><li><b>08</b><span>Corte y secado</span><small>Forma y movimiento en cada acabado.</small></li><li><b>09</b><span>Maquillaje profesional</span><small>Full glam para ocasiones especiales.</small></li></ol></div><div class="l-en" lang="en"><ol class="pz__lista"><li><b>06</b><span>Babylights and face framing</span><small>Fine highlights that brighten the face.</small></li><li><b>07</b><span>Color correction</span><small>Color adjustments and tone recovery.</small></li><li><b>08</b><span>Cut and blow-dry</span><small>Shape and movement in every finish.</small></li><li><b>09</b><span>Professional makeup</span><small>Full glam for special occasions.</small></li></ol></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="5" aria-label="Ampliar la página 5" data-aria-es="Ampliar la página 5" data-aria-en="Zoom in on page 5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:5" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p6" data-n="6" data-lado="der" aria-label="Página 6: El talento tiene rostro" data-aria-es="Página 6: El talento tiene rostro" data-aria-en="Page 6: Talent has a face">
+<section class="pliego pliego--lino" id="p6" data-n="6" data-lado="der" aria-label="Página 6: El talento tiene rostro" data-aria-es="Página 6: El talento tiene rostro" data-aria-en="Page 6: Talent has a face">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · El equipo</p>
-<h2 class="titulo">El talento <em>tiene rostro.</em></h2>
-<hr class="regla">
-<p class="texto">Color, corte, maquillaje y atención personalizada, reunidos en un solo equipo.</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · The team</p>
-<h2 class="titulo">Talent <em>has a face.</em></h2>
-<hr class="regla">
-<p class="texto">Color, cuts, makeup and personal attention, brought together in one team.</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:6"><div class="giro" data-n="6">
-      <img class="pagina" alt="Página 6 del catálogo: El talento tiene rostro" data-alt-en="Catalog page 6: Talent has a face" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.74%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:58.10;--ahm:199.80"><div class="flota" style="--i:6"><div class="giro giro--galeria solo-logo" data-n="6">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.00;--y:10.00;--w:33.00;--r:-1.5deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:8.94s;--del:-4.93s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/06_0.webp" width="660" height="902" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/06_0_m.webp" width="1000" height="880" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.394;--sy:5.099;--msx:50;--msy:6.475"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="6-0-t" style="--tx:9.394;--ty:14.855;--tw:81.212;--mtx:7.700;--mty:19.539;--mtw:84.600"><div class="l-es"><p class="etiqueta">01 · El equipo</p><h2 class="titulo">El talento <em>tiene rostro.</em></h2><hr class="regla"><p class="texto">Color, corte, maquillaje y atención personalizada, reunidos en un solo equipo.</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · The team</p><h2 class="titulo">Talent <em>has a face.</em></h2><hr class="regla"><p class="texto">Color, cuts, makeup and personal attention, brought together in one team.</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:36.00;--y:0.00;--w:63.00;--r:1.2deg;--px:0.48;--py:83.03;--pw:96.00;--pr:-1.2deg;--d:7.95s;--del:-1.57s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/06_1.webp" width="1260" height="1080" alt="Jennifer, Adrian Torres y Paula Avendaño" data-alt-es="Jennifer, Adrian Torres y Paula Avendaño" data-alt-en="Jennifer, Adrian Torres and Paula Avendaño" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/06_1_m.webp" width="960" height="1128" alt="Jennifer, Adrian Torres y Paula Avendaño" data-alt-es="Jennifer, Adrian Torres y Paula Avendaño" data-alt-en="Jennifer, Adrian Torres and Paula Avendaño" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="6-1-c" style="--tx:6.508;--ty:80.063;--tw:86.984;--mtx:7.833;--mty:58.653;--mtw:84.333"><div class="l-es"><p class="pz__sub">De izquierda a derecha</p><ul class="pz__nombres"><li><b>Jennifer</b><span>Asistente</span></li><li><b>Adrian Torres</b><span>Fundador y director creativo</span></li><li><b>Paula Avendaño</b><span>Asistente y mano derecha de Adrian Torres</span></li></ul></div><div class="l-en" lang="en"><p class="pz__sub">From left to right</p><ul class="pz__nombres"><li><b>Jennifer</b><span>Assistant</span></li><li><b>Adrian Torres</b><span>Founder and creative director</span></li><li><b>Paula Avendaño</b><span>Assistant and right hand to Adrian Torres</span></li></ul></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="6" aria-label="Ampliar la página 6" data-aria-es="Ampliar la página 6" data-aria-en="Zoom in on page 6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:6" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p7" data-n="7" data-lado="izq" aria-label="Página 7: El equipo" data-aria-es="Página 7: El equipo" data-aria-en="Page 7: The team">
+<section class="pliego pliego--lino" id="p7" data-n="7" data-lado="izq" aria-label="Página 7: El equipo" data-aria-es="Página 7: El equipo" data-aria-en="Page 7: The team">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · El equipo</p>
-<h2 class="titulo">El <em>equipo.</em></h2>
-<hr class="regla">
-<p class="texto">Un equipo, una firma. El equipo completo de Adrian Torres Salon · Coral Gables, FL.</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · The team</p>
-<h2 class="titulo">The <em>team.</em></h2>
-<hr class="regla">
-<p class="texto">One team, one signature. The full Adrian Torres Salon team · Coral Gables, FL.</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:7"><div class="giro" data-n="7">
-      <img class="pagina" alt="Página 7 del catálogo: El equipo" data-alt-en="Catalog page 7: The team" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:49.12;--ahm:153.81"><div class="flota" style="--i:7"><div class="giro giro--galeria solo-logo" data-n="7">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:0.50;--y:12.00;--w:31.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.44s;--del:-0.91s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/07_0.webp" width="620" height="682" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/07_0_m.webp" width="1000" height="872" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:10.000;--sy:6.741;--msx:50;--msy:6.537"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="7-0-t" style="--tx:10.000;--ty:19.638;--tw:80.000;--mtx:7.700;--mty:19.727;--mtw:84.600"><div class="l-es"><p class="etiqueta">01 · El equipo</p><h2 class="titulo">El <em>equipo.</em></h2><hr class="regla"><p class="texto">Un equipo, una firma.</p><p class="pz__sub">Adrian Torres Salon · Coral Gables, FL</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · The team</p><h2 class="titulo">The <em>team.</em></h2><hr class="regla"><p class="texto">One team, one signature.</p><p class="pz__sub">Adrian Torres Salon · Coral Gables, FL</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:33.50;--y:0.00;--w:66.00;--r:1deg;--px:0.24;--py:82.19;--pw:98.00;--pr:-1.2deg;--d:8.48s;--del:-0.43s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/07_1.webp" width="1320" height="896" alt="El equipo completo de Adrian Torres Salon" data-alt-es="El equipo completo de Adrian Torres Salon" data-alt-en="The full Adrian Torres Salon team" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/07_1_m.webp" width="980" height="676" alt="El equipo completo de Adrian Torres Salon" data-alt-es="El equipo completo de Adrian Torres Salon" data-alt-en="The full Adrian Torres Salon team" loading="lazy" decoding="async"></span>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="7" aria-label="Ampliar la página 7" data-aria-es="Ampliar la página 7" data-aria-en="Zoom in on page 7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:7" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p8" data-n="8" data-lado="der" aria-label="Página 8: Marifer Soto" data-aria-es="Página 8: Marifer Soto" data-aria-en="Page 8: Marifer Soto">
+<section class="pliego pliego--lino" id="p8" data-n="8" data-lado="der" aria-label="Página 8: Marifer Soto" data-aria-es="Página 8: Marifer Soto" data-aria-en="Page 8: Marifer Soto">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Especialista</p>
-<h2 class="titulo">Marifer <em>Soto</em></h2>
-<hr class="regla">
-<p class="texto">Rubios luminosos y dimensión natural. 6+ años de experiencia.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/mariaferhairstylist/" target="_blank" rel="noopener">@mariaferhairstylist <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Specialist</p>
-<h2 class="titulo">Marifer <em>Soto</em></h2>
-<hr class="regla">
-<p class="texto">Luminous blondes and natural dimension. 6+ years of experience.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/mariaferhairstylist/" target="_blank" rel="noopener">@mariaferhairstylist <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:8"><div class="giro" data-n="8">
-      <img class="pagina" alt="Página 8 del catálogo: Marifer Soto. Abajo, una clienta con balayage rubio ondulado y la capa negra del salón" data-alt-en="Catalog page 8: Marifer Soto. Below, a client with wavy blonde balayage wearing the salon’s black cape" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:5.7%;top:74.79%;width:27.5%;height:3.8%" href="https://www.instagram.com/mariaferhairstylist/" target="_blank" rel="noopener" aria-label="Abrir enlace"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:5.7%;top:74.79%;width:27.5%;height:3.8%" href="https://www.instagram.com/mariaferhairstylist/" target="_blank" rel="noopener" aria-label="Open link"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:68.32;--ahm:341.29"><div class="flota" style="--i:8"><div class="giro giro--galeria solo-logo" data-n="8">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:32.00;--y:0.00;--w:66.00;--r:-1deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.13s;--del:-5.77s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/08_0.webp" width="1320" height="1004" alt="Marifer Soto" data-alt-es="Marifer Soto" data-alt-en="Marifer Soto" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/08_0_m.webp" width="1000" height="1833" alt="Marifer Soto" data-alt-es="Marifer Soto" data-alt-en="Marifer Soto" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:6.212;--sy:6.574;--msx:50;--msy:3.109"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="8-0-t" style="--tx:6.212;--ty:15.339;--tw:33.073;--mtx:7.700;--mty:9.382;--mtw:84.600"><div class="l-es"><p class="etiqueta">01 · Especialista</p><h2 class="titulo">Marifer <em>Soto</em></h2><hr class="regla"><p class="pz__sub">Rubios luminosos y dimensión natural</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · Specialist</p><h2 class="titulo">Marifer <em>Soto</em></h2><hr class="regla"><p class="pz__sub">Luminous blondes and natural dimension</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:2.00;--y:29.12;--w:56.00;--r:2deg;--px:0.48;--py:178.34;--pw:96.00;--pr:-1.2deg;--d:6.80s;--del:-4.23s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/08_1.webp" width="1120" height="724" alt="Rubio de Marifer Soto" data-alt-es="Rubio de Marifer Soto" data-alt-en="Blonde by Marifer Soto" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/08_1_m.webp" width="960" height="1589" alt="Rubio de Marifer Soto" data-alt-es="Rubio de Marifer Soto" data-alt-en="Blonde by Marifer Soto" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="8-1-t" style="--tx:51.190;--ty:26.684;--tw:41.488;--mtx:7.833;--mty:68.909;--mtw:84.333"><div class="l-es"><p class="texto">Reflejos trabajados para iluminar el rostro y conservar movimiento.</p><hr class="regla"><p class="pz__sub">6+ años de experiencia</p><a class="pz__boton" href="https://www.instagram.com/mariaferhairstylist/" target="_blank" rel="noopener">@mariaferhairstylist</a></div><div class="l-en" lang="en"><p class="texto">Highlights crafted to brighten the face and keep the hair moving.</p><hr class="regla"><p class="pz__sub">6+ years of experience</p><a class="pz__boton" href="https://www.instagram.com/mariaferhairstylist/" target="_blank" rel="noopener">@mariaferhairstylist</a></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="8" aria-label="Ampliar la página 8" data-aria-es="Ampliar la página 8" data-aria-en="Zoom in on page 8"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:8" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p9" data-n="9" data-lado="izq" aria-label="Página 9: Carlos Lemus" data-aria-es="Página 9: Carlos Lemus" data-aria-en="Page 9: Carlos Lemus">
+<section class="pliego pliego--lino" id="p9" data-n="9" data-lado="izq" aria-label="Página 9: Carlos Lemus" data-aria-es="Página 9: Carlos Lemus" data-aria-en="Page 9: Carlos Lemus">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Especialista</p>
-<h2 class="titulo">Carlos <em>Lemus</em></h2>
-<hr class="regla">
-<p class="texto">Color y transformación.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/lemusstylist/" target="_blank" rel="noopener">@lemusstylist <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Specialist</p>
-<h2 class="titulo">Carlos <em>Lemus</em></h2>
-<hr class="regla">
-<p class="texto">Color and transformation.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/lemusstylist/" target="_blank" rel="noopener">@lemusstylist <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:9"><div class="giro" data-n="9">
-      <img class="pagina" alt="Página 9 del catálogo: Carlos Lemus" data-alt-en="Catalog page 9: Carlos Lemus" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:67.19%;top:67.53%;width:21.99%;height:3.7%" href="https://www.instagram.com/lemusstylist/" target="_blank" rel="noopener" aria-label="Abrir enlace"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:67.19%;top:67.53%;width:21.99%;height:3.7%" href="https://www.instagram.com/lemusstylist/" target="_blank" rel="noopener" aria-label="Open link"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:64.84;--ahm:309.24"><div class="flota" style="--i:9"><div class="giro giro--galeria solo-logo" data-n="9">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:2.00;--y:0.00;--w:66.00;--r:1deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.88s;--del:-2.24s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/09_0.webp" width="1320" height="884" alt="Carlos Lemus" data-alt-es="Carlos Lemus" data-alt-en="Carlos Lemus" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/09_0_m.webp" width="1000" height="1569" alt="Carlos Lemus" data-alt-es="Carlos Lemus" data-alt-en="Carlos Lemus" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:6.212;--sy:7.466;--msx:50;--msy:3.634"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="9-0-t" style="--tx:65.139;--ty:17.421;--tw:28.649;--mtx:7.700;--mty:10.965;--mtw:84.600;--tt:4.68cqw"><div class="l-es"><p class="etiqueta">01 · Especialista</p><h2 class="titulo">Carlos <em>Lemus</em></h2><hr class="regla"><p class="pz__sub">Color y transformación</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · Specialist</p><h2 class="titulo">Carlos <em>Lemus</em></h2><hr class="regla"><p class="pz__sub">Color and transformation</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:42.00;--y:25.64;--w:56.00;--r:-2deg;--px:0.48;--py:151.87;--pw:96.00;--pr:-1.2deg;--d:6.84s;--del:-5.20s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/09_1.webp" width="1120" height="724" alt="Trabajo de color de Carlos Lemus" data-alt-es="Trabajo de color de Carlos Lemus" data-alt-en="Color work by Carlos Lemus" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/09_1_m.webp" width="960" height="1534" alt="Trabajo de color de Carlos Lemus" data-alt-es="Trabajo de color de Carlos Lemus" data-alt-en="Color work by Carlos Lemus" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="9-1-t" style="--tx:50.623;--ty:29.982;--tw:42.056;--mtx:7.833;--mty:72.332;--mtw:84.333"><div class="l-es"><p class="texto">Técnicas de color aplicadas con precisión y atención al acabado.</p><hr class="regla"><a class="pz__boton" href="https://www.instagram.com/lemusstylist/" target="_blank" rel="noopener">@lemusstylist</a></div><div class="l-en" lang="en"><p class="texto">Color techniques applied with precision and attention to the finish.</p><hr class="regla"><a class="pz__boton" href="https://www.instagram.com/lemusstylist/" target="_blank" rel="noopener">@lemusstylist</a></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="9" aria-label="Ampliar la página 9" data-aria-es="Ampliar la página 9" data-aria-en="Zoom in on page 9"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:9" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p10" data-n="10" data-lado="der" aria-label="Página 10: Antony Tavarez" data-aria-es="Página 10: Antony Tavarez" data-aria-en="Page 10: Antony Tavarez">
+<section class="pliego pliego--lino" id="p10" data-n="10" data-lado="der" aria-label="Página 10: Antony Tavarez" data-aria-es="Página 10: Antony Tavarez" data-aria-en="Page 10: Antony Tavarez">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Especialista</p>
-<h2 class="titulo">Antony <em>Tavarez</em></h2>
-<hr class="regla">
-<p class="texto">Rubios platinados. 12+ años de experiencia.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Specialist</p>
-<h2 class="titulo">Antony <em>Tavarez</em></h2>
-<hr class="regla">
-<p class="texto">Platinum blondes. 12+ years of experience.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:10"><div class="giro" data-n="10">
-      <img class="pagina" alt="Página 10 del catálogo: Antony Tavarez" data-alt-en="Catalog page 10: Antony Tavarez" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:5.74%;top:74.79%;width:27.5%;height:3.8%" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener" aria-label="Abrir enlace"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:5.74%;top:74.79%;width:27.5%;height:3.8%" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener" aria-label="Open link"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:66.00;--ahm:322.52"><div class="flota" style="--i:10"><div class="giro giro--galeria solo-logo" data-n="10">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:32.00;--y:0.00;--w:66.00;--r:-1deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:8.23s;--del:-2.57s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/10_0.webp" width="1320" height="924" alt="Antony Tavarez" data-alt-es="Antony Tavarez" data-alt-en="Antony Tavarez" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/10_0_m.webp" width="1000" height="1629" alt="Antony Tavarez" data-alt-es="Antony Tavarez" data-alt-en="Antony Tavarez" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:6.212;--sy:7.143;--msx:50;--msy:3.499"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="10-0-t" style="--tx:6.212;--ty:16.667;--tw:29.721;--mtx:7.700;--mty:10.559;--mtw:84.600;--tt:4.73cqw"><div class="l-es"><p class="etiqueta">01 · Especialista</p><h2 class="titulo">Antony <em>Tavarez</em></h2><hr class="regla"><p class="pz__sub">Rubios platinados</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · Specialist</p><h2 class="titulo">Antony <em>Tavarez</em></h2><hr class="regla"><p class="pz__sub">Platinum blondes</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:2.00;--y:26.80;--w:56.00;--r:2deg;--px:0.48;--py:157.90;--pw:96.00;--pr:-1.2deg;--d:8.25s;--del:-1.24s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/10_1.webp" width="1120" height="724" alt="Rubio de Antony Tavarez" data-alt-es="Rubio de Antony Tavarez" data-alt-en="Blonde by Antony Tavarez" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/10_1_m.webp" width="960" height="1606" alt="Rubio de Antony Tavarez" data-alt-es="Rubio de Antony Tavarez" data-alt-en="Blonde by Antony Tavarez" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="10-1-t" style="--tx:50.518;--ty:26.623;--tw:42.160;--mtx:7.833;--mty:69.233;--mtw:84.333"><div class="l-es"><p class="texto">Rubios de alto impacto, acabados pulidos y movimiento luminoso.</p><hr class="regla"><p class="pz__sub">12+ años de experiencia</p><a class="pz__boton" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony</a></div><div class="l-en" lang="en"><p class="texto">High-impact blondes, polished finishes and luminous movement.</p><hr class="regla"><p class="pz__sub">12+ years of experience</p><a class="pz__boton" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony</a></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="10" aria-label="Ampliar la página 10" data-aria-es="Ampliar la página 10" data-aria-en="Zoom in on page 10"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:10" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p11" data-n="11" data-lado="izq" aria-label="Página 11: Ingrid Acosta" data-aria-es="Página 11: Ingrid Acosta" data-aria-en="Page 11: Ingrid Acosta">
+<section class="pliego pliego--lino" id="p11" data-n="11" data-lado="izq" aria-label="Página 11: Ingrid Acosta" data-aria-es="Página 11: Ingrid Acosta" data-aria-en="Page 11: Ingrid Acosta">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Maquillaje</p>
-<h2 class="titulo">Ingrid <em>Acosta</em></h2>
-<hr class="regla">
-<p class="texto">Maquillaje profesional · Full glam. 10+ años de experiencia.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/beauty_equals_love/" target="_blank" rel="noopener">@beauty_equals_love <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Makeup</p>
-<h2 class="titulo">Ingrid <em>Acosta</em></h2>
-<hr class="regla">
-<p class="texto">Professional makeup · Full glam. 10+ years of experience.</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/beauty_equals_love/" target="_blank" rel="noopener">@beauty_equals_love <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:11"><div class="giro" data-n="11">
-      <img class="pagina" alt="Página 11 del catálogo: Ingrid Acosta" data-alt-en="Catalog page 11: Ingrid Acosta" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:61.37%;top:71.35%;width:28.44%;height:3.67%" href="https://www.instagram.com/beauty_equals_love/" target="_blank" rel="noopener" aria-label="Abrir enlace"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:61.37%;top:71.35%;width:28.44%;height:3.67%" href="https://www.instagram.com/beauty_equals_love/" target="_blank" rel="noopener" aria-label="Open link"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:72.96;--ahm:348.09"><div class="flota" style="--i:11"><div class="giro giro--galeria solo-logo" data-n="11">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:2.00;--y:0.00;--w:66.00;--r:1deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.85s;--del:-3.36s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/11_0.webp" width="1320" height="1164" alt="Ingrid Acosta" data-alt-es="Ingrid Acosta" data-alt-en="Ingrid Acosta" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/11_0_m.webp" width="1000" height="1983" alt="Ingrid Acosta" data-alt-es="Ingrid Acosta" data-alt-en="Ingrid Acosta" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:6.212;--sy:5.670;--msx:50;--msy:2.875"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="11-0-t" style="--tx:51.336;--ty:13.230;--tw:42.451;--mtx:7.700;--mty:8.676;--mtw:84.600"><div class="l-es"><p class="etiqueta">01 · Maquillaje</p><h2 class="titulo">Ingrid <em>Acosta</em></h2><hr class="regla"><p class="pz__sub">Maquillaje profesional<br>Full glam</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · Makeup</p><h2 class="titulo">Ingrid <em>Acosta</em></h2><hr class="regla"><p class="pz__sub">Professional makeup<br>Full glam</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:42.00;--y:33.76;--w:56.00;--r:-2deg;--px:0.48;--py:193.25;--pw:96.00;--pr:-1.2deg;--d:9.36s;--del:-2.79s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/11_1.webp" width="1120" height="724" alt="Trabajo de maquillaje de Ingrid Acosta" data-alt-es="Trabajo de maquillaje de Ingrid Acosta" data-alt-en="Makeup work by Ingrid Acosta" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/11_1_m.webp" width="960" height="1508" alt="Trabajo de maquillaje de Ingrid Acosta" data-alt-es="Trabajo de maquillaje de Ingrid Acosta" data-alt-en="Makeup work by Ingrid Acosta" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="11-1-t" style="--tx:54.801;--ty:26.644;--tw:37.877;--mtx:7.833;--mty:67.237;--mtw:84.333"><div class="l-es"><p class="texto">Maquillaje que acompaña el diseño de imagen y resalta cada detalle.</p><hr class="regla"><p class="pz__sub">10+ años de experiencia</p><a class="pz__boton" href="https://www.instagram.com/beauty_equals_love/" target="_blank" rel="noopener">@beauty_equals_love</a></div><div class="l-en" lang="en"><p class="texto">Makeup that completes the look and brings out every detail.</p><hr class="regla"><p class="pz__sub">10+ years of experience</p><a class="pz__boton" href="https://www.instagram.com/beauty_equals_love/" target="_blank" rel="noopener">@beauty_equals_love</a></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="11" aria-label="Ampliar la página 11" data-aria-es="Ampliar la página 11" data-aria-en="Zoom in on page 11"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:11" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p12" data-n="12" data-lado="der" aria-label="Página 12: Atención al cliente · Paula Avendaño" data-aria-es="Página 12: Atención al cliente · Paula Avendaño" data-aria-en="Page 12: Client care · Paula Avendaño">
+<section class="pliego pliego--lino" id="p12" data-n="12" data-lado="der" aria-label="Página 12: Atención al cliente · Paula Avendaño" data-aria-es="Página 12: Atención al cliente · Paula Avendaño" data-aria-en="Page 12: Client care · Paula Avendaño">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">01 · Atención al cliente</p>
-<h2 class="titulo">El lujo <em>también se siente.</em></h2>
-<hr class="regla">
-<p class="texto">Paula Avendaño, mano derecha de Adrian Torres y su asistente. Front desk, pedidos y atención: ella hace que todo fluya.</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">01 · Client care</p>
-<h2 class="titulo">Luxury <em>you can feel.</em></h2>
-<hr class="regla">
-<p class="texto">Paula Avendaño, Adrian Torres&#x27;s right hand and assistant. Front desk, orders and client care: she makes everything flow.</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:12"><div class="giro" data-n="12">
-      <img class="pagina" alt="Página 12 del catálogo: Atención al cliente · Paula Avendaño" data-alt-en="Catalog page 12: Client care · Paula Avendaño" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:54.66;--ahm:341.26"><div class="flota" style="--i:12"><div class="giro giro--galeria solo-logo" data-n="12">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:0.50;--y:0.00;--w:60.00;--r:-0.8deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.92s;--del:-3.94s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/12_0.webp" width="1200" height="884" alt="Paula Avendaño" data-alt-es="Paula Avendaño" data-alt-en="Paula Avendaño" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/12_0_m.webp" width="1000" height="2136" alt="Paula Avendaño" data-alt-es="Paula Avendaño" data-alt-en="Paula Avendaño" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:6.833;--sy:7.466;--msx:50;--msy:2.669"><div class="disco" aria-hidden="true"><i class="ico-horquilla"></i></div></div>
+          <div class="pz__txt" data-k="12-0-t" style="--tx:57.969;--ty:17.421;--tw:35.197;--mtx:7.700;--mty:8.053;--mtw:84.600;--tt:4.4cqw"><div class="l-es"><p class="etiqueta">01 · Atención al cliente</p><h2 class="titulo">El lujo <em>también se siente.</em></h2><hr class="regla"><p class="pz__sub">Paula Avendaño</p><p class="texto">Mano derecha de Adrian Torres y su asistente. Front desk, pedidos y atención: ella hace que todo fluya.</p></div><div class="l-en" lang="en"><p class="etiqueta">01 · Client care</p><h2 class="titulo">Luxury <em>you can feel.</em></h2><hr class="regla"><p class="pz__sub">Paula Avendaño</p><p class="texto">Adrian Torres&#x27;s right hand and assistant. Front desk, orders and client care: she makes everything flow.</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:60.50;--y:0.00;--w:19.00;--r:2deg;--px:1.00;--py:208.58;--pw:47.00;--pr:-1.2deg;--d:8.53s;--del:-0.86s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/12_1.webp" width="380" height="511" alt="Viviana" data-alt-es="Viviana" data-alt-en="Viviana" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/12_1_m.webp" width="470" height="644" alt="Viviana" data-alt-es="Viviana" data-alt-en="Viviana" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="12-1-c" style="--tx:16.316;--ty:75.706;--tw:67.368;--mtx:13.191;--mty:76.499;--mtw:73.617"><div class="l-es"><p class="pz__cap">Viviana<small class="pz__desc">Recepción</small></p></div><div class="l-en" lang="en"><p class="pz__cap">Viviana<small class="pz__desc">Reception</small></p></div></div>
+        </figure>
+        <figure class="pz" style="--x:80.50;--y:3.00;--w:19.00;--r:-1.5deg;--px:52.00;--py:211.58;--pw:47.00;--pr:1.2deg;--d:6.43s;--del:-2.25s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/12_2.webp" width="380" height="503" alt="Claudia" data-alt-es="Claudia" data-alt-en="Claudia" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/12_2_m.webp" width="470" height="634" alt="Claudia" data-alt-es="Claudia" data-alt-en="Claudia" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="12-2-c" style="--tx:16.316;--ty:75.345;--tw:67.368;--mtx:13.191;--mty:76.124;--mtw:73.617"><div class="l-es"><p class="pz__cap">Claudia<small class="pz__desc">Asistente</small></p></div><div class="l-en" lang="en"><p class="pz__cap">Claudia<small class="pz__desc">Assistant</small></p></div></div>
+        </figure>
+        <figure class="pz" style="--x:61.50;--y:23.55;--w:19.00;--r:-1.8deg;--px:1.00;--py:269.98;--pw:47.00;--pr:-1.2deg;--d:7.28s;--del:-4.86s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/12_3.webp" width="380" height="512" alt="Jennifer" data-alt-es="Jennifer" data-alt-en="Jennifer" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/12_3_m.webp" width="470" height="646" alt="Jennifer" data-alt-es="Jennifer" data-alt-en="Jennifer" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="12-3-c" style="--tx:16.316;--ty:75.758;--tw:67.368;--mtx:13.191;--mty:76.553;--mtw:73.617"><div class="l-es"><p class="pz__cap">Jennifer<small class="pz__desc">Asistente</small></p></div><div class="l-en" lang="en"><p class="pz__cap">Jennifer<small class="pz__desc">Assistant</small></p></div></div>
+        </figure>
+        <figure class="pz" style="--x:80.50;--y:26.17;--w:19.00;--r:1.6deg;--px:52.00;--py:272.98;--pw:47.00;--pr:1.2deg;--d:8.61s;--del:-3.61s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/12_4.webp" width="380" height="510" alt="Barbara" data-alt-es="Barbara" data-alt-en="Barbara" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/12_4_m.webp" width="470" height="643" alt="Barbara" data-alt-es="Barbara" data-alt-en="Barbara" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="12-4-c" style="--tx:16.316;--ty:75.655;--tw:67.368;--mtx:13.191;--mty:76.445;--mtw:73.617"><div class="l-es"><p class="pz__cap">Barbara<small class="pz__desc">Asistente</small></p></div><div class="l-en" lang="en"><p class="pz__cap">Barbara<small class="pz__desc">Assistant</small></p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="12" aria-label="Ampliar la página 12" data-aria-es="Ampliar la página 12" data-aria-en="Zoom in on page 12"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:12" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p13" data-n="13" data-lado="izq" aria-label="Página 13: Descubre el color · Índice de trabajos" data-aria-es="Página 13: Descubre el color · Índice de trabajos" data-aria-en="Page 13: Discover the color · Index of work">
+<section class="pliego pliego--lino" id="p13" data-n="13" data-lado="izq" aria-label="Página 13: Descubre el color · Índice de trabajos" data-aria-es="Página 13: Descubre el color · Índice de trabajos" data-aria-en="Page 13: Discover the color · Index of work">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Índice de trabajos</p>
-<h2 class="titulo">Descubre <em>el color.</em></h2>
-<hr class="regla">
-<p class="texto">Explora una selección de trabajos reales realizados en el salón.</p>
-<div class="acciones"><a class="enlace" href="#p14" data-ir="14">Transformaciones <span aria-hidden="true">→</span></a><a class="enlace" href="#p15" data-ir="15">Balayage <span aria-hidden="true">→</span></a><a class="enlace" href="#p16" data-ir="16">Rubios y AirTouch <span aria-hidden="true">→</span></a><a class="enlace" href="#p17" data-ir="17">Diseño de color <span aria-hidden="true">→</span></a><a class="enlace" href="#p18" data-ir="18">Color cálido <span aria-hidden="true">→</span></a><a class="enlace" href="#p19" data-ir="19">Salud capilar <span aria-hidden="true">→</span></a><a class="enlace" href="#p20" data-ir="20">Productos <span aria-hidden="true">→</span></a><a class="enlace" href="#p21" data-ir="21">Rubios de autor <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Index of work</p>
-<h2 class="titulo">Discover <em>the color.</em></h2>
-<hr class="regla">
-<p class="texto">Explore a selection of real work created at the salon.</p>
-<div class="acciones"><a class="enlace" href="#p14" data-ir="14">Transformations <span aria-hidden="true">→</span></a><a class="enlace" href="#p15" data-ir="15">Balayage <span aria-hidden="true">→</span></a><a class="enlace" href="#p16" data-ir="16">Blondes &amp; AirTouch <span aria-hidden="true">→</span></a><a class="enlace" href="#p17" data-ir="17">Color design <span aria-hidden="true">→</span></a><a class="enlace" href="#p18" data-ir="18">Warm color <span aria-hidden="true">→</span></a><a class="enlace" href="#p19" data-ir="19">Hair health <span aria-hidden="true">→</span></a><a class="enlace" href="#p20" data-ir="20">Products <span aria-hidden="true">→</span></a><a class="enlace" href="#p21" data-ir="21">Signature blondes <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:13"><div class="giro" data-n="13">
-      <img class="pagina" alt="Página 13 del catálogo: Descubre el color · Índice de trabajos" data-alt-en="Catalog page 13: Discover the color · Index of work" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:57.58%;top:86.93%;width:6.99%;height:1.56%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.2%;top:87.14%;width:9.41%;height:1.35%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:8.87%;top:38.07%;width:22.46%;height:21.46%" href="#p14" data-ir="14" aria-label="Ir a la página 14"></a><a class="zona" style="left:33.98%;top:38.07%;width:22.46%;height:21.46%" href="#p15" data-ir="15" aria-label="Ir a la página 15"></a><a class="zona" style="left:59.06%;top:38.07%;width:22.46%;height:21.46%" href="#p16" data-ir="16" aria-label="Ir a la página 16"></a><a class="zona" style="left:8.87%;top:61.07%;width:22.46%;height:21.43%" href="#p17" data-ir="17" aria-label="Ir a la página 17"></a><a class="zona" style="left:33.98%;top:61.07%;width:22.46%;height:21.43%" href="#p18" data-ir="18" aria-label="Ir a la página 18"></a><a class="zona" style="left:59.06%;top:61.07%;width:22.46%;height:21.43%" href="#p19" data-ir="19" aria-label="Ir a la página 19"></a></div><div class="l-en"><a class="zona" style="left:57.7%;top:87.14%;width:6.05%;height:1.35%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.2%;top:87.14%;width:5.74%;height:1.35%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:8.87%;top:38.07%;width:22.46%;height:21.46%" href="#p14" data-ir="14" aria-label="Go to page 14"></a><a class="zona" style="left:33.98%;top:38.07%;width:22.46%;height:21.46%" href="#p15" data-ir="15" aria-label="Go to page 15"></a><a class="zona" style="left:59.06%;top:38.07%;width:22.46%;height:21.46%" href="#p16" data-ir="16" aria-label="Go to page 16"></a><a class="zona" style="left:8.87%;top:61.07%;width:22.46%;height:21.43%" href="#p17" data-ir="17" aria-label="Go to page 17"></a><a class="zona" style="left:33.98%;top:61.07%;width:22.46%;height:21.43%" href="#p18" data-ir="18" aria-label="Go to page 18"></a><a class="zona" style="left:59.06%;top:61.07%;width:22.46%;height:21.43%" href="#p19" data-ir="19" aria-label="Go to page 19"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:59.89;--ahm:295.40"><div class="flota" style="--i:13"><div class="giro giro--galeria solo-logo" data-n="13">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.00;--y:8.00;--w:31.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.23s;--del:-4.11s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/13_0.webp" width="620" height="717" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/13_0_m.webp" width="1000" height="950" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:10.000;--sy:6.414;--msx:50;--msy:5.999"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div></div>
+          <div class="pz__txt" data-k="13-0-t" style="--tx:10.000;--ty:18.683;--tw:80.000;--mtx:7.700;--mty:18.103;--mtw:84.600;--tt:4.75cqw"><div class="l-es"><p class="etiqueta">02 · Índice de trabajos</p><h2 class="titulo">Descubre <em>el color.</em></h2><hr class="regla"><p class="texto">Explora una selección de trabajos reales realizados en el salón.</p><div class="acciones"><a class="enlace" href="#p20" data-ir="20">Productos <span aria-hidden="true">→</span></a><a class="enlace" href="#p21" data-ir="21">Rubios de autor <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta">02 · Index of work</p><h2 class="titulo">Discover <em>the color.</em></h2><hr class="regla"><p class="texto">Explore a selection of real work created at the salon.</p><div class="acciones"><a class="enlace" href="#p20" data-ir="20">Products <span aria-hidden="true">→</span></a><a class="enlace" href="#p21" data-ir="21">Signature blondes <span aria-hidden="true">→</span></a></div></div></div>
+        </figure>
+        <figure class="pz" style="--x:34.00;--y:0.00;--w:21.00;--r:1.5deg;--px:1.00;--py:90.01;--pw:47.00;--pr:-1.2deg;--d:8.59s;--del:-5.10s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/13_1.webp" width="420" height="588" alt="01 Transformaciones" data-alt-es="01 Transformaciones" data-alt-en="01 Transformations" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/13_1_m.webp" width="470" height="685" alt="01 Transformaciones" data-alt-es="01 Transformaciones" data-alt-en="01 Transformations" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="13-1-c" style="--tx:14.762;--ty:74.756;--tw:70.476;--mtx:13.191;--mty:72.992;--mtw:73.617"><div class="l-es"><a class="pz__cap pz__cap--ir" href="#p14" data-ir="14">01 Transformaciones<small>Ver página 14</small></a></div><div class="l-en" lang="en"><a class="pz__cap pz__cap--ir" href="#p14" data-ir="14">01 Transformations<small>View page 14</small></a></div></div>
+        </figure>
+        <figure class="pz" style="--x:56.00;--y:3.00;--w:21.00;--r:-1.2deg;--px:52.00;--py:93.01;--pw:47.00;--pr:1.2deg;--d:6.99s;--del:-1.38s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/13_2.webp" width="420" height="559" alt="02 Balayage" data-alt-es="02 Balayage" data-alt-en="02 Balayage" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/13_2_m.webp" width="470" height="643" alt="02 Balayage" data-alt-es="02 Balayage" data-alt-en="02 Balayage" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="13-2-c" style="--tx:14.762;--ty:78.606;--tw:70.476;--mtx:13.191;--mty:77.750;--mtw:73.617"><div class="l-es"><a class="pz__cap pz__cap--ir" href="#p15" data-ir="15">02 Balayage<small>Ver página 15</small></a></div><div class="l-en" lang="en"><a class="pz__cap pz__cap--ir" href="#p15" data-ir="15">02 Balayage<small>View page 15</small></a></div></div>
+        </figure>
+        <figure class="pz" style="--x:78.00;--y:0.00;--w:21.00;--r:1.8deg;--px:1.00;--py:153.48;--pw:47.00;--pr:-1.2deg;--d:6.87s;--del:-1.35s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/13_3.webp" width="420" height="588" alt="03 Rubios y AirTouch" data-alt-es="03 Rubios y AirTouch" data-alt-en="03 Blondes &amp;amp; AirTouch" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/13_3_m.webp" width="470" height="685" alt="03 Rubios y AirTouch" data-alt-es="03 Rubios y AirTouch" data-alt-en="03 Blondes &amp;amp; AirTouch" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="13-3-c" style="--tx:14.762;--ty:74.756;--tw:70.476;--mtx:13.191;--mty:72.992;--mtw:73.617"><div class="l-es"><a class="pz__cap pz__cap--ir" href="#p16" data-ir="16">03 Rubios y AirTouch<small>Ver página 16</small></a></div><div class="l-en" lang="en"><a class="pz__cap pz__cap--ir" href="#p16" data-ir="16">03 Blondes &amp; AirTouch<small>View page 16</small></a></div></div>
+        </figure>
+        <figure class="pz" style="--x:34.00;--y:27.39;--w:21.00;--r:-1.6deg;--px:52.00;--py:156.48;--pw:47.00;--pr:1.2deg;--d:8.75s;--del:-0.78s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/13_4.webp" width="420" height="559" alt="04 Diseño de color" data-alt-es="04 Diseño de color" data-alt-en="04 Color design" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/13_4_m.webp" width="470" height="685" alt="04 Diseño de color" data-alt-es="04 Diseño de color" data-alt-en="04 Color design" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="13-4-c" style="--tx:14.762;--ty:78.606;--tw:70.476;--mtx:13.191;--mty:72.992;--mtw:73.617"><div class="l-es"><a class="pz__cap pz__cap--ir" href="#p17" data-ir="17">04 Diseño de color<small>Ver página 17</small></a></div><div class="l-en" lang="en"><a class="pz__cap pz__cap--ir" href="#p17" data-ir="17">04 Color design<small>View page 17</small></a></div></div>
+        </figure>
+        <figure class="pz" style="--x:56.00;--y:28.95;--w:21.00;--r:1.3deg;--px:1.00;--py:219.94;--pw:47.00;--pr:-1.2deg;--d:8.10s;--del:-1.28s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/13_5.webp" width="420" height="559" alt="05 Color cálido" data-alt-es="05 Color cálido" data-alt-en="05 Warm color" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/13_5_m.webp" width="470" height="685" alt="05 Color cálido" data-alt-es="05 Color cálido" data-alt-en="05 Warm color" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="13-5-c" style="--tx:14.762;--ty:78.606;--tw:70.476;--mtx:13.191;--mty:72.992;--mtw:73.617"><div class="l-es"><a class="pz__cap pz__cap--ir" href="#p18" data-ir="18">05 Color cálido<small>Ver página 18</small></a></div><div class="l-en" lang="en"><a class="pz__cap pz__cap--ir" href="#p18" data-ir="18">05 Warm color<small>View page 18</small></a></div></div>
+        </figure>
+        <figure class="pz" style="--x:78.00;--y:27.39;--w:21.00;--r:-1.4deg;--px:52.00;--py:222.94;--pw:47.00;--pr:1.2deg;--d:7.34s;--del:-2.59s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/13_6.webp" width="420" height="559" alt="06 Salud capilar" data-alt-es="06 Salud capilar" data-alt-en="06 Hair health" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/13_6_m.webp" width="470" height="685" alt="06 Salud capilar" data-alt-es="06 Salud capilar" data-alt-en="06 Hair health" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="13-6-c" style="--tx:14.762;--ty:78.606;--tw:70.476;--mtx:13.191;--mty:72.992;--mtw:73.617"><div class="l-es"><a class="pz__cap pz__cap--ir" href="#p19" data-ir="19">06 Salud capilar<small>Ver página 19</small></a></div><div class="l-en" lang="en"><a class="pz__cap pz__cap--ir" href="#p19" data-ir="19">06 Hair health<small>View page 19</small></a></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="13" aria-label="Ampliar la página 13" data-aria-es="Ampliar la página 13" data-aria-en="Zoom in on page 13"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:13" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p14" data-n="14" data-lado="der" aria-label="Página 14: El resultado" data-aria-es="Página 14: El resultado" data-aria-en="Page 14: The result">
+<section class="pliego pliego--lino" id="p14" data-n="14" data-lado="der" aria-label="Página 14: El resultado" data-aria-es="Página 14: El resultado" data-aria-en="Page 14: The result">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Transformaciones</p>
-<h2 class="titulo">El <em>resultado.</em></h2>
-<hr class="regla">
-<p class="texto">Cambios de color que se ven: trabajar la luz, el contraste y la forma.</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Transformations</p>
-<h2 class="titulo">The <em>result.</em></h2>
-<hr class="regla">
-<p class="texto">Color changes you can see: working with light, contrast and shape.</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:14"><div class="giro" data-n="14">
-      <img class="pagina" alt="Página 14 del catálogo: El resultado" data-alt-en="Catalog page 14: The result" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:47.34%;top:95.6%;width:7.03%;height:1.56%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:61.25%;top:95.81%;width:9.18%;height:1.35%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:47.46%;top:95.81%;width:6.05%;height:1.35%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:61.25%;top:95.81%;width:5.74%;height:1.35%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:67.25;--ahm:201.26"><div class="flota" style="--i:14"><div class="giro giro--galeria solo-logo" data-n="14">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:7.00;--y:10.00;--w:32.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:6.74s;--del:-4.22s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/14_0.webp" width="640" height="675" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/14_0_m.webp" width="1000" height="816" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:6.810;--msx:50;--msy:6.985"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div></div>
+          <div class="pz__txt" data-k="14-0-t" style="--tx:9.688;--ty:19.839;--tw:80.625;--mtx:7.700;--mty:21.077;--mtw:84.600;--tt:4.94cqw"><div class="l-es"><p class="etiqueta">02 · Transformaciones</p><h2 class="titulo">El <em>resultado.</em></h2><hr class="regla"><p class="texto">Cambios de color que se ven: trabajar la luz, el contraste y la forma.</p></div><div class="l-en" lang="en"><p class="etiqueta">02 · Transformations</p><h2 class="titulo">The <em>result.</em></h2><hr class="regla"><p class="texto">Color changes you can see: working with light, contrast and shape.</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:43.00;--y:0.00;--w:50.00;--r:1.2deg;--px:0.72;--py:76.60;--pw:94.00;--pr:-1.2deg;--d:8.49s;--del:-5.64s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/14_1.webp" width="1000" height="1285" alt="Transformación de color en el salón" data-alt-es="Transformación de color en el salón" data-alt-en="Color transformation at the salon" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/14_1_m.webp" width="940" height="1207" alt="Transformación de color en el salón" data-alt-es="Transformación de color en el salón" data-alt-en="Color transformation at the salon" loading="lazy" decoding="async"></span>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="14" aria-label="Ampliar la página 14" data-aria-es="Ampliar la página 14" data-aria-en="Zoom in on page 14"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:14" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p15" data-n="15" data-lado="izq" aria-label="Página 15: Luz en movimiento · Balayage" data-aria-es="Página 15: Luz en movimiento · Balayage" data-aria-en="Page 15: Light in motion · Balayage">
+<section class="pliego pliego--lino" id="p15" data-n="15" data-lado="izq" aria-label="Página 15: Luz en movimiento · Balayage" data-aria-es="Página 15: Luz en movimiento · Balayage" data-aria-en="Page 15: Light in motion · Balayage">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Balayage</p>
-<h2 class="titulo">Luz en <em>movimiento.</em></h2>
-<hr class="regla">
-<p class="texto">Rubio wow · Dimensión</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Balayage</p>
-<h2 class="titulo">Light in <em>motion.</em></h2>
-<hr class="regla">
-<p class="texto">Statement blonde · Dimension</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:15"><div class="giro" data-n="15">
-      <img class="pagina" alt="Página 15 del catálogo: Luz en movimiento · Balayage" data-alt-en="Catalog page 15: Light in motion · Balayage" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.02%;top:88.23%;width:7.03%;height:1.56%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:67.38%;top:88.44%;width:9.3%;height:1.35%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.14%;top:88.44%;width:6.05%;height:1.35%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:67.38%;top:88.44%;width:5.74%;height:1.35%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:63.58;--ahm:280.12"><div class="flota" style="--i:15"><div class="giro giro--galeria solo-logo" data-n="15">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:2.50;--y:10.00;--w:32.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:9.49s;--del:-0.07s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/15_0.webp" width="640" height="415" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/15_0_m.webp" width="1000" height="567" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:11.073;--msx:50;--msy:10.045"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div></div>
+          <div class="pz__txt" data-k="15-0-t" style="--tx:9.688;--ty:32.255;--tw:80.625;--mtx:7.700;--mty:30.312;--mtw:84.600;--tt:3.95cqw"><div class="l-es"><p class="etiqueta">02 · Balayage</p><h2 class="titulo">Luz en <em>movimiento.</em></h2></div><div class="l-en" lang="en"><p class="etiqueta">02 · Balayage</p><h2 class="titulo">Light in <em>motion.</em></h2></div></div>
+        </figure>
+        <figure class="pz" style="--x:33.50;--y:0.00;--w:35.00;--r:1deg;--px:0.96;--py:51.74;--pw:92.00;--pr:-1.2deg;--d:8.76s;--del:-0.95s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/15_1.webp" width="700" height="1102" alt="Balayage rubio en ondas" data-alt-es="Balayage rubio en ondas" data-alt-en="Wavy blonde balayage" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/15_1_m.webp" width="920" height="1462" alt="Balayage rubio en ondas" data-alt-es="Balayage rubio en ondas" data-alt-en="Wavy blonde balayage" loading="lazy" decoding="async"></span>
+        </figure>
+        <figure class="pz" style="--x:72.50;--y:1.00;--w:25.00;--r:-1.8deg;--px:1.00;--py:192.95;--pw:60.00;--pr:1.2deg;--d:9.56s;--del:-0.10s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/15_2.webp" width="500" height="684" alt="Rubio wow" data-alt-es="Rubio wow" data-alt-en="Statement blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/15_2_m.webp" width="600" height="832" alt="Rubio wow" data-alt-es="Rubio wow" data-alt-en="Statement blonde" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="15-2-c" style="--tx:12.400;--ty:86.589;--tw:75.200;--mtx:10.333;--mty:87.507;--mtw:79.333"><div class="l-es"><p class="pz__cap">Rubio wow</p></div><div class="l-en" lang="en"><p class="pz__cap">Statement blonde</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:71.50;--y:32.22;--w:25.00;--r:1.6deg;--px:39.00;--py:195.95;--pw:60.00;--pr:-1.2deg;--d:9.21s;--del:-4.09s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/15_3.webp" width="500" height="567" alt="Dimensión" data-alt-es="Dimensión" data-alt-en="Dimension" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/15_3_m.webp" width="600" height="683" alt="Dimensión" data-alt-es="Dimensión" data-alt-en="Dimension" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="15-3-c" style="--tx:12.400;--ty:83.819;--tw:75.200;--mtx:10.333;--mty:84.796;--mtw:79.333"><div class="l-es"><p class="pz__cap">Dimensión</p></div><div class="l-en" lang="en"><p class="pz__cap">Dimension</p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="15" aria-label="Ampliar la página 15" data-aria-es="Ampliar la página 15" data-aria-en="Zoom in on page 15"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:15" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p16" data-n="16" data-lado="der" aria-label="Página 16: Rubios a otra escala" data-aria-es="Página 16: Rubios a otra escala" data-aria-en="Page 16: Blondes on another level">
+<section class="pliego pliego--lino" id="p16" data-n="16" data-lado="der" aria-label="Página 16: Rubios a otra escala" data-aria-es="Página 16: Rubios a otra escala" data-aria-en="Page 16: Blondes on another level">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Rubios y AirTouch</p>
-<h2 class="titulo">Rubios <em>a otra escala.</em></h2>
-<hr class="regla"></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Blondes &amp; AirTouch</p>
-<h2 class="titulo">Blondes <em>on another level.</em></h2>
-<hr class="regla"></div></aside>
-    <div class="hoja"><div class="flota" style="--i:16"><div class="giro" data-n="16">
-      <img class="pagina" alt="Página 16 del catálogo: Rubios a otra escala. Tres clientas: rubio beige liso con mechones que enmarcan el rostro, rubio claro ondulado con la capa del salón y rubio con raíz oscura y ondas suaves" data-alt-en="Catalog page 16: Blondes on another level. Three clients: straight beige blonde with face-framing layers, wavy light blonde in the salon cape, and blonde with a dark root and soft waves" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.02%;top:88.23%;width:7.03%;height:1.56%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:67.38%;top:88.44%;width:9.3%;height:1.35%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.14%;top:88.44%;width:6.05%;height:1.35%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:67.38%;top:88.44%;width:5.74%;height:1.35%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:59.97;--ahm:288.49"><div class="flota" style="--i:16"><div class="giro giro--galeria solo-logo" data-n="16">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:2.50;--y:10.00;--w:32.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:7.56s;--del:-2.88s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/16_0.webp" width="640" height="684" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/16_0_m.webp" width="1000" height="688" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:6.726;--msx:50;--msy:8.290"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div></div>
+          <div class="pz__txt" data-k="16-0-t" style="--tx:9.688;--ty:19.594;--tw:80.625;--mtx:7.700;--mty:25.016;--mtw:84.600"><div class="l-es"><p class="etiqueta">02 · Rubios y AirTouch</p><h2 class="titulo">Rubios <em>a otra escala.</em></h2></div><div class="l-en" lang="en"><p class="etiqueta">02 · Blondes &amp; AirTouch</p><h2 class="titulo">Blondes <em>on another level.</em></h2></div></div>
+        </figure>
+        <figure class="pz" style="--x:33.50;--y:0.00;--w:35.00;--r:1deg;--px:0.96;--py:63.75;--pw:92.00;--pr:-1.2deg;--d:7.73s;--del:-2.68s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/16_1.webp" width="700" height="1131" alt="Rubio luminoso largo" data-alt-es="Rubio luminoso largo" data-alt-en="Long luminous blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/16_1_m.webp" width="920" height="1501" alt="Rubio luminoso largo" data-alt-es="Rubio luminoso largo" data-alt-en="Long luminous blonde" loading="lazy" decoding="async"></span>
+        </figure>
+        <figure class="pz" style="--x:72.50;--y:0.00;--w:25.00;--r:-1.6deg;--px:1.00;--py:208.86;--pw:60.00;--pr:1.2deg;--d:7.71s;--del:-3.95s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/16_2.webp" width="500" height="600" alt="Rubio con AirTouch" data-alt-es="Rubio con AirTouch" data-alt-en="AirTouch blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/16_2_m.webp" width="600" height="726" alt="Rubio con AirTouch" data-alt-es="Rubio con AirTouch" data-alt-en="AirTouch blonde" loading="lazy" decoding="async"></span>
+        </figure>
+        <figure class="pz" style="--x:71.50;--y:26.99;--w:25.00;--r:1.8deg;--px:39.00;--py:211.86;--pw:60.00;--pr:-1.2deg;--d:7.23s;--del:-3.81s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/16_3.webp" width="500" height="600" alt="Rubio en ondas" data-alt-es="Rubio en ondas" data-alt-en="Wavy blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/16_3_m.webp" width="600" height="726" alt="Rubio en ondas" data-alt-es="Rubio en ondas" data-alt-en="Wavy blonde" loading="lazy" decoding="async"></span>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="16" aria-label="Ampliar la página 16" data-aria-es="Ampliar la página 16" data-aria-en="Zoom in on page 16"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:16" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p17" data-n="17" data-lado="izq" aria-label="Página 17: El color se diseña" data-aria-es="Página 17: El color se diseña" data-aria-en="Page 17: Color is designed">
+<section class="pliego pliego--lino" id="p17" data-n="17" data-lado="izq" aria-label="Página 17: El color se diseña" data-aria-es="Página 17: El color se diseña" data-aria-en="Page 17: Color is designed">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Diseño de color</p>
-<h2 class="titulo">El color <em>se diseña.</em></h2>
-<hr class="regla">
-<p class="texto">Moreno oscuro · Diseño de color · Rubio radiante</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Color design</p>
-<h2 class="titulo">Color <em>is designed.</em></h2>
-<hr class="regla">
-<p class="texto">Dark brunette · Color design · Radiant blonde</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:17"><div class="giro" data-n="17">
-      <img class="pagina" alt="Página 17 del catálogo: El color se diseña" data-alt-en="Catalog page 17: Color is designed" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.02%;top:88.23%;width:7.03%;height:1.56%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:67.38%;top:88.44%;width:9.3%;height:1.35%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.14%;top:88.44%;width:6.05%;height:1.35%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:67.38%;top:88.44%;width:5.74%;height:1.35%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:58.85;--ahm:294.29"><div class="flota" style="--i:17"><div class="giro giro--galeria solo-logo" data-n="17">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.00;--y:10.00;--w:32.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:8.07s;--del:-4.84s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/17_0.webp" width="640" height="564" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/17_0_m.webp" width="1000" height="567" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:8.153;--msx:50;--msy:10.045"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div></div>
+          <div class="pz__txt" data-k="17-0-t" style="--tx:9.688;--ty:23.751;--tw:80.625;--mtx:7.700;--mty:30.312;--mtw:84.600;--tt:5.01cqw"><div class="l-es"><p class="etiqueta">02 · Diseño de color</p><h2 class="titulo">El color <em>se diseña.</em></h2></div><div class="l-en" lang="en"><p class="etiqueta">02 · Color design</p><h2 class="titulo">Color <em>is designed.</em></h2></div></div>
+        </figure>
+        <figure class="pz" style="--x:32.00;--y:0.00;--w:37.00;--r:1deg;--px:0.96;--py:51.74;--pw:92.00;--pr:-1.2deg;--d:9.47s;--del:-1.74s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/17_1.webp" width="740" height="971" alt="Moreno oscuro" data-alt-es="Moreno oscuro" data-alt-en="Dark brunette" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/17_1_m.webp" width="920" height="1213" alt="Moreno oscuro" data-alt-es="Moreno oscuro" data-alt-en="Dark brunette" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="17-1-c" style="--tx:8.824;--ty:90.314;--tw:82.351;--mtx:7.978;--mty:90.494;--mtw:84.043"><div class="l-es"><p class="pz__cap">Moreno oscuro</p></div><div class="l-en" lang="en"><p class="pz__cap">Dark brunette</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:71.00;--y:2.00;--w:28.00;--r:-1.8deg;--px:33.44;--py:168.03;--pw:62.00;--pr:1.2deg;--d:8.85s;--del:-4.23s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/17_2.webp" width="560" height="531" alt="Diseño de color" data-alt-es="Diseño de color" data-alt-en="Color design" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/17_2_m.webp" width="620" height="594" alt="Diseño de color" data-alt-es="Diseño de color" data-alt-en="Color design" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="17-2-c" style="--tx:11.071;--ty:82.908;--tw:77.857;--mtx:10.000;--mty:82.502;--mtw:80.000"><div class="l-es"><p class="pz__cap">Diseño de color</p></div><div class="l-en" lang="en"><p class="pz__cap">Color design</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:70.00;--y:25.56;--w:28.00;--r:1.6deg;--px:4.56;--py:222.41;--pw:62.00;--pr:-1.2deg;--d:8.52s;--del:-0.66s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/17_3.webp" width="560" height="606" alt="Rubio radiante" data-alt-es="Rubio radiante" data-alt-en="Radiant blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/17_3_m.webp" width="620" height="679" alt="Rubio radiante" data-alt-es="Rubio radiante" data-alt-en="Radiant blonde" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="17-3-c" style="--tx:11.071;--ty:85.016;--tw:77.857;--mtx:10.000;--mty:84.693;--mtw:80.000"><div class="l-es"><p class="pz__cap">Rubio radiante</p></div><div class="l-en" lang="en"><p class="pz__cap">Radiant blonde</p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="17" aria-label="Ampliar la página 17" data-aria-es="Ampliar la página 17" data-aria-en="Zoom in on page 17"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:17" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p18" data-n="18" data-lado="der" aria-label="Página 18: Tonos con carácter" data-aria-es="Página 18: Tonos con carácter" data-aria-en="Page 18: Tones with character">
+<section class="pliego pliego--lino" id="p18" data-n="18" data-lado="der" aria-label="Página 18: Tonos con carácter" data-aria-es="Página 18: Tonos con carácter" data-aria-en="Page 18: Tones with character">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Color cálido</p>
-<h2 class="titulo">Tonos <em>con carácter.</em></h2>
-<hr class="regla">
-<p class="etiqueta">Carta de tonos</p><ol class="muestras"><li><i style="--c:#A9713F"></i><span>Caramelo</span></li><li><i style="--c:#C49558"></i><span>Miel</span></li><li><i style="--c:#DDBF85"></i><span>Rubio dorado</span></li><li><i style="--c:linear-gradient(90deg,#5E3F27 0 50%,#C9975E 50%)"></i><span>Dimensión cálida</span></li><li><i style="--c:#CDB38F"></i><span>Rubio beige</span></li><li><i style="--c:#E9DAB5"></i><span>Rubio luminoso</span></li></ol></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Warm color</p>
-<h2 class="titulo">Tones <em>with character.</em></h2>
-<hr class="regla">
-<p class="etiqueta">Tone chart</p><ol class="muestras"><li><i style="--c:#A9713F"></i><span>Caramel</span></li><li><i style="--c:#C49558"></i><span>Honey</span></li><li><i style="--c:#DDBF85"></i><span>Golden blonde</span></li><li><i style="--c:linear-gradient(90deg,#5E3F27 0 50%,#C9975E 50%)"></i><span>Warm dimension</span></li><li><i style="--c:#CDB38F"></i><span>Beige blonde</span></li><li><i style="--c:#E9DAB5"></i><span>Luminous blonde</span></li></ol></div></aside>
-    <div class="hoja hoja--galeria"><div class="flota" style="--i:18"><div class="giro giro--galeria solo-logo" data-n="18">
-      <div class="g18"><svg class="g18__lineas g18__lineas--ancha" viewBox="0 0 100 76" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 67C17 70 30 52 41 30S69 3 101 5"/><path d="M20 70c18 2 36-4 48-13"/></svg><svg class="g18__lineas g18__lineas--alta" viewBox="0 0 100 224" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 110c20-2 40 6 56-16s30-12 46-6"/><path d="M-1 196c22 4 42-4 56-20"/></svg><figure class="g18__foto" style="--x:65;--y:1;--w:33;--px:3;--py:2;--pw:52;--d:6.40s;--del:0.0s"><img src="a/g18/caramelo_bronde.webp" srcset="a/g18/caramelo_bronde_m.webp 380w, a/g18/caramelo_bronde.webp 720w" sizes="(max-width: 599px) 52vw, (max-width: 979px) 33vw, 314px" width="720" height="1385" style="aspect-ratio:720/1385" alt="Clienta del salón: caramelo" data-alt-es="Clienta del salón: caramelo" data-alt-en="Salon client: caramel" loading="lazy" decoding="async"><figcaption><span class="l-es">Caramelo</span><span class="l-en" lang="en">Caramel</span></figcaption></figure><figure class="g18__foto" style="--x:1.5;--y:12;--w:21;--px:59;--py:10;--pw:38;--d:7.25s;--del:-1.9s"><img src="a/g18/rubio_dorado.webp" srcset="a/g18/rubio_dorado_m.webp 380w, a/g18/rubio_dorado.webp 720w" sizes="(max-width: 599px) 38vw, (max-width: 979px) 21vw, 200px" width="720" height="1385" style="aspect-ratio:720/1385" alt="Clienta del salón: rubio dorado" data-alt-es="Clienta del salón: rubio dorado" data-alt-en="Salon client: golden blonde" loading="lazy" decoding="async"><figcaption><span class="l-es">Rubio<br>dorado</span><span class="l-en" lang="en">Golden<br>blonde</span></figcaption></figure><figure class="g18__foto" style="--x:26;--y:2;--w:17.5;--px:59;--py:97;--pw:38;--d:8.10s;--del:-3.8s"><img src="a/g18/dimension_calida.webp" srcset="a/g18/dimension_calida_m.webp 420w, a/g18/dimension_calida.webp 800w" sizes="(max-width: 599px) 38vw, (max-width: 979px) 17.5vw, 166px" width="800" height="993" style="aspect-ratio:800/993" alt="Clienta del salón: dimensión cálida, balayage caramelo ondulado sobre base castaña" data-alt-es="Clienta del salón: dimensión cálida, balayage caramelo ondulado sobre base castaña" data-alt-en="Salon client: warm dimension, wavy caramel balayage over a brunette base" loading="lazy" decoding="async"><figcaption><span class="l-es">Dimensión<br>cálida</span><span class="l-en" lang="en">Warm<br>dimension</span></figcaption></figure><figure class="g18__foto" style="--x:45.5;--y:7;--w:16.5;--px:59;--py:155;--pw:38;--d:8.95s;--del:-5.7s"><img src="a/g18/rubio_beige2.webp" srcset="a/g18/rubio_beige2_m.webp 420w, a/g18/rubio_beige2.webp 800w" sizes="(max-width: 599px) 38vw, (max-width: 979px) 16.5vw, 157px" width="800" height="1034" style="aspect-ratio:800/1034" alt="Clienta del salón: rubio beige" data-alt-es="Clienta del salón: rubio beige" data-alt-en="Salon client: beige blonde" loading="lazy" decoding="async"><figcaption><span class="l-es">Rubio<br>beige</span><span class="l-en" lang="en">Beige<br>blonde</span></figcaption></figure><figure class="g18__foto" style="--x:33;--y:35;--w:22;--px:4;--py:113;--pw:50;--d:9.80s;--del:-7.6s"><img src="a/g18/rubio_luminoso3.webp" srcset="a/g18/rubio_luminoso3_m.webp 420w, a/g18/rubio_luminoso3.webp 800w" sizes="(max-width: 599px) 50vw, (max-width: 979px) 22vw, 209px" width="800" height="1022" style="aspect-ratio:800/1022" alt="Clienta del salón: rubio luminoso, platino ceniza largo y liso" data-alt-es="Clienta del salón: rubio luminoso, platino ceniza largo y liso" data-alt-en="Salon client: luminous blonde, long, straight ash platinum" loading="lazy" decoding="async"><figcaption><span class="l-es">Rubio<br>luminoso</span><span class="l-en" lang="en">Luminous<br>blonde</span></figcaption></figure><div class="g18__pie"><span class="g18__marca">Adrian Torres Salon</span><a href="#indice" data-indice><span class="l-es">Índice</span><span class="l-en" lang="en">Index</span></a><a href="#p24" data-ir="24"><span class="l-es">Reservar</span><span class="l-en" lang="en">Book</span></a><b>18</b></div></div>
+    <div class="hoja hoja--lino" style="--ah:72.18;--ahm:314.96"><div class="flota" style="--i:18"><div class="giro giro--galeria solo-logo" data-n="18">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:-0.50;--y:12.00;--w:31.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:6.98s;--del:-3.97s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/18_0.webp" width="620" height="822" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/18_0_m.webp" width="1000" height="1023" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:10.000;--sy:5.596;--msx:50;--msy:5.573"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div></div>
+          <div class="pz__txt" data-k="18-0-t" style="--tx:10.000;--ty:16.302;--tw:80.000;--mtx:7.700;--mty:16.818;--mtw:84.600;--tt:4.4cqw"><div class="l-es"><p class="etiqueta">02 · Color cálido</p><h2 class="titulo">Tonos <em>con carácter.</em></h2><hr class="regla"><p class="pz__sub">Carta de tonos</p><ol class="muestras"><li><i style="--c:#A9713F"></i><span>Caramelo</span></li><li><i style="--c:#C49558"></i><span>Miel</span></li><li><i style="--c:#DDBF85"></i><span>Rubio dorado</span></li><li><i style="--c:linear-gradient(90deg,#5E3F27 0 50%,#C9975E 50%)"></i><span>Dimensión cálida</span></li><li><i style="--c:#CDB38F"></i><span>Rubio beige</span></li><li><i style="--c:#E9DAB5"></i><span>Rubio luminoso</span></li></ol></div><div class="l-en" lang="en"><p class="etiqueta">02 · Warm color</p><h2 class="titulo">Tones <em>with character.</em></h2><hr class="regla"><p class="pz__sub">Tone chart</p><ol class="muestras"><li><i style="--c:#A9713F"></i><span>Caramel</span></li><li><i style="--c:#C49558"></i><span>Honey</span></li><li><i style="--c:#DDBF85"></i><span>Golden blonde</span></li><li><i style="--c:linear-gradient(90deg,#5E3F27 0 50%,#C9975E 50%)"></i><span>Warm dimension</span></li><li><i style="--c:#CDB38F"></i><span>Beige blonde</span></li><li><i style="--c:#E9DAB5"></i><span>Luminous blonde</span></li></ol></div></div>
+        </figure>
+        <figure class="pz" style="--x:32.50;--y:0.00;--w:23.00;--r:1.4deg;--px:1.00;--py:97.27;--pw:47.00;--pr:-1.2deg;--d:7.47s;--del:-1.19s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/18_1.webp" width="460" height="827" alt="Clienta del salón: caramelo" data-alt-es="Clienta del salón: caramelo" data-alt-en="Salon client: caramel" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/18_1_m.webp" width="470" height="859" alt="Clienta del salón: caramelo" data-alt-es="Clienta del salón: caramelo" data-alt-en="Salon client: caramel" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="18-1-c" style="--tx:13.478;--ty:88.865;--tw:73.043;--mtx:13.191;--mty:87.904;--mtw:73.617"><div class="l-es"><p class="pz__cap">Caramelo</p></div><div class="l-en" lang="en"><p class="pz__cap">Caramel</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:56.50;--y:5.00;--w:22.00;--r:-1.6deg;--px:52.00;--py:100.27;--pw:47.00;--pr:1.2deg;--d:7.97s;--del:-2.96s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/18_2.webp" width="440" height="788" alt="Clienta del salón: rubio dorado" data-alt-es="Clienta del salón: rubio dorado" data-alt-en="Salon client: golden blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/18_2_m.webp" width="470" height="859" alt="Clienta del salón: rubio dorado" data-alt-es="Clienta del salón: rubio dorado" data-alt-en="Salon client: golden blonde" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="18-2-c" style="--tx:14.091;--ty:88.322;--tw:71.818;--mtx:13.191;--mty:87.904;--mtw:73.617"><div class="l-es"><p class="pz__cap">Rubio dorado</p></div><div class="l-en" lang="en"><p class="pz__cap">Golden blonde</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:79.50;--y:0.00;--w:21.00;--r:1.8deg;--px:1.00;--py:181.17;--pw:47.00;--pr:-1.2deg;--d:7.94s;--del:-2.75s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/18_3.webp" width="420" height="548" alt="Clienta del salón: dimensión cálida" data-alt-es="Clienta del salón: dimensión cálida" data-alt-en="Salon client: warm dimension" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/18_3_m.webp" width="470" height="665" alt="Clienta del salón: dimensión cálida" data-alt-es="Clienta del salón: dimensión cálida" data-alt-en="Salon client: warm dimension" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="18-3-c" style="--tx:14.762;--ty:83.197;--tw:70.476;--mtx:13.191;--mty:78.068;--mtw:73.617"><div class="l-es"><p class="pz__cap">Dimensión cálida</p></div><div class="l-en" lang="en"><p class="pz__cap">Warm dimension</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:79.50;--y:24.39;--w:21.00;--r:-1.2deg;--px:52.00;--py:184.17;--pw:47.00;--pr:1.2deg;--d:7.25s;--del:-1.52s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/18_4.webp" width="420" height="563" alt="Clienta del salón: rubio beige" data-alt-es="Clienta del salón: rubio beige" data-alt-en="Salon client: beige blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/18_4_m.webp" width="470" height="641" alt="Clienta del salón: rubio beige" data-alt-es="Clienta del salón: rubio beige" data-alt-en="Salon client: beige blonde" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="18-4-c" style="--tx:14.762;--ty:83.649;--tw:70.476;--mtx:13.191;--mty:83.781;--mtw:73.617"><div class="l-es"><p class="pz__cap">Rubio beige</p></div><div class="l-en" lang="en"><p class="pz__cap">Beige blonde</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:45.50;--y:37.42;--w:24.00;--r:-1.6deg;--px:6.36;--py:243.23;--pw:47.00;--pr:-1.2deg;--d:8.61s;--del:-1.95s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/18_5.webp" width="480" height="635" alt="Clienta del salón: rubio luminoso" data-alt-es="Clienta del salón: rubio luminoso" data-alt-en="Salon client: luminous blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/18_5_m.webp" width="470" height="677" alt="Clienta del salón: rubio luminoso" data-alt-es="Clienta del salón: rubio luminoso" data-alt-en="Salon client: luminous blonde" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="18-5-c" style="--tx:12.917;--ty:85.508;--tw:74.167;--mtx:13.191;--mty:78.474;--mtw:73.617"><div class="l-es"><p class="pz__cap">Rubio luminoso</p></div><div class="l-en" lang="en"><p class="pz__cap">Luminous blonde</p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="18" aria-label="Ampliar la página 18" data-aria-es="Ampliar la página 18" data-aria-en="Zoom in on page 18"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:18" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p19" data-n="19" data-lado="izq" aria-label="Página 19: El Combo Mágico" data-aria-es="Página 19: El Combo Mágico" data-aria-en="Page 19: The Magic Combo">
+<section class="pliego pliego--lino" id="p19" data-n="19" data-lado="izq" aria-label="Página 19: El Combo Mágico" data-aria-es="Página 19: El Combo Mágico" data-aria-en="Page 19: The Magic Combo">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-secador"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Salud capilar</p>
-<h2 class="titulo">El Combo <em>Mágico.</em></h2>
-<hr class="regla">
-<p class="texto">K18 + Wella · Bótox capilar y alisado · Nueve meses después</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Hair health</p>
-<h2 class="titulo">The Magic <em>Combo.</em></h2>
-<hr class="regla">
-<p class="texto">K18 + Wella · Hair botox &amp; smoothing · Nine months later</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:19"><div class="giro" data-n="19">
-      <img class="pagina" alt="Página 19 del catálogo: El Combo Mágico" data-alt-en="Catalog page 19: The Magic Combo" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:56.52%;top:95.44%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:73.01%;top:95.68%;width:10.74%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:56.6%;top:95.68%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:73.01%;top:95.68%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:63.17;--ahm:265.48"><div class="flota" style="--i:19"><div class="giro giro--galeria solo-logo" data-n="19">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:0.50;--y:10.00;--w:32.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:8.57s;--del:-4.71s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/19_0.webp" width="640" height="690" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/19_0_m.webp" width="1000" height="729" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:6.669;--msx:50;--msy:7.814"><div class="disco" aria-hidden="true"><i class="ico-secador"></i></div></div>
+          <div class="pz__txt" data-k="19-0-t" style="--tx:9.688;--ty:19.427;--tw:80.625;--mtx:7.700;--mty:23.579;--mtw:84.600"><div class="l-es"><p class="etiqueta">02 · Salud capilar</p><h2 class="titulo">El Combo <em>Mágico.</em></h2><hr class="regla"><p class="pz__sub">K18 + Wella</p></div><div class="l-en" lang="en"><p class="etiqueta">02 · Hair health</p><h2 class="titulo">The Magic <em>Combo.</em></h2><hr class="regla"><p class="pz__sub">K18 + Wella</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:31.50;--y:0.00;--w:40.00;--r:1deg;--px:0.96;--py:67.95;--pw:92.00;--pr:-1.2deg;--d:8.07s;--del:-3.07s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/19_1.webp" width="800" height="1007" alt="Cabello castaño largo con ondas" data-alt-es="Cabello castaño largo con ondas" data-alt-en="Long wavy brunette hair" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/19_1_m.webp" width="920" height="1161" alt="Cabello castaño largo con ondas" data-alt-es="Cabello castaño largo con ondas" data-alt-en="Long wavy brunette hair" loading="lazy" decoding="async"></span>
+        </figure>
+        <figure class="pz" style="--x:72.50;--y:1.00;--w:27.00;--r:-1.8deg;--px:1.00;--py:179.00;--pw:62.00;--pr:1.2deg;--d:7.66s;--del:-5.98s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/19_2.webp" width="540" height="674" alt="Bótox capilar y alisado" data-alt-es="Bótox capilar y alisado" data-alt-en="Hair botox and smoothing" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/19_2_m.webp" width="620" height="825" alt="Bótox capilar y alisado" data-alt-es="Bótox capilar y alisado" data-alt-en="Hair botox and smoothing" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="19-2-c" style="--tx:11.481;--ty:86.418;--tw:77.037;--mtx:10.000;--mty:82.323;--mtw:80.000"><div class="l-es"><p class="pz__cap">Bótox capilar y alisado</p></div><div class="l-en" lang="en"><p class="pz__cap">Hair botox &amp; smoothing</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:71.50;--y:31.72;--w:27.00;--r:1.6deg;--px:37.00;--py:182.00;--pw:62.00;--pr:-1.2deg;--d:7.33s;--del:-0.89s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/19_3.webp" width="540" height="569" alt="Nueve meses después" data-alt-es="Nueve meses después" data-alt-en="Nine months later" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/19_3_m.webp" width="620" height="657" alt="Nueve meses después" data-alt-es="Nueve meses después" data-alt-en="Nine months later" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="19-3-c" style="--tx:11.481;--ty:83.903;--tw:77.037;--mtx:10.000;--mty:84.192;--mtw:80.000"><div class="l-es"><p class="pz__cap">Nueve meses después</p></div><div class="l-en" lang="en"><p class="pz__cap">Nine months later</p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="19" aria-label="Ampliar la página 19" data-aria-es="Ampliar la página 19" data-aria-en="Zoom in on page 19"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:19" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p20" data-n="20" data-lado="der" aria-label="Página 20: Productos y tratamientos" data-aria-es="Página 20: Productos y tratamientos" data-aria-en="Page 20: Products and treatments">
+<section class="pliego pliego--lino" id="p20" data-n="20" data-lado="der" aria-label="Página 20: Productos y tratamientos" data-aria-es="Página 20: Productos y tratamientos" data-aria-en="Page 20: Products and treatments">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-secador"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Productos</p>
-<h2 class="titulo">Productos <em>y tratamientos.</em></h2>
-<hr class="regla">
-<p class="texto">K18 · Wella · Olaplex · UNITE. Bótox capilar, alisado y terapia de cuero cabelludo.</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Products</p>
-<h2 class="titulo">Products <em>and treatments.</em></h2>
-<hr class="regla">
-<p class="texto">K18 · Wella · Olaplex · UNITE. Hair botox, smoothing and scalp therapy.</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:20"><div class="giro" data-n="20">
-      <img class="pagina" alt="Página 20 del catálogo: Productos y tratamientos" data-alt-en="Catalog page 20: Products and treatments" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:49.41%;top:96.51%;width:10.47%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:61.45%;top:96.74%;width:11.09%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:49.26%;top:96.74%;width:10.0%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:60.78%;top:96.74%;width:11.99%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:62.10;--ahm:417.08"><div class="flota" style="--i:20"><div class="giro giro--galeria solo-logo" data-n="20">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:0.50;--y:0.00;--w:34.00;--r:-1.2deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:9.30s;--del:-4.12s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/20_0.webp" width="680" height="1182" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/20_0_m.webp" width="1000" height="1598" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.206;--sy:3.942;--msx:50;--msy:3.567"><div class="disco" aria-hidden="true"><i class="ico-secador"></i></div></div>
+          <div class="pz__txt" data-k="20-0-t" style="--tx:9.206;--ty:11.387;--tw:81.588;--mtx:7.700;--mty:10.762;--mtw:84.600;--tt:3.93cqw"><div class="l-es"><p class="etiqueta">02 · Productos</p><h2 class="titulo">Productos <em>y tratamientos.</em></h2><hr class="regla"><p class="texto">Las líneas en las que confiamos y por qué.</p><p class="pz__sub">Líneas</p><p class="texto">K18 · Wella · Olaplex · UNITE</p><p class="pz__sub">Tratamientos</p><p class="texto">Bótox capilar: menos frizz, más suave.<br>Alisado para un cabello manejable.<br>Terapia de cuero cabelludo: base sana.</p><p class="texto">Cada tratamiento empieza con un diagnóstico de tu cabello.</p><div class="acciones"><a class="enlace" href="#p24" data-ir="24">Pide tu diagnóstico al reservar <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta">02 · Products</p><h2 class="titulo">Products <em>and treatments.</em></h2><hr class="regla"><p class="texto">The lines we trust — and why.</p><p class="pz__sub">Lines</p><p class="texto">K18 · Wella · Olaplex · UNITE</p><p class="pz__sub">Treatments</p><p class="texto">Hair botox for frizz and softness.<br>Smoothing for manageability.<br>Scalp therapy for a healthy base.</p><p class="texto">Every treatment starts with a diagnosis of your hair.</p><div class="acciones"><a class="enlace" href="#p24" data-ir="24">Ask for your diagnosis at booking <span aria-hidden="true">→</span></a></div></div></div>
+        </figure>
+        <figure class="pz" style="--x:35.50;--y:3.00;--w:30.00;--r:1.2deg;--px:1.44;--py:154.82;--pw:88.00;--pr:-1.2deg;--d:8.85s;--del:-5.43s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/20_1.webp" width="600" height="831" alt="Adrian Torres con Olaplex Nº3 Plus" data-alt-es="Adrian Torres con Olaplex Nº3 Plus" data-alt-en="Adrian Torres with Olaplex Nº3 Plus" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/20_1_m.webp" width="880" height="1175" alt="Adrian Torres con Olaplex Nº3 Plus" data-alt-es="Adrian Torres con Olaplex Nº3 Plus" data-alt-en="Adrian Torres with Olaplex Nº3 Plus" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="20-1-c" style="--tx:10.333;--ty:85.427;--tw:79.333;--mtx:8.136;--mty:90.337;--mtw:83.727"><div class="l-es"><p class="pz__cap">Adrian Torres — Olaplex Nº3 Plus</p></div><div class="l-en" lang="en"><p class="pz__cap">Adrian Torres — Olaplex Nº3 Plus</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:67.50;--y:0.00;--w:15.00;--r:-1.6deg;--px:1.00;--py:267.28;--pw:47.00;--pr:1.2deg;--d:7.23s;--del:-3.81s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/20_2.webp" width="300" height="495" alt="K18" data-alt-es="K18" data-alt-en="K18" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/20_2_m.webp" width="470" height="718" alt="K18" data-alt-es="K18" data-alt-en="K18" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="20-2-c" style="--tx:20.667;--ty:62.348;--tw:58.667;--mtx:13.191;--mty:72.694;--mtw:73.617"><div class="l-es"><p class="pz__cap">K18<small class="pz__desc">Reparación molecular para cabello dañado.</small></p></div><div class="l-en" lang="en"><p class="pz__cap">K18<small class="pz__desc">Molecular repair for damaged hair.</small></p></div></div>
+        </figure>
+        <figure class="pz" style="--x:84.50;--y:4.00;--w:15.00;--r:1.4deg;--px:52.00;--py:270.28;--pw:47.00;--pr:-1.2deg;--d:9.30s;--del:-5.23s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/20_3.webp" width="300" height="525" alt="Wella" data-alt-es="Wella" data-alt-en="Wella" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/20_3_m.webp" width="470" height="760" alt="Wella" data-alt-es="Wella" data-alt-en="Wella" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="20-3-c" style="--tx:20.667;--ty:58.750;--tw:58.667;--mtx:13.191;--mty:68.686;--mtw:73.617"><div class="l-es"><p class="pz__cap">Wella<small class="pz__desc">Color profesional, pensado para cada persona.</small></p></div><div class="l-en" lang="en"><p class="pz__cap">Wella<small class="pz__desc">Professional color, designed for each person.</small></p></div></div>
+        </figure>
+        <figure class="pz" style="--x:67.50;--y:21.73;--w:15.00;--r:1.2deg;--px:1.00;--py:341.27;--pw:47.00;--pr:1.2deg;--d:8.23s;--del:-1.02s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/20_4.webp" width="300" height="464" alt="Olaplex" data-alt-es="Olaplex" data-alt-en="Olaplex" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/20_4_m.webp" width="470" height="718" alt="Olaplex" data-alt-es="Olaplex" data-alt-en="Olaplex" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="20-4-c" style="--tx:20.667;--ty:66.417;--tw:58.667;--mtx:13.191;--mty:72.694;--mtw:73.617"><div class="l-es"><p class="pz__cap">Olaplex<small class="pz__desc">Reparación de enlaces y fuerza.</small></p></div><div class="l-en" lang="en"><p class="pz__cap">Olaplex<small class="pz__desc">Bond repair and strength.</small></p></div></div>
+        </figure>
+        <figure class="pz" style="--x:84.50;--y:27.25;--w:15.00;--r:-1.4deg;--px:52.00;--py:344.27;--pw:47.00;--pr:-1.2deg;--d:7.72s;--del:-5.96s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/20_5.webp" width="300" height="464" alt="UNITE" data-alt-es="UNITE" data-alt-en="UNITE" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/20_5_m.webp" width="470" height="673" alt="UNITE" data-alt-es="UNITE" data-alt-en="UNITE" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="20-5-c" style="--tx:20.667;--ty:66.417;--tw:58.667;--mtx:13.191;--mty:77.518;--mtw:73.617"><div class="l-es"><p class="pz__cap">UNITE<small class="pz__desc">Peinado y acabado.</small></p></div><div class="l-en" lang="en"><p class="pz__cap">UNITE<small class="pz__desc">Styling and finish.</small></p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="20" aria-label="Ampliar la página 20" data-aria-es="Ampliar la página 20" data-aria-en="Zoom in on page 20"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:20" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p21" data-n="21" data-lado="izq" aria-label="Página 21: Acabado de autor" data-aria-es="Página 21: Acabado de autor" data-aria-en="Page 21: Signature finish">
+<section class="pliego pliego--lino" id="p21" data-n="21" data-lado="izq" aria-label="Página 21: Acabado de autor" data-aria-es="Página 21: Acabado de autor" data-aria-en="Page 21: Signature finish">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">02 · Rubios de autor</p>
-<h2 class="titulo">Acabado <em>de autor.</em></h2>
-<hr class="regla">
-<p class="texto">Rubio de Antony Tavarez · Clienta</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">02 · Signature blondes</p>
-<h2 class="titulo">Signature <em>finish.</em></h2>
-<hr class="regla">
-<p class="texto">Blonde by Antony Tavarez · Client</p>
-<div class="acciones"><a class="enlace" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja"><div class="flota" style="--i:21"><div class="giro" data-n="21">
-      <img class="pagina" alt="Página 21 del catálogo: Acabado de autor" data-alt-en="Catalog page 21: Signature finish" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.18%;top:93.93%;width:7.19%;height:1.61%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.27%;top:93.39%;width:10.7%;height:3.05%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:54.3%;top:94.17%;width:6.17%;height:1.38%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:71.8%;top:93.39%;width:9.18%;height:3.05%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:67.13;--ahm:324.15"><div class="flota" style="--i:21"><div class="giro giro--galeria solo-logo" data-n="21">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.00;--y:10.00;--w:32.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:6.93s;--del:-4.14s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/21_0.webp" width="640" height="600" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/21_0_m.webp" width="1000" height="788" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:7.668;--msx:50;--msy:7.232"><div class="disco" aria-hidden="true"><i class="ico-silueta"></i></div></div>
+          <div class="pz__txt" data-k="21-0-t" style="--tx:9.688;--ty:22.338;--tw:80.625;--mtx:7.700;--mty:21.824;--mtw:84.600;--tt:4.66cqw"><div class="l-es"><p class="etiqueta">02 · Rubios de autor</p><h2 class="titulo">Acabado <em>de autor.</em></h2><hr class="regla"><a class="pz__boton" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony</a></div><div class="l-en" lang="en"><p class="etiqueta">02 · Signature blondes</p><h2 class="titulo">Signature <em>finish.</em></h2><hr class="regla"><a class="pz__boton" href="https://www.instagram.com/stylebyantony/" target="_blank" rel="noopener">@stylebyantony</a></div></div>
+        </figure>
+        <figure class="pz" style="--x:34.00;--y:0.00;--w:33.00;--r:1deg;--px:1.68;--py:73.81;--pw:86.00;--pr:-1.2deg;--d:8.43s;--del:-2.87s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/21_1.webp" width="660" height="1283" alt="Antony Tavarez" data-alt-es="Antony Tavarez" data-alt-en="Antony Tavarez" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/21_1_m.webp" width="860" height="1690" alt="Antony Tavarez" data-alt-es="Antony Tavarez" data-alt-en="Antony Tavarez" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="21-1-c" style="--tx:9.394;--ty:92.899;--tw:81.212;--mtx:8.221;--mty:93.336;--mtw:83.558"><div class="l-es"><p class="pz__cap">Rubio de Antony Tavarez</p></div><div class="l-en" lang="en"><p class="pz__cap">Blonde by Antony Tavarez</p></div></div>
+        </figure>
+        <figure class="pz" style="--x:68.00;--y:12.00;--w:31.00;--r:-1.8deg;--px:26.40;--py:237.78;--pw:70.00;--pr:1.2deg;--d:7.09s;--del:-4.76s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/21_2.webp" width="620" height="722" alt="Clienta con rubio platinado" data-alt-es="Clienta con rubio platinado" data-alt-en="Client with platinum blonde" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/21_2_m.webp" width="700" height="824" alt="Clienta con rubio platinado" data-alt-es="Clienta con rubio platinado" data-alt-en="Client with platinum blonde" loading="lazy" decoding="async"></span>
+          <div class="pz__txt pz__txt--cap" data-k="21-2-c" style="--tx:10.000;--ty:87.392;--tw:80.000;--mtx:9.071;--mty:87.203;--mtw:81.857"><div class="l-es"><p class="pz__cap">Clienta</p></div><div class="l-en" lang="en"><p class="pz__cap">Client</p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="21" aria-label="Ampliar la página 21" data-aria-es="Ampliar la página 21" data-aria-en="Zoom in on page 21"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:21" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p22" data-n="22" data-lado="der" aria-label="Página 22: Técnica y cuidado · Detalle técnico" data-aria-es="Página 22: Técnica y cuidado · Detalle técnico" data-aria-en="Page 22: Technique and care · Technical detail">
+<section class="pliego pliego--lino" id="p22" data-n="22" data-lado="der" aria-label="Página 22: Técnica y cuidado · Detalle técnico" data-aria-es="Página 22: Técnica y cuidado · Detalle técnico" data-aria-en="Page 22: Technique and care · Technical detail">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><i class="ico-tijeras"></i></div><div class="l-es"><p class="etiqueta etiqueta--oro">03 · Detalle técnico</p>
-<h2 class="titulo">Técnica <em>y cuidado.</em></h2>
-<hr class="regla">
-<p class="texto">Valoración, tratamientos y salud capilar. Líneas K18 · Wella · Olaplex · UNITE.</p></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">03 · Technical detail</p>
-<h2 class="titulo">Technique <em>and care.</em></h2>
-<hr class="regla">
-<p class="texto">Consultation, treatments and hair health. K18 · Wella · Olaplex · UNITE lines.</p></div></aside>
-    <div class="hoja"><div class="flota" style="--i:22"><div class="giro" data-n="22">
-      <img class="pagina" alt="Página 22 del catálogo: Técnica y cuidado · Detalle técnico" data-alt-en="Catalog page 22: Technique and care · Technical detail" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:62.19%;top:83.49%;width:7.03%;height:1.56%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:73.24%;top:83.7%;width:9.77%;height:1.35%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a></div><div class="l-en"><a class="zona" style="left:67.3%;top:83.7%;width:6.05%;height:1.35%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:77.3%;top:83.7%;width:5.74%;height:1.35%" href="#p24" data-ir="24" aria-label="Go to page 24"></a></div><span class="brillo" aria-hidden="true"></span>
+    <div class="hoja hoja--lino" style="--ah:63.76;--ahm:190.10"><div class="flota" style="--i:22"><div class="giro giro--galeria solo-logo" data-n="22">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.50;--y:8.00;--w:32.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:9.47s;--del:-0.84s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/22_0.webp" width="640" height="754" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/22_0_m.webp" width="1000" height="950" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:9.688;--sy:6.104;--msx:50;--msy:5.999"><div class="disco" aria-hidden="true"><i class="ico-tijeras"></i></div></div>
+          <div class="pz__txt" data-k="22-0-t" style="--tx:9.688;--ty:17.782;--tw:80.625;--mtx:7.700;--mty:18.103;--mtw:84.600;--tt:4.53cqw"><div class="l-es"><p class="etiqueta">03 · Detalle técnico</p><h2 class="titulo">Técnica <em>y cuidado.</em></h2><hr class="regla"><p class="texto">Valoración, tratamientos y salud capilar. Líneas K18 · Wella · Olaplex · UNITE.</p><div class="acciones"><a class="enlace" href="#p19" data-ir="19">El Combo Mágico <span aria-hidden="true">→</span></a><a class="enlace" href="#p24" data-ir="24">Reserva tu cita <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta">03 · Technical detail</p><h2 class="titulo">Technique <em>and care.</em></h2><hr class="regla"><p class="texto">Consultation, treatments and hair health. K18 · Wella · Olaplex · UNITE lines.</p><div class="acciones"><a class="enlace" href="#p19" data-ir="19">The Magic Combo <span aria-hidden="true">→</span></a><a class="enlace" href="#p24" data-ir="24">Book your appointment <span aria-hidden="true">→</span></a></div></div></div>
+        </figure>
+        <figure class="pz" style="--x:36.50;--y:0.00;--w:62.00;--r:1deg;--px:0.24;--py:90.01;--pw:98.00;--pr:-1.2deg;--d:6.48s;--del:-5.99s">
+          <span class="l-es"><span class="pz__tela"><img class="pz__d" src="a/lino/22_1_es.webp" width="1240" height="1215" alt="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-es="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-en="Consultation, brunette to blonde, the magic combination, botox and smoothing, scalp care" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/22_1_m_es.webp" width="980" height="961" alt="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-es="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-en="Consultation, brunette to blonde, the magic combination, botox and smoothing, scalp care" loading="lazy" decoding="async"></span></span><span class="l-en" lang="en"><span class="pz__tela"><img class="pz__d" src="a/lino/22_1_en.webp" width="1240" height="1215" alt="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-es="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-en="Consultation, brunette to blonde, the magic combination, botox and smoothing, scalp care" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/22_1_m_en.webp" width="980" height="961" alt="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-es="Consulta, de morena a rubia, la combinación mágica, bótox y alisado, cuidado del cuero cabelludo" data-alt-en="Consultation, brunette to blonde, the magic combination, botox and smoothing, scalp care" loading="lazy" decoding="async"></span></span>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="22" aria-label="Ampliar la página 22" data-aria-es="Ampliar la página 22" data-aria-en="Zoom in on page 22"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:22" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p23" data-n="23" data-lado="der" aria-label="Página 23: Reseñas de clientas" data-aria-es="Página 23: Reseñas de clientas" data-aria-en="Page 23: Client reviews">
+<section class="pliego pliego--lino" id="p23" data-n="23" data-lado="der" aria-label="Página 23: Reseñas de clientas" data-aria-es="Página 23: Reseñas de clientas" data-aria-en="Page 23: Client reviews">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div><div class="l-es"><p class="etiqueta etiqueta--oro">04 · Reseñas</p>
-<h2 class="titulo">Reseñas <em>de clientas.</em></h2>
-<hr class="regla">
-<p class="texto">Lo que dicen nuestras clientas · Calificación general 4.8</p>
-<div class="acciones"><a class="enlace" href="#p24" data-ir="24">Reserva tu cita <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">04 · Reviews</p>
-<h2 class="titulo">Client <em>reviews.</em></h2>
-<hr class="regla">
-<p class="texto">What our clients say · Overall rating 4.8</p>
-<div class="acciones"><a class="enlace" href="#p24" data-ir="24">Book your appointment <span aria-hidden="true">→</span></a></div></div></aside>
-    <div class="hoja hoja--galeria hoja--resenas"><div class="flota" style="--i:23"><div class="giro giro--galeria solo-logo" data-n="23">
-      <div class="r23"><figure class="r23__m" style="--x:0;--y:1;--w:48;--r:-5deg;--px:1;--py:2;--pw:94;--pr:-4deg;--d:6.6s;--del:0.0s"><span class="l-es"><img src="a/r23/r1_es.webp" srcset="a/r23/r1_es_m.webp 520w, a/r23/r1_es.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="579" alt="Reseña de Jennifer Jimenez, 5 estrellas: “Llevo más de diez años yendo con Adrian Torres, ¡y es la única persona en quien confío para mi color! Para mí, es el mejor artista de balayage de Miami. Siempre salgo feliz y amando mi cabello.”" data-alt-es="Reseña de Jennifer Jimenez, 5 estrellas: “Llevo más de diez años yendo con Adrian Torres, ¡y es la única persona en quien confío para mi color! Para mí, es el mejor artista de balayage de Miami. Siempre salgo feliz y amando mi cabello.”" data-alt-en="Reseña de Jennifer Jimenez, 5 estrellas: “Llevo más de diez años yendo con Adrian Torres, ¡y es la única persona en quien confío para mi color! Para mí, es el mejor artista de balayage de Miami. Siempre salgo feliz y amando mi cabello.”" loading="lazy" decoding="async"></span><span class="l-en" lang="en"><img src="a/r23/r1_en.webp" srcset="a/r23/r1_en_m.webp 520w, a/r23/r1_en.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="579" alt="Review by Jennifer Jimenez, 5 stars: “I’ve been going to Adrian Torres for over ten years, and he’s the only person I trust with my hair color! To me, he’s the best balayage artist in Miami. I always walk out happy and loving my hair.”" data-alt-es="Review by Jennifer Jimenez, 5 stars: “I’ve been going to Adrian Torres for over ten years, and he’s the only person I trust with my hair color! To me, he’s the best balayage artist in Miami. I always walk out happy and loving my hair.”" data-alt-en="Review by Jennifer Jimenez, 5 stars: “I’ve been going to Adrian Torres for over ten years, and he’s the only person I trust with my hair color! To me, he’s the best balayage artist in Miami. I always walk out happy and loving my hair.”" loading="lazy" decoding="async"></span></figure><figure class="r23__m" style="--x:51;--y:3;--w:48;--r:4deg;--px:5;--py:56;--pw:94;--pr:3deg;--d:7.4s;--del:-1.8s"><span class="l-es"><img src="a/r23/r2_es.webp" srcset="a/r23/r2_es_m.webp 520w, a/r23/r2_es.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="548" alt="Reseña de Lien A, 5 estrellas: “Llegué con el cabello cobrizo teñido en casa y salí como una mujer nueva. Una corrección de color completa hacia un rubio hermoso y dimensional. Un cabello sano, natural y absolutamente espectacular.”" data-alt-es="Reseña de Lien A, 5 estrellas: “Llegué con el cabello cobrizo teñido en casa y salí como una mujer nueva. Una corrección de color completa hacia un rubio hermoso y dimensional. Un cabello sano, natural y absolutamente espectacular.”" data-alt-en="Reseña de Lien A, 5 estrellas: “Llegué con el cabello cobrizo teñido en casa y salí como una mujer nueva. Una corrección de color completa hacia un rubio hermoso y dimensional. Un cabello sano, natural y absolutamente espectacular.”" loading="lazy" decoding="async"></span><span class="l-en" lang="en"><img src="a/r23/r2_en.webp" srcset="a/r23/r2_en_m.webp 520w, a/r23/r2_en.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="548" alt="Review by Lien A, 5 stars: “I came in with box-dyed auburn hair and left looking like a whole new woman. A full color correction into a beautiful, dimensional blonde. Hair that looked healthy, natural, and absolutely stunning.”" data-alt-es="Review by Lien A, 5 stars: “I came in with box-dyed auburn hair and left looking like a whole new woman. A full color correction into a beautiful, dimensional blonde. Hair that looked healthy, natural, and absolutely stunning.”" data-alt-en="Review by Lien A, 5 stars: “I came in with box-dyed auburn hair and left looking like a whole new woman. A full color correction into a beautiful, dimensional blonde. Hair that looked healthy, natural, and absolutely stunning.”" loading="lazy" decoding="async"></span></figure><figure class="r23__m" style="--x:25;--y:29;--w:48;--r:-2deg;--px:1;--py:110;--pw:94;--pr:-2deg;--d:8.2s;--del:-3.6s"><span class="l-es"><img src="a/r23/r3_es.webp" srcset="a/r23/r3_es_m.webp 520w, a/r23/r3_es.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="558" alt="Reseña de Ghislaine Reyes, 5 estrellas: “Amo este salón, la gente es como familia, siempre haciéndome sentir bienvenida y cómoda. Adrian y su equipo son verdaderamente excelentes estilistas.”" data-alt-es="Reseña de Ghislaine Reyes, 5 estrellas: “Amo este salón, la gente es como familia, siempre haciéndome sentir bienvenida y cómoda. Adrian y su equipo son verdaderamente excelentes estilistas.”" data-alt-en="Reseña de Ghislaine Reyes, 5 estrellas: “Amo este salón, la gente es como familia, siempre haciéndome sentir bienvenida y cómoda. Adrian y su equipo son verdaderamente excelentes estilistas.”" loading="lazy" decoding="async"></span><span class="l-en" lang="en"><img src="a/r23/r3_en.webp" srcset="a/r23/r3_en_m.webp 520w, a/r23/r3_en.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="558" alt="Review by Ghislaine Reyes, 5 stars: “I love this salon, the people are like family, always making me feel welcome and comfortable. Adrian and his team are truly excellent stylists.”" data-alt-es="Review by Ghislaine Reyes, 5 stars: “I love this salon, the people are like family, always making me feel welcome and comfortable. Adrian and his team are truly excellent stylists.”" data-alt-en="Review by Ghislaine Reyes, 5 stars: “I love this salon, the people are like family, always making me feel welcome and comfortable. Adrian and his team are truly excellent stylists.”" loading="lazy" decoding="async"></span></figure><figure class="r23__m" style="--x:0;--y:55;--w:48;--r:4deg;--px:5;--py:164;--pw:94;--pr:4deg;--d:7.0s;--del:-5.4s"><span class="l-es"><img src="a/r23/r4_es.webp" srcset="a/r23/r4_es_m.webp 520w, a/r23/r4_es.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="579" alt="Reseña de Xiomara Suarez, 5 estrellas: “Mi estilista Claudia escuchó lo que yo quería, se tomó su tiempo e hizo que mi cabello se viera hermoso. Fue amable y profesional, ¡y definitivamente volveré!”" data-alt-es="Reseña de Xiomara Suarez, 5 estrellas: “Mi estilista Claudia escuchó lo que yo quería, se tomó su tiempo e hizo que mi cabello se viera hermoso. Fue amable y profesional, ¡y definitivamente volveré!”" data-alt-en="Reseña de Xiomara Suarez, 5 estrellas: “Mi estilista Claudia escuchó lo que yo quería, se tomó su tiempo e hizo que mi cabello se viera hermoso. Fue amable y profesional, ¡y definitivamente volveré!”" loading="lazy" decoding="async"></span><span class="l-en" lang="en"><img src="a/r23/r4_en.webp" srcset="a/r23/r4_en_m.webp 520w, a/r23/r4_en.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="579" alt="Review by Xiomara Suarez, 5 stars: “My hairstylist Claudia listened to what I wanted, took her time, and made my hair look beautiful. She was friendly and professional, and I’ll definitely be back!”" data-alt-es="Review by Xiomara Suarez, 5 stars: “My hairstylist Claudia listened to what I wanted, took her time, and made my hair look beautiful. She was friendly and professional, and I’ll definitely be back!”" data-alt-en="Review by Xiomara Suarez, 5 stars: “My hairstylist Claudia listened to what I wanted, took her time, and made my hair look beautiful. She was friendly and professional, and I’ll definitely be back!”" loading="lazy" decoding="async"></span></figure><figure class="r23__m" style="--x:51;--y:56;--w:48;--r:-4deg;--px:1;--py:218;--pw:94;--pr:-3deg;--d:8.8s;--del:-7.2s"><span class="l-es"><img src="a/r23/r5_es.webp" srcset="a/r23/r5_es_m.webp 520w, a/r23/r5_es.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="548" alt="Reseña de Luving Venture, 5 estrellas: “Mi mejor amiga me recomendó a Adrian. Finalmente le hice caso y fue la mejor decisión para mi cabello. Atención personal de él y su asistente Carlos. ¡Muy recomendado!”" data-alt-es="Reseña de Luving Venture, 5 estrellas: “Mi mejor amiga me recomendó a Adrian. Finalmente le hice caso y fue la mejor decisión para mi cabello. Atención personal de él y su asistente Carlos. ¡Muy recomendado!”" data-alt-en="Reseña de Luving Venture, 5 estrellas: “Mi mejor amiga me recomendó a Adrian. Finalmente le hice caso y fue la mejor decisión para mi cabello. Atención personal de él y su asistente Carlos. ¡Muy recomendado!”" loading="lazy" decoding="async"></span><span class="l-en" lang="en"><img src="a/r23/r5_en.webp" srcset="a/r23/r5_en_m.webp 520w, a/r23/r5_en.webp 900w" sizes="(max-width: 599px) 94vw, (max-width: 979px) 48vw, 540px" width="900" height="548" alt="Review by Luving Venture, 5 stars: “My bff recommended Adrian to me. I finally listened and it was the best decision hair wise. Personal attention from him and his assistant Carlos. Highly recommend!”" data-alt-es="Review by Luving Venture, 5 stars: “My bff recommended Adrian to me. I finally listened and it was the best decision hair wise. Personal attention from him and his assistant Carlos. Highly recommend!”" data-alt-en="Review by Luving Venture, 5 stars: “My bff recommended Adrian to me. I finally listened and it was the best decision hair wise. Personal attention from him and his assistant Carlos. Highly recommend!”" loading="lazy" decoding="async"></span></figure><div class="g18__pie"><span class="g18__marca">Adrian Torres Salon</span><a href="#indice" data-indice><span class="l-es">Índice</span><span class="l-en" lang="en">Index</span></a><a href="#p24" data-ir="24"><span class="l-es">Reservar</span><span class="l-en" lang="en">Book</span></a><b>23</b></div></div>
+    <div class="hoja hoja--lino" style="--ah:68.48;--ahm:360.73"><div class="flota" style="--i:23"><div class="giro giro--galeria solo-logo" data-n="23">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.00;--y:10.00;--w:30.00;--r:-1.4deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:9.36s;--del:-5.69s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/23_0.webp" width="600" height="794" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/23_0_m.webp" width="1000" height="880" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:10.333;--sy:5.794;--msx:50;--msy:6.475"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div></div>
+          <div class="pz__txt" data-k="23-0-t" style="--tx:10.333;--ty:16.879;--tw:79.333;--mtx:7.700;--mty:19.539;--mtw:84.600"><div class="l-es"><p class="etiqueta">04 · Reseñas</p><h2 class="titulo">Reseñas <em>de clientas.</em></h2><hr class="regla"><p class="texto">Lo que dicen nuestras clientas · Calificación general 4.8</p><div class="acciones"><a class="enlace" href="#p24" data-ir="24">Reserva tu cita <span aria-hidden="true">→</span></a></div></div><div class="l-en" lang="en"><p class="etiqueta">04 · Reviews</p><h2 class="titulo">Client <em>reviews.</em></h2><hr class="regla"><p class="texto">What our clients say · Overall rating 4.8</p><div class="acciones"><a class="enlace" href="#p24" data-ir="24">Book your appointment <span aria-hidden="true">→</span></a></div></div></div>
+        </figure>
+        <figure class="pz pz--img" style="--x:34.00;--y:0.00;--w:32.00;--r:1.5deg;--px:0.72;--py:83.03;--pw:94.00;--pr:-1.2deg;--d:9.26s;--del:-0.50s">
+          <span class="l-es"><span class="pz__tela"><img class="pz__d" src="a/r23/r1_es.webp" width="900" height="579" alt="Reseña de Jennifer Jimenez, 5 estrellas: “Llevo más de diez años yendo con Adrian Torres, ¡y es la única persona en quien confío para mi color! Para mí, es el mejor artista de balayage de Miami. Siempre salgo feliz y amando mi cabello.”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r1_es_m.webp" width="900" height="579" alt="Reseña de Jennifer Jimenez, 5 estrellas: “Llevo más de diez años yendo con Adrian Torres, ¡y es la única persona en quien confío para mi color! Para mí, es el mejor artista de balayage de Miami. Siempre salgo feliz y amando mi cabello.”" loading="lazy" decoding="async"></span></span><span class="l-en" lang="en"><span class="pz__tela"><img class="pz__d" src="a/r23/r1_en.webp" width="900" height="579" alt="Reseña de Jennifer Jimenez, 5 estrellas: “Llevo más de diez años yendo con Adrian Torres, ¡y es la única persona en quien confío para mi color! Para mí, es el mejor artista de balayage de Miami. Siempre salgo feliz y amando mi cabello.”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r1_en_m.webp" width="900" height="579" alt="Reseña de Jennifer Jimenez, 5 estrellas: “Llevo más de diez años yendo con Adrian Torres, ¡y es la única persona en quien confío para mi color! Para mí, es el mejor artista de balayage de Miami. Siempre salgo feliz y amando mi cabello.”" loading="lazy" decoding="async"></span></span>
+        </figure>
+        <figure class="pz pz--img" style="--x:67.00;--y:5.00;--w:32.00;--r:-2deg;--px:5.28;--py:138.50;--pw:94.00;--pr:1.2deg;--d:8.29s;--del:-2.54s">
+          <span class="l-es"><span class="pz__tela"><img class="pz__d" src="a/r23/r2_es.webp" width="900" height="548" alt="Reseña de Lien A, 5 estrellas: “Llegué con el cabello cobrizo teñido en casa y salí como una mujer nueva. Una corrección de color completa hacia un rubio hermoso y dimensional. Un cabello sano, natural y absolutamente espectacular.”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r2_es_m.webp" width="900" height="548" alt="Reseña de Lien A, 5 estrellas: “Llegué con el cabello cobrizo teñido en casa y salí como una mujer nueva. Una corrección de color completa hacia un rubio hermoso y dimensional. Un cabello sano, natural y absolutamente espectacular.”" loading="lazy" decoding="async"></span></span><span class="l-en" lang="en"><span class="pz__tela"><img class="pz__d" src="a/r23/r2_en.webp" width="900" height="548" alt="Reseña de Lien A, 5 estrellas: “Llegué con el cabello cobrizo teñido en casa y salí como una mujer nueva. Una corrección de color completa hacia un rubio hermoso y dimensional. Un cabello sano, natural y absolutamente espectacular.”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r2_en_m.webp" width="900" height="548" alt="Reseña de Lien A, 5 estrellas: “Llegué con el cabello cobrizo teñido en casa y salí como una mujer nueva. Una corrección de color completa hacia un rubio hermoso y dimensional. Un cabello sano, natural y absolutamente espectacular.”" loading="lazy" decoding="async"></span></span>
+        </figure>
+        <figure class="pz pz--img" style="--x:49.00;--y:23.00;--w:32.00;--r:1deg;--px:0.72;--py:190.74;--pw:94.00;--pr:-1.2deg;--d:8.10s;--del:-0.78s">
+          <span class="l-es"><span class="pz__tela"><img class="pz__d" src="a/r23/r3_es.webp" width="900" height="558" alt="Reseña de Ghislaine Reyes, 5 estrellas: “Amo este salón, la gente es como familia, siempre haciéndome sentir bienvenida y cómoda. Adrian y su equipo son verdaderamente excelentes estilistas.”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r3_es_m.webp" width="900" height="558" alt="Reseña de Ghislaine Reyes, 5 estrellas: “Amo este salón, la gente es como familia, siempre haciéndome sentir bienvenida y cómoda. Adrian y su equipo son verdaderamente excelentes estilistas.”" loading="lazy" decoding="async"></span></span><span class="l-en" lang="en"><span class="pz__tela"><img class="pz__d" src="a/r23/r3_en.webp" width="900" height="558" alt="Reseña de Ghislaine Reyes, 5 estrellas: “Amo este salón, la gente es como familia, siempre haciéndome sentir bienvenida y cómoda. Adrian y su equipo son verdaderamente excelentes estilistas.”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r3_en_m.webp" width="900" height="558" alt="Reseña de Ghislaine Reyes, 5 estrellas: “Amo este salón, la gente es como familia, siempre haciéndome sentir bienvenida y cómoda. Adrian y su equipo son verdaderamente excelentes estilistas.”" loading="lazy" decoding="async"></span></span>
+        </figure>
+        <figure class="pz pz--img" style="--x:33.00;--y:44.00;--w:32.00;--r:-1.6deg;--px:5.28;--py:244.02;--pw:94.00;--pr:1.2deg;--d:7.01s;--del:-2.67s">
+          <span class="l-es"><span class="pz__tela"><img class="pz__d" src="a/r23/r4_es.webp" width="900" height="579" alt="Reseña de Xiomara Suarez, 5 estrellas: “Mi estilista Claudia escuchó lo que yo quería, se tomó su tiempo e hizo que mi cabello se viera hermoso. Fue amable y profesional, ¡y definitivamente volveré!”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r4_es_m.webp" width="900" height="579" alt="Reseña de Xiomara Suarez, 5 estrellas: “Mi estilista Claudia escuchó lo que yo quería, se tomó su tiempo e hizo que mi cabello se viera hermoso. Fue amable y profesional, ¡y definitivamente volveré!”" loading="lazy" decoding="async"></span></span><span class="l-en" lang="en"><span class="pz__tela"><img class="pz__d" src="a/r23/r4_en.webp" width="900" height="579" alt="Reseña de Xiomara Suarez, 5 estrellas: “Mi estilista Claudia escuchó lo que yo quería, se tomó su tiempo e hizo que mi cabello se viera hermoso. Fue amable y profesional, ¡y definitivamente volveré!”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r4_en_m.webp" width="900" height="579" alt="Reseña de Xiomara Suarez, 5 estrellas: “Mi estilista Claudia escuchó lo que yo quería, se tomó su tiempo e hizo que mi cabello se viera hermoso. Fue amable y profesional, ¡y definitivamente volveré!”" loading="lazy" decoding="async"></span></span>
+        </figure>
+        <figure class="pz pz--img" style="--x:67.00;--y:46.00;--w:32.00;--r:2deg;--px:0.72;--py:299.49;--pw:94.00;--pr:-1.2deg;--d:7.11s;--del:-2.73s">
+          <span class="l-es"><span class="pz__tela"><img class="pz__d" src="a/r23/r5_es.webp" width="900" height="548" alt="Reseña de Luving Venture, 5 estrellas: “Mi mejor amiga me recomendó a Adrian. Finalmente le hice caso y fue la mejor decisión para mi cabello. Atención personal de él y su asistente Carlos. ¡Muy recomendado!”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r5_es_m.webp" width="900" height="548" alt="Reseña de Luving Venture, 5 estrellas: “Mi mejor amiga me recomendó a Adrian. Finalmente le hice caso y fue la mejor decisión para mi cabello. Atención personal de él y su asistente Carlos. ¡Muy recomendado!”" loading="lazy" decoding="async"></span></span><span class="l-en" lang="en"><span class="pz__tela"><img class="pz__d" src="a/r23/r5_en.webp" width="900" height="548" alt="Reseña de Luving Venture, 5 estrellas: “Mi mejor amiga me recomendó a Adrian. Finalmente le hice caso y fue la mejor decisión para mi cabello. Atención personal de él y su asistente Carlos. ¡Muy recomendado!”" loading="lazy" decoding="async"><img class="pz__m" src="a/r23/r5_en_m.webp" width="900" height="548" alt="Reseña de Luving Venture, 5 estrellas: “Mi mejor amiga me recomendó a Adrian. Finalmente le hice caso y fue la mejor decisión para mi cabello. Atención personal de él y su asistente Carlos. ¡Muy recomendado!”" loading="lazy" decoding="async"></span></span>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="23" aria-label="Ampliar la página 23" data-aria-es="Ampliar la página 23" data-aria-en="Zoom in on page 23"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:23" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
-<section class="pliego" id="p24" data-n="24" data-lado="izq" aria-label="Página 24: Reserva tu cita · Contacto" data-aria-es="Página 24: Reserva tu cita · Contacto" data-aria-en="Page 24: Book your appointment · Contact">
+<section class="pliego pliego--lino" id="p24" data-n="24" data-lado="izq" aria-label="Página 24: Reserva tu cita · Contacto" data-aria-es="Página 24: Reserva tu cita · Contacto" data-aria-en="Page 24: Book your appointment · Contact">
   <div class="escena">
-    <aside class="nota papel"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div><div class="l-es"><p class="etiqueta etiqueta--oro">04 · Contacto</p>
+    <div class="hoja hoja--lino" style="--ah:52.52;--ahm:284.46"><div class="flota" style="--i:24"><div class="giro giro--galeria solo-logo" data-n="24">
+      <div class="lino">
+        <figure class="pz pz--sello" style="--x:1.00;--y:0.00;--w:42.00;--r:-1deg;--px:0.00;--py:0.00;--pw:100.00;--pr:0.5deg;--d:8.68s;--del:-5.04s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/24_0.webp" width="840" height="990" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/24_0_m.webp" width="1000" height="1299" alt="" loading="lazy" decoding="async"></span>
+          <div class="nota pz__sello" style="--sx:8.310;--sy:5.432;--msx:50;--msy:4.387"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div></div>
+          <div class="pz__txt" data-k="24-0-t" style="--tx:8.310;--ty:14.318;--tw:83.381;--mtx:7.700;--mty:13.238;--mtw:84.600;--tt:4.6cqw;--ttm:11cqw"><div class="l-es"><p class="etiqueta etiqueta--oro">04 · Contacto</p>
 <h2 class="titulo">Reserva <em>tu cita.</em></h2>
 <hr class="regla">
 <p class="etiqueta etiqueta--oro">La firma de la luz</p>
-<ol class="pasos"><li><b>1</b><span>Escribe al WhatsApp <span class="nw">786-520-9169</span>.</span></li><li><b>2</b><span>Envía fotos actuales de tu cabello y fotos del look que deseas.</span></li><li><b>3</b><span>Recibe tu valoración y tu cita.</span></li></ol><p class="nota-salon">Si llamas y no contestamos, deja un mensaje.</p><div class="fila"><a class="boton" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener">Reservar por WhatsApp</a><button type="button" class="boton boton--claro copiar" data-num="786-520-9169" data-l="es">Copiar 786-520-9169</button></div><ul class="datos"><li><span>Dirección</span><a href="https://www.google.com/maps/search/?api=1&query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134" target="_blank" rel="noopener">335 Almeria Ave, Coral Gables, FL 33134</a></li><li><span>Instagram</span><a href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener">@adriantorressalon</a></li><li><span>TikTok</span><a href="https://www.tiktok.com/@adriantorres.salon" target="_blank" rel="noopener">@adriantorres.salon</a></li><li><span>Linktree</span><a href="https://linktr.ee/adriantorressalon" target="_blank" rel="noopener">linktr.ee/adriantorressalon</a></li></ul></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">04 · Contact</p>
+<ol class="pasos"><li><b>1</b><span>Escribe al WhatsApp <span class="nw">786-520-9169</span>.</span></li><li><b>2</b><span>Envía fotos actuales de tu cabello y fotos del look que deseas.</span></li><li><b>3</b><span>Recibe tu valoración y tu cita.</span></li></ol><p class="nota-salon">Si llamas y no contestamos, deja un mensaje.</p><div class="fila"><a class="boton" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener">Reservar por WhatsApp</a><button type="button" class="boton boton--claro copiar" data-num="786-520-9169" data-l="es">Copiar 786-520-9169</button></div></div><div class="l-en" lang="en"><p class="etiqueta etiqueta--oro">04 · Contact</p>
 <h2 class="titulo">Book <em>your appointment.</em></h2>
 <hr class="regla">
 <p class="etiqueta etiqueta--oro">The signature of light</p>
-<ol class="pasos"><li><b>1</b><span>Message us on WhatsApp <span class="nw">786-520-9169</span>.</span></li><li><b>2</b><span>Send current photos of your hair and photos of the look you want.</span></li><li><b>3</b><span>Get your consultation and appointment.</span></li></ol><p class="nota-salon">If you call and we don&#x27;t answer, leave a message.</p><div class="fila"><a class="boton" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener">Book on WhatsApp</a><button type="button" class="boton boton--claro copiar" data-num="786-520-9169" data-l="en">Copy 786-520-9169</button></div><ul class="datos"><li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134" target="_blank" rel="noopener">335 Almeria Ave, Coral Gables, FL 33134</a></li><li><span>Instagram</span><a href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener">@adriantorressalon</a></li><li><span>TikTok</span><a href="https://www.tiktok.com/@adriantorres.salon" target="_blank" rel="noopener">@adriantorres.salon</a></li><li><span>Linktree</span><a href="https://linktr.ee/adriantorressalon" target="_blank" rel="noopener">linktr.ee/adriantorressalon</a></li></ul></div></aside>
-    <div class="hoja"><div class="flota" style="--i:24"><div class="giro" data-n="24">
-      <img class="pagina" alt="Página 24 del catálogo: Reserva tu cita · Contacto" data-alt-en="Catalog page 24: Book your appointment · Contact" width="1400" height="2100" decoding="async">
-      
-      <div class="l-es"><a class="zona" style="left:54.84%;top:94.53%;width:7.62%;height:1.67%" href="#indice" data-indice aria-label="Índice"></a><a class="zona" style="left:70.23%;top:94.77%;width:10.35%;height:1.43%" href="#p24" data-ir="24" aria-label="Ir a la página 24"></a><a class="zona" style="left:5.74%;top:76.82%;width:29.69%;height:3.39%" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener" aria-label="Abrir enlace"></a><a class="zona" style="left:37.5%;top:76.82%;width:35.16%;height:3.39%" href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener" aria-label="Abrir enlace"></a><a class="zona" style="left:5.47%;top:58.72%;width:24.22%;height:3.39%" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener" aria-label="Abrir enlace"></a><a class="zona" style="left:9.77%;top:32.94%;width:39.06%;height:3.78%" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener" aria-label="Abrir enlace"></a><a class="zona" style="left:5.47%;top:68.1%;width:29.69%;height:3.39%" href="https://www.google.com/maps/search/?api=1&amp;query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134" target="_blank" rel="noopener" aria-label="Abrir enlace"></a><a class="zona" style="left:48.44%;top:58.72%;width:25.78%;height:1.43%" href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener" aria-label="Abrir enlace"></a><a class="zona" style="left:48.44%;top:64.45%;width:25.78%;height:1.43%" href="https://www.tiktok.com/@adriantorres.salon" target="_blank" rel="noopener" aria-label="Abrir enlace"></a><a class="zona" style="left:48.44%;top:70.18%;width:33.59%;height:1.43%" href="https://linktr.ee/adriantorressalon" target="_blank" rel="noopener" aria-label="Abrir enlace"></a></div><div class="l-en"><a class="zona" style="left:54.92%;top:94.77%;width:6.6%;height:1.43%" href="#indice" data-indice aria-label="Index"></a><a class="zona" style="left:70.23%;top:94.77%;width:6.29%;height:1.43%" href="#p24" data-ir="24" aria-label="Go to page 24"></a><a class="zona" style="left:5.74%;top:76.82%;width:29.69%;height:3.39%" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener" aria-label="Open link"></a><a class="zona" style="left:37.5%;top:76.82%;width:35.16%;height:3.39%" href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener" aria-label="Open link"></a><a class="zona" style="left:5.47%;top:58.72%;width:24.22%;height:3.39%" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener" aria-label="Open link"></a><a class="zona" style="left:9.77%;top:32.94%;width:39.06%;height:3.78%" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener" aria-label="Open link"></a><a class="zona" style="left:5.47%;top:68.1%;width:29.69%;height:3.39%" href="https://www.google.com/maps/search/?api=1&amp;query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134" target="_blank" rel="noopener" aria-label="Open link"></a><a class="zona" style="left:48.44%;top:58.72%;width:25.78%;height:1.43%" href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener" aria-label="Open link"></a><a class="zona" style="left:48.44%;top:64.45%;width:25.78%;height:1.43%" href="https://www.tiktok.com/@adriantorres.salon" target="_blank" rel="noopener" aria-label="Open link"></a><a class="zona" style="left:48.44%;top:70.18%;width:33.59%;height:1.43%" href="https://linktr.ee/adriantorressalon" target="_blank" rel="noopener" aria-label="Open link"></a></div><span class="brillo" aria-hidden="true"></span>
+<ol class="pasos"><li><b>1</b><span>Message us on WhatsApp <span class="nw">786-520-9169</span>.</span></li><li><b>2</b><span>Send current photos of your hair and photos of the look you want.</span></li><li><b>3</b><span>Get your consultation and appointment.</span></li></ol><p class="nota-salon">If you call and we don&#x27;t answer, leave a message.</p><div class="fila"><a class="boton" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener">Book on WhatsApp</a><button type="button" class="boton boton--claro copiar" data-num="786-520-9169" data-l="en">Copy 786-520-9169</button></div></div></div>
+        </figure>
+        <figure class="pz" style="--x:45.00;--y:22.28;--w:34.00;--r:1.6deg;--px:0.96;--py:124.93;--pw:92.00;--pr:-1.2deg;--d:6.98s;--del:-5.99s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/24_1.webp" width="680" height="454" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/24_1_m.webp" width="920" height="616" alt="" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="24-1-t" style="--tx:9.206;--ty:13.789;--tw:81.588;--mtx:7.978;--mty:11.914;--mtw:84.043"><div class="l-es"><ul class="datos"><li><span>Dirección</span><a href="https://www.google.com/maps/search/?api=1&query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134" target="_blank" rel="noopener">335 Almeria Ave, Coral Gables, FL 33134</a></li><li><span>Instagram</span><a href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener">@adriantorressalon</a></li><li><span>TikTok</span><a href="https://www.tiktok.com/@adriantorres.salon" target="_blank" rel="noopener">@adriantorres.salon</a></li><li><span>Linktree</span><a href="https://linktr.ee/adriantorressalon" target="_blank" rel="noopener">linktr.ee/adriantorressalon</a></li></ul></div><div class="l-en" lang="en"><ul class="datos"><li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134" target="_blank" rel="noopener">335 Almeria Ave, Coral Gables, FL 33134</a></li><li><span>Instagram</span><a href="https://www.instagram.com/adriantorressalon/" target="_blank" rel="noopener">@adriantorressalon</a></li><li><span>TikTok</span><a href="https://www.tiktok.com/@adriantorres.salon" target="_blank" rel="noopener">@adriantorres.salon</a></li><li><span>Linktree</span><a href="https://linktr.ee/adriantorressalon" target="_blank" rel="noopener">linktr.ee/adriantorressalon</a></li></ul></div></div>
+        </figure>
+        <figure class="pz" style="--x:77.00;--y:0.00;--w:22.00;--r:2deg;--px:38.72;--py:181.53;--pw:56.00;--pr:1.2deg;--d:7.02s;--del:-4.03s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/24_2.webp" width="440" height="519" alt="Adrian Torres Salon" data-alt-es="Adrian Torres Salon" data-alt-en="Adrian Torres Salon" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/24_2_m.webp" width="560" height="669" alt="Adrian Torres Salon" data-alt-es="Adrian Torres Salon" data-alt-en="Adrian Torres Salon" loading="lazy" decoding="async"></span>
+        </figure>
+        <figure class="pz" style="--x:48.00;--y:2.00;--w:28.00;--r:-1.8deg;--px:0.96;--py:243.44;--pw:92.00;--pr:-1.2deg;--d:6.69s;--del:-4.55s">
+          <span class="pz__tela"><img class="pz__d" src="a/lino/24_3.webp" width="560" height="362" alt="" loading="lazy" decoding="async"><img class="pz__m" src="a/lino/24_3_m.webp" width="920" height="370" alt="" loading="lazy" decoding="async"></span>
+          <div class="pz__txt" data-k="24-3-t" style="--tx:11.071;--ty:17.133;--tw:77.857;--mtx:7.978;--mty:19.824;--mtw:84.043"><div class="l-es"><p class="pz__sub">La belleza está en los detalles</p><p class="texto">Una edición digital del trabajo de Adrian Torres Salon.</p></div><div class="l-en" lang="en"><p class="pz__sub">Beauty is in the details</p><p class="texto">A digital edition of the work of Adrian Torres Salon.</p></div></div>
+        </figure>
+      </div>
       <button type="button" class="lupa" data-zoom="24" aria-label="Ampliar la página 24" data-aria-es="Ampliar la página 24" data-aria-en="Zoom in on page 24"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
     </div></div><div class="sombra" style="--i:24" aria-hidden="true"></div></div>
-    <div class="lado" aria-hidden="true"></div>
   </div>
 </section>
 <section class="cierre" id="cierre" aria-label="Cierre" data-aria-es="Cierre" data-aria-en="Closing">
@@ -1270,7 +1465,7 @@ const Sonido = (() => {
   let actual = -1, vw = innerWidth, vh = innerHeight;
 
   const P = pliegos.map(s => ({ s, n: +s.dataset.n, izq: s.dataset.lado === 'izq', hoja: s.querySelector('.hoja'), flota: s.querySelector('.flota'),
-    sombra: s.querySelector('.sombra'), nota: s.querySelector('.nota'), alta: !!s.querySelector('.nota--video'), disco: s.querySelector('.nota > .disco'), prods: [...s.querySelectorAll('.prod')] }));
+    sombra: s.querySelector('.sombra'), nota: s.querySelector('.nota'), alta: !!s.querySelector('.nota--video'), disco: s.querySelector('.nota > .disco'), lino: s.classList.contains('pliego--lino'), prods: [...s.querySelectorAll('.prod')] }));
   const tira = apertura.querySelector('.apertura__tira');
   const PI = {}; P.forEach((p, i) => { PI[p.n] = i; });   // número de página → posición (la página 1 ya no está)
   /* ─── THE ART OF HAIR · ZERO GRAVITY ───
@@ -1572,6 +1767,7 @@ const Sonido = (() => {
       const fy = calmo ? 0 : Math.sin(ph) * 12, fr = calmo ? 0 : Math.sin(ph + .6) * .25;
       const py = calmo ? 0 : d * (nar ? -14 : -34), sc = calmo ? 1 : 1 - a * .05;
       let ny = calmo ? 0 : d * (nar ? -26 : -96) + Math.sin(t / 5200 * Math.PI * 2 + p.n * 1.3) * 5;
+      if (p.lino) ny = 0;   // páginas de lino: el cuño va clavado en el lino y se mueve con la página
       if (p.alta && !nar) ny = Math.max(ny, -8);   // la tarjeta con video es alta: no sube por encima de la página
       p.hoja.style.transform = `translate3d(0, ${py.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
       p.flota.style.transform = `translate3d(0, ${fy.toFixed(1)}px, 0) rotate(${fr.toFixed(3)}deg)`;
@@ -1580,14 +1776,19 @@ const Sonido = (() => {
       const vel = Math.max(-1, Math.min(1, (y - sY) / 90));
       const rx = calmo ? 0 : Math.sin(t / 6100 * Math.PI * 2 + p.n * 1.7) * 2 - vel * 3;
       const ry = calmo ? 0 : Math.cos(t / 7400 * Math.PI * 2 + p.n * .9) * 2.2 * (p.nota.closest('[data-lado="der"]') ? -1 : 1);
-      p.nota.style.transform = `translate3d(0, ${ny.toFixed(1)}px, 0) perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      if (!p.lino) p.nota.style.transform = `translate3d(0, ${ny.toFixed(1)}px, 0) perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       if (!nar) p.prods.forEach(pr => pr.style.translate = `0 ${(d * -210 * (+pr.dataset.prof || 1)).toFixed(1)}px`);
       // página en pantalla
       const h = m.hoja, cx = h.x + h.w / 2, cy = h.y - y + h.h / 2 + py + fy;
       const pg = { l: cx - h.w / 2 * sc, r: cx + h.w / 2 * sc, t: cy - h.h / 2 * sc, b: cy + h.h / 2 * sc, cx };
       const nt = { l: m.nota.x, r: m.nota.x + m.nota.w, t: m.nota.y - y + ny, b: m.nota.y - y + ny + m.nota.h };
-      const dc = { cx: m.disco.x + m.disco.w / 2, t: m.disco.y - y + ny, b: m.disco.y - y + ny + m.disco.h };
-      V[i] = { pg, nt, dc };
+      let dc = { cx: m.disco.x + m.disco.w / 2, t: m.disco.y - y + ny, b: m.disco.y - y + ny + m.disco.h };
+      if (p.lino) {   // el cuño está dentro de la página: sigue su desplazamiento y su escala
+        const hx = h.x + h.w / 2, hy = h.y + h.h / 2;
+        dc = { cx: cx + (m.disco.x + m.disco.w / 2 - hx) * sc, t: cy + (m.disco.y - hy) * sc, b: cy + (m.disco.y + m.disco.h - hy) * sc };
+        nt.t = dc.t; nt.b = dc.b; nt.l = dc.cx - m.disco.w / 2; nt.r = dc.cx + m.disco.w / 2;
+      }
+      V[i] = { pg, nt, dc, lino: p.lino };
     });
     marcar(mejor);
     zgCuadro(t, y, V, nar);
@@ -1607,15 +1808,18 @@ const Sonido = (() => {
       if (!v) return;
       if (nar) {
         // página → tarjeta (cuño) y tarjeta → página siguiente, por el centro
-        if (vis(v.pg.b, v.dc.t) && v.dc.t - v.pg.b > 8) linea([[v.pg.cx, v.pg.b + 3], [v.dc.cx, v.dc.t]], 'pn', null);
+        if (!v.lino && vis(v.pg.b, v.dc.t) && v.dc.t - v.pg.b > 8) linea([[v.pg.cx, v.pg.b + 3], [v.dc.cx, v.dc.t]], 'pn', null);
         const w = V[i + 1];
-        if (w && vis(v.nt.b, w.pg.t) && w.pg.t - v.nt.b > 12) linea([[v.dc.cx, v.nt.b], [w.pg.cx, w.pg.t - 3]], null, 'po');
+        const sx = v.lino ? v.pg.cx : v.dc.cx, sb = v.lino ? v.pg.b + 3 : v.nt.b;   // del lino, el hilo sale por abajo
+        if (w && vis(sb, w.lino ? w.dc.t : w.pg.t) && (w.lino ? w.dc.t : w.pg.t) - sb > 12) linea([[sx, sb], [w.lino ? w.dc.cx : w.pg.cx, w.lino ? w.dc.t : w.pg.t - 3]], v.lino ? 'pn' : null, 'po');
         return;
       }
       // tarjeta → página: sale del costado de la tarjeta y entra al borde de la página
+      if (!v.lino) {
       const xc = P[i].izq ? v.nt.r : v.nt.l, xp = P[i].izq ? v.pg.l : v.pg.r;
       const yc = v.nt.t + (v.nt.b - v.nt.t) * .5, yp = v.pg.t + (v.pg.b - v.pg.t) * .42, xm = xc + (xp - xc) * .5;
       if (vis(yc, yp)) linea([[xc, yc], [xm, yc], [xm, yp], [xp, yp]], 'pn', 'po');
+      }
       // página → cuño de la página siguiente
       const w = V[i + 1];
       if (w) {
@@ -1721,7 +1925,7 @@ const Sonido = (() => {
   function ponerIdioma(L, guardar) {
     lang = L; TIT = L === 'en' ? TIT_EN : TIT_ES; document.documentElement.lang = L;
     document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(m => m.setAttribute('content', L === 'en' ? 'The Color Edit · Adrian Torres Salon, Coral Gables. Color, balayage and hair health. A selection of real work and the people who shape it.' : 'The Color Edit · Adrian Torres Salon, Coral Gables. Coloración, balayage y salud capilar. Una selección de trabajos reales y las personas que les dan forma.'));
-    document.querySelectorAll('img.pagina, .g18 img').forEach(im => {
+    document.querySelectorAll('img.pagina, .g18 img, .pz img').forEach(im => {
       if (!im.dataset.altEs) im.dataset.altEs = im.alt;
       im.alt = L === 'en' ? im.dataset.altEn : im.dataset.altEs;
     });
