@@ -47,10 +47,10 @@ LAYOUT  tarjeta de papel a un lado unida por el hilo dorado, productos flotando 
   --barra: 64px;
   --side: max(16px, env(safe-area-inset-left, 0px));
   --side-r: max(16px, env(safe-area-inset-right, 0px));
-  --hoja-w: min(calc((100vh - 220px) * 2 / 3), 700px);
+  --hoja-w: max(240px, min(calc((100vh - 220px) * 2 / 3), 700px));   /* pantallas bajas (teléfono girado): la página no se encoge de más */
   color-scheme: only light;
 }
-@supports (height: 100svh) { :root { --hoja-w: min(calc((100svh - 220px) * 2 / 3), 700px); } }
+@supports (height: 100svh) { :root { --hoja-w: max(240px, min(calc((100svh - 220px) * 2 / 3), 700px)); } }
 @font-face { font-family: 'Poppins'; font-weight: 300; font-display: swap; src: url(a/poppins-300.woff) format('woff'); }
 @font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url(a/poppins-400.woff) format('woff'); }
 @font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url(a/poppins-500.woff) format('woff'); }
@@ -461,8 +461,8 @@ dialog.indice::backdrop { background: rgba(40, 30, 20, .35); -webkit-backdrop-fi
 
 /* ---------- pantallas angostas o verticales: la tarjeta va debajo, sin productos ---------- */
 @media (max-width: 979px), (max-aspect-ratio: 5/4) {
-  :root { --hoja-w: min(calc((100vh - 270px) * 2 / 3), calc(100vw - 32px), 760px); }
-  @supports (height: 100svh) { :root { --hoja-w: min(calc((100svh - 270px) * 2 / 3), calc(100vw - 32px), 760px); } }
+  :root { --hoja-w: max(min(250px, calc(100vw - 32px)), min(calc((100vh - 270px) * 2 / 3), calc(100vw - 32px), 760px)); }
+  @supports (height: 100svh) { :root { --hoja-w: max(min(250px, calc(100vw - 32px)), min(calc((100svh - 270px) * 2 / 3), calc(100vw - 32px), 760px)); } }
   .pliego { padding: calc(var(--barra) + env(safe-area-inset-top, 0px) + 14px) var(--side-r) 18px var(--side); }
   .escena { grid-template-columns: minmax(0, 1fr); gap: 34px; justify-items: center; }
   .hoja { grid-column: 1; grid-row: 1; }
@@ -480,6 +480,9 @@ dialog.indice::backdrop { background: rgba(40, 30, 20, .35); -webkit-backdrop-fi
   .sonido .sonido__txt { display: none; } .sonido { padding: 0; }
   .nota .etiqueta--oro { text-align: center; } .nota .titulo { text-align: center; } .nota .acciones { justify-content: center; }
   .lupa { right: 8px; bottom: 8px; width: 40px; height: 40px; }
+}
+@media (max-width: 979px) and (orientation: landscape) and (max-height: 600px) {   /* teléfono girado: la tarjeta de cada página, más ancha para leerla cómoda */
+  [data-lado] .nota { width: min(430px, calc(100vw - 48px)); }
 }
 @media (max-width: 640px) {
   .marca span { display: none; }
