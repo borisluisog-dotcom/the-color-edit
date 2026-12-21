@@ -404,6 +404,11 @@ main { position: relative; z-index: 1; }
 .zg-lejos .zg-luz { opacity: .25; }
 .zg-pt { position: absolute; left: 0; top: 0; height: auto; max-width: none; will-change: transform, opacity; pointer-events: none;
   filter: drop-shadow(-10px 16px 9px rgba(22, 12, 5, .38)); }
+/* NAVIDAD · nieve: atrás cae sobre el cabello del fondo, por detrás de las páginas; adelante pasan unos pocos cristales (debajo de la barra y los botones) */
+.nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.nieve--atras { z-index: 0; }
+.nieve--frente { z-index: 3; }
+@media print { .nieve { display: none; } }
 .zg-ligero .zg-o { filter: none !important; }
 .zg-ligero .zg-luz { display: none; }
 
@@ -734,6 +739,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 </head>
 <body>
 <div class="mesa mesa--seda" aria-hidden="true"><div class="respira"><canvas id="seda"></canvas></div><div class="velo"></div></div>
+<canvas class="nieve nieve--atras" id="nieve-atras" aria-hidden="true"></canvas>
 
 <header class="barra">
   <a class="marca" href="#p0" data-ir="0"><img src="a/mono.webp" alt="" width="34" height="34"><span>Adrian Torres<small>Salon</small></span></a>
@@ -1203,6 +1209,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 <div class="zg zg--atras" id="zg-atras" aria-hidden="true"></div>
 <div class="zg zg--frente" id="zg-frente" aria-hidden="true"></div>
 </main>
+<canvas class="nieve nieve--frente" id="nieve-frente" aria-hidden="true"></canvas>
 
 <footer class="pie" id="pie">
   <div class="pie__marca"><img src="a/mono.webp" alt="" width="44" height="44"><p>Adrian Torres<small>Salon</small></p></div>
@@ -1441,7 +1448,7 @@ const Sonido = (() => {
   const ZG_PROD = new Set(['wella_oil', 'k18', 'k18_shield', 'olaplex', 'unite', 'sello_oro']);   // los productos llevan unos pocos pétalos pequeños alrededor
   /* pétalos: [archivo, ancla (página; 3.5 = entre la 3 y la 4), x (fracción del ancho de pantalla), tamaño] */
   // NAVIDAD: pétalos rojos (pr1–pr8) desde la portada hasta el final; para volver a los de siempre, cambiar 'pr' por 'pt' aquí y en los pétalos de los productos
-  const ZG_PET = [['pr1', .45, .86, .9], ['pr3', 1.2, .1, .8], ['pr5', 2.6, .88, .85], ['pr7', 3.8, .12, 1], ['pr2', 5.2, .86, .75], ['pr6', 6.7, .14, .85], ['pr4', 8.3, .9, .9], ['pr8', 9.8, .08, .8], ['pr1', 11.4, .87, .75], ['pr3', 12.9, .14, .9], ['pr5', 14.5, .9, .8], ['pr7', 16.1, .1, .85], ['pr2', 17.6, .88, .8], ['pr6', 19.2, .12, .9], ['pr4', 20.8, .86, .8], ['pr8', 22.3, .1, .85]];
+  const ZG_PET = [['pr1', 0.1, 0.96, 0.65], ['pr4', 0.5, 0.15, 0.77], ['pr7', 0.98, 0.9, 0.89], ['pr2', 1.54, 0.11, 1.01], ['pr5', 1.98, 0.84, 0.72], ['pr8', 2.5, 0.07, 0.84], ['pr3', 2.9, 0.91, 0.96], ['pr6', 3.38, 0.16, 0.67], ['pr1', 3.94, 0.85, 0.79], ['pr4', 4.38, 0.12, 0.91], ['pr7', 4.9, 0.92, 1.03], ['pr2', 5.3, 0.08, 0.74], ['pr5', 5.78, 0.86, 0.86], ['pr8', 6.34, 0.04, 0.98], ['pr3', 6.78, 0.93, 0.69], ['pr6', 7.3, 0.13, 0.81], ['pr1', 7.7, 0.87, 0.93], ['pr4', 8.18, 0.09, 1.05], ['pr7', 8.74, 0.94, 0.76], ['pr2', 9.18, 0.05, 0.88], ['pr5', 9.7, 0.88, 1.0], ['pr8', 10.1, 0.14, 0.71], ['pr3', 10.58, 0.95, 0.83], ['pr6', 11.14, 0.1, 0.95], ['pr1', 11.58, 0.89, 0.66], ['pr4', 12.1, 0.06, 0.78], ['pr7', 12.5, 0.96, 0.9], ['pr2', 12.98, 0.15, 1.02], ['pr5', 13.54, 0.9, 0.73], ['pr8', 13.98, 0.11, 0.85], ['pr3', 14.5, 0.84, 0.97], ['pr6', 14.9, 0.07, 0.68], ['pr1', 15.38, 0.91, 0.8], ['pr4', 15.94, 0.16, 0.92], ['pr7', 16.38, 0.85, 1.04], ['pr2', 16.9, 0.12, 0.75], ['pr5', 17.3, 0.92, 0.87], ['pr8', 17.78, 0.08, 0.99], ['pr3', 18.34, 0.86, 0.7], ['pr6', 18.78, 0.04, 0.82], ['pr1', 19.3, 0.93, 0.94], ['pr4', 19.7, 0.13, 0.65], ['pr7', 20.18, 0.87, 0.77], ['pr2', 20.74, 0.09, 0.89], ['pr5', 21.18, 0.94, 1.01], ['pr8', 21.7, 0.05, 0.72], ['pr3', 22.1, 0.88, 0.84], ['pr6', 22.58, 0.14, 0.96], ['pr1', 23.14, 0.95, 0.67], ['pr4', 23.58, 0.1, 0.79]];
   const ZG_PAR = {"pr1": 0.729, "pr2": 1.1692, "pr3": 0.8186, "pr4": 0.5989, "pr5": 0.7368, "pr6": 0.6088, "pr7": 0.7987, "pr8": 0.727, "pt1": 0.729, "pt2": 1.1692, "pt3": 0.8186, "pt4": 0.5989, "pt5": 0.7368, "pt6": 0.6088, "pt7": 0.7987, "pt8": 0.727};
   const ZG_AR = {"sello_oro": 0.9951, "illumina": 1.7396, "k18": 1.766, "olaplex": 1.4505, "unite": 1.7339, "tijeras_oro": 1.1069, "entresacar": 1.4722, "navaja": 1.0369, "cepillo_redondo": 1.3121, "cepillo_madera": 0.954, "secador_oro": 1.3255, "peine_largo": 0.6961, "peine_chico": 0.6885, "cortadora": 0.7128, "olaplex_4": 2.1618, "olaplex_5": 2.1527, "olaplex_8": 0.7351, "olaplex_7": 1.7408, "spray": 1.128, "tarro": 1.0593, "plancha": 0.8722, "rizador": 0.56, "peine_cola": 1.1656, "peine_fino": 1.1368, "pinza1": 0.8775, "pinza2": 0.8438, "k18_shield": 3.0078, "wella_oil": 1.7368}, ZG_PAD = {"sello_oro": 0.22, "illumina": 0.2812, "k18": 0.3013, "olaplex": 0.2473, "unite": 0.2946, "tijeras_oro": 0.1875, "entresacar": 0.25, "navaja": 0.1771, "cepillo_redondo": 0.2239, "cepillo_madera": 0.1704, "secador_oro": 0.2253, "peine_largo": 0.1698, "peine_chico": 0.1704, "cortadora": 0.1696, "olaplex_4": 0.3922, "olaplex_5": 0.3892, "olaplex_8": 0.1821, "olaplex_7": 0.3385, "spray": 0.192, "tarro": 0.1802, "plancha": 0.17, "rizador": 0.17, "peine_cola": 0.1984, "peine_fino": 0.1932, "pinza1": 0.1689, "pinza2": 0.1701, "k18_shield": 0.5098, "wella_oil": 0.2964};
   const ZG_METAL = new Set(['pinza1', 'pinza2', 'tijeras_oro', 'entresacar', 'navaja', 'cepillo_redondo', 'cortadora', 'secador_oro', 'peine_largo', 'peine_fino', 'peine_chico', 'tarro', 'rizador', 'plancha', 'spray']);
@@ -1450,7 +1457,7 @@ const Sonido = (() => {
   const zss = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const ZG = ZG_DEF.map((d, i) => ({ n: d[0], p: d[1], modo: d[2], f: d[3], r: d[4], dy: d[5] || 0, el: null, on: false, w: 0,
     fr: [0, 1, 2, 3].map(k => .7 + zr(i * 7 + k) * .6), ph: [0, 1, 2, 3].map(k => zr(i * 13 + k + 50) * 6.283) }));
-  ZG.forEach((o, i) => { if (ZG_PROD.has(o.n)) o.pet = [0, 1, 2].map(k => ({ n: 'pr' + (1 + (i * 3 + k * 5) % 8), y0: (k - 1) * .3 + (zr(i * 5 + k) - .5) * .12,
+  ZG.forEach((o, i) => { if (ZG_PROD.has(o.n)) o.pet = [0, 1, 2, 3].map(k => ({ n: 'pr' + (1 + (i * 3 + k * 5) % 8), y0: (k - 1.5) * .25 + (zr(i * 5 + k) - .5) * .12,
     ph: zr(i * 9 + k + 400) * 6.283, v: (.22 + zr(i * 4 + k + 500) * .18) * (k % 2 ? -1 : 1), f: .72 + zr(i * 6 + k + 600) * .45, el: null, fr: false })); });
   const ZGP = ZG_PET.map((d, i) => ({ n: d[0], a: d[1], x: d[2], f: d[3], el: null, on: false, w: 0,
     fr: [0, 1, 2, 3].map(k => .7 + zr(i * 11 + k + 200) * .6), ph: [0, 1, 2, 3].map(k => zr(i * 17 + k + 300) * 6.283) }));
@@ -1606,6 +1613,58 @@ const Sonido = (() => {
     o.el.style.transform = `translate3d(${(sx - w / 2).toFixed(1)}px, ${(sy + y - M.mainTop - h / 2).toFixed(1)}px, 0) perspective(600px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
     o.el.style.opacity = Math.max(0, op * .92).toFixed(3);
   }
+  /* NAVIDAD · nieve: copos que caen despacio en dos capas. Atrás, muchos y pequeños (puntos y cristales), sobre el cabello del fondo
+     y por detrás de las páginas; adelante, unos pocos cristales más grandes que pasan por encima. Al bajar por la web cada copo se
+     desplaza según su profundidad. Los cristales llevan una sombra suave para verse también sobre el cabello rubio.
+     Para quitarla: borrar los dos lienzos .nieve. */
+  const nieve = (() => {
+    const cA = document.getElementById('nieve-atras'), cF = document.getElementById('nieve-frente');
+    if (!cA || !cF || !cA.getContext) return () => {};
+    const gA = cA.getContext('2d'), gF = cF.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 1.5), azar = Math.random;
+    const spr = (s, dib) => { const c = document.createElement('canvas'); c.width = c.height = s; dib(c.getContext('2d'), s); return c; };
+    const bola = spr(48, (g, s) => { const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.4, 'rgba(255,253,248,.82)'); r.addColorStop(1, 'rgba(255,250,240,0)'); g.fillStyle = r; g.fillRect(0, 0, s, s); });
+    const cristal = v => spr(128, (g, s) => {
+      g.translate(s / 2, s / 2); const R = s * .4;
+      g.shadowColor = 'rgba(58, 36, 16, .55)'; g.shadowBlur = s * .035; g.shadowOffsetY = s * .012;
+      g.strokeStyle = 'rgba(255, 255, 255, .97)'; g.lineCap = 'round'; g.lineWidth = s * (v ? .03 : .036);
+      const ramas = v ? [[.42, .26], [.68, .2]] : [[.5, .3], [.78, .16]];
+      for (let k = 0; k < 6; k++) { g.save(); g.rotate(k * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -R);
+        ramas.forEach(([p, l]) => { g.moveTo(0, -R * p); g.lineTo(R * l * .87, -R * (p + l * .5)); g.moveTo(0, -R * p); g.lineTo(-R * l * .87, -R * (p + l * .5)); });
+        g.stroke(); g.restore(); }
+      g.beginPath(); g.arc(0, 0, s * .045, 0, 6.283); g.fillStyle = 'rgba(255, 255, 255, .95)'; g.fill(); });
+    const CR = [cristal(0), cristal(1)];
+    let W = 0, H = 0, A = [], F = [], uy = null, ut = 0, menos = false;
+    const copo = fr => { const z = fr ? .75 + azar() * .25 : .25 + azar() * .6, ch = W < 700, cr = azar() < (fr ? .45 : .3);
+      return { x: azar() * W, y: azar() * H, z, cr: cr ? CR[azar() < .5 ? 0 : 1] : null,
+        sz: fr ? (cr ? (ch ? 14 : 20) + azar() * (ch ? 12 : 20) : (ch ? 4 : 5) + azar() * (ch ? 4 : 6)) : cr ? (ch ? 7 : 9) + z * (ch ? 8 : 12) : 2.5 + z * (ch ? 4.5 : 6),
+        vy: (14 + z * 34) * (fr ? 1.15 : 1), amp: 8 + azar() * 22, fq: .25 + azar() * .5, ph: azar() * 6.283, rot: azar() * 6.283, vr: (azar() - .5) * .8,
+        a: fr ? .85 : .45 + z * .5 }; };
+    const medida = () => { W = vw; H = vh; [cA, cF].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+      const nA = Math.round(Math.min(90, Math.max(34, W * H / 15000)) * (menos ? .55 : 1)), nF = Math.round(Math.min(28, Math.max(14, W * H / 50000)));
+      A = Array.from({ length: nA }, () => copo(false)); F = Array.from({ length: nF }, () => copo(true)); };
+    const pinta = (g, L, T, dt, dy, par) => {
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const mg = 40, L2 = H + mg * 2;
+      L.forEach(o => {
+        o.y += o.vy * dt - dy * o.z * par;
+        if (o.y > H + mg || o.y < -mg) { o.y = ((o.y + mg) % L2 + L2) % L2 - mg; o.x = azar() * W; }
+        const x = o.x + Math.sin(T * o.fq + o.ph) * o.amp;
+        g.globalAlpha = o.a;
+        if (o.cr) { o.rot += o.vr * dt; g.save(); g.translate(x, o.y); g.rotate(o.rot); g.drawImage(o.cr, -o.sz / 2, -o.sz / 2, o.sz, o.sz); g.restore(); }
+        else g.drawImage(bola, x - o.sz / 2, o.y - o.sz / 2, o.sz, o.sz);
+      });
+      g.globalAlpha = 1;
+    };
+    return (t, y) => {
+      if (zgLigero && !menos) { menos = true; A = A.slice(0, Math.round(A.length * .55)); }
+      if (W !== vw || H !== vh) medida();
+      const T = t / 1000, dt = calmo ? 0 : Math.min(.05, Math.max(0, T - (ut || T))); ut = T;
+      const dy = uy === null ? 0 : y - uy; uy = y;
+      pinta(gA, A, calmo ? 0 : T, dt, dy, .35);
+      pinta(gF, F, calmo ? 0 : T, dt, dy, .9);
+    };
+  })();
   function zgCuadro(t, y, V, nar) {
     zgX += (zgMx - zgX) * .06; zgY += (zgMy - zgY) * .06;
     const T = t / 1000, A = calmo ? 0 : 1, mouse = fino && !calmo;
@@ -1695,6 +1754,7 @@ const Sonido = (() => {
       }
     });
     ZGP.forEach(o => zgPetalo(o, y, T, A));
+    nieve(t, y);
     if (!zgLigero && vivos) {
       if (zgT0) { zgDt.push(t - zgT0); if (zgDt.length > 90) { const m = zgDt.reduce((a, b) => a + b, 0) / zgDt.length; zgDt = []; if (m > 26) { zgLigero = true; doc.classList.add('zg-ligero'); } } }
       zgT0 = t;
