@@ -419,7 +419,11 @@ main { position: relative; z-index: 1; }
 .cierre__foto { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.4s ease;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .6) 6%, #000 15%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, .6) 6%, #000 15%); }
 .cierre__mueve { position: absolute; inset: 0; transform-origin: 50% 40%; }
-.cierre__mueve > img, .cierre__flor { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 48% 40%; display: block; }
+.cierre__mueve > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 51% 30%; display: block; }   /* en el teléfono, la cara al centro */
+.cierre__fase { opacity: 0; }
+.cierre__fase[data-f="1"] { opacity: 1; }   /* la corona llega en capullos */
+.cierre__resplandor { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 50%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 228, 176, .5), rgba(255, 214, 150, .18) 55%, rgba(255, 214, 150, 0)); }
 .cierre__foto.espera .cierre__abierta { visibility: hidden; }   /* las flores llegan cerradas: la foto abierta espera a los capullos */
 .cierre.visto .cierre__foto { opacity: 1; }
 .cierre.visto .cierre__mueve { animation: cierreRespira 20s ease-in-out 1.4s infinite alternate; }
@@ -433,7 +437,7 @@ main { position: relative; z-index: 1; }
 .cierre__tira p b { display: block; margin-top: .35rem; font-weight: 300; font-size: 1.35rem; letter-spacing: .04em; line-height: 1.15; }
 .cierre__tira p b em { font-style: normal; color: var(--gold); text-transform: none; }
 @media (min-width: 980px) and (min-aspect-ratio: 5/4) {
-  .cierre__mueve > img, .cierre__flor { object-position: 45% 50%; }
+  .cierre__mueve > img { object-position: 47% 22%; }   /* la corona entera arriba, el logo a la derecha y a la izquierda pared libre para la tarjeta */
   /* la foto ya trae el logo a la derecha: la tarjeta pasa al lado libre de la pared, a la izquierda */
   .cierre__tira { justify-self: start; width: clamp(260px, 24vw, 360px); justify-items: start; text-align: left; margin-bottom: 52px; margin-left: 54px; }
 }
@@ -720,12 +724,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .firma-luz--halo i { background: radial-gradient(50% 50% at 50% 50%, rgba(255, 251, 242, 1) 0%, rgba(255, 238, 204, .7) 42%, rgba(255, 226, 180, 0) 100%); }
 /* portada y cierre: la máscara se encuadra igual que la foto (cover y mismo punto de anclaje) */
 .apertura__pega > .firma-luz { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: 36% 28%; mask-position: 36% 28%; animation: fotoEntra 2.2s cubic-bezier(.2, .7, .2, 1) both; }
-.cierre__mueve > .firma-luz { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: 48% 40%; mask-position: 48% 40%; }
+.cierre__mueve > .firma-luz { -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: 51% 30%; mask-position: 51% 30%; }
 @media (min-width: 980px) and (min-aspect-ratio: 5/4) {
   .apertura__pega > .firma-luz { -webkit-mask-position: 100% 30%; mask-position: 100% 30%; }
-  .cierre__mueve > .firma-luz { -webkit-mask-position: 45% 50%; mask-position: 45% 50%; }
+  .cierre__mueve > .firma-luz { -webkit-mask-position: 47% 22%; mask-position: 47% 22%; }
 }
 .giro > .firma-luz { border-radius: 3px; }
+@media (max-width: 979px) and (orientation: landscape) and (max-height: 600px) {   /* teléfono girado: en el cierre la tarjeta va a la izquierda, sobre la pared, y la foto se ve entera */
+  .cierre__tira { justify-self: start; width: min(270px, 32vw); justify-items: start; text-align: left; margin-left: 4px; margin-bottom: 4px; padding: 44px 22px 20px !important; gap: .7rem; }
+  .cierre__mueve > img { object-position: 47% 22%; }
+  .cierre__mueve > .firma-luz { -webkit-mask-position: 47% 22%; mask-position: 47% 22%; }
+}
 .g18__foto > .firma-luz { inset: 0 0 auto 0; aspect-ratio: var(--ar); border-radius: 2px; transition: scale .45s cubic-bezier(.2, .7, .2, 1); }
 @media (hover: hover) and (pointer: fine) { .g18__foto:hover > .firma-luz { scale: 1.03; } }
 /* la misma luz cruza la palabra en oro de la tarjeta */
@@ -1199,7 +1208,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   </div>
 </section>
 <section class="cierre" id="cierre" aria-label="Cierre" data-aria-es="Cierre" data-aria-en="Closing">
-  <div class="cierre__foto"><div class="cierre__mueve"><img class="cierre__abierta" src="a/cierre4.webp" width="1672" height="941" alt="De espaldas, una trenza larga con balayage rubio y flores rojas y blancas; a la derecha, el logo de Adrian Torres Salon" data-alt-en="From behind, a long braid with blonde balayage and red and white flowers; on the right, the Adrian Torres Salon logo" loading="lazy" decoding="async"><img class="cierre__capullos" src="a/cierre_capullos.webp" width="1672" height="941" alt="" aria-hidden="true" loading="lazy" decoding="async"><canvas class="cierre__flor" aria-hidden="true"></canvas></div></div>
+  <div class="cierre__foto"><div class="cierre__mueve"><img class="cierre__abierta" src="a/cierre/abierta.webp" width="1564" height="756" alt="Melena larga con balayage rubio en ondas suaves y una corona de flores blancas, amarillas y naranjas; a la derecha, el logo de Adrian Torres Salon" data-alt-en="Long hair with soft blonde balayage waves and a crown of white, yellow and orange flowers; on the right, the Adrian Torres Salon logo" loading="lazy" decoding="async"><img class="cierre__fase" data-f="1" src="a/cierre/f1.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="2" src="a/cierre/f2.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="3" src="a/cierre/f3.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="4" src="a/cierre/f4.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="5" src="a/cierre/f5.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="cierre__resplandor" aria-hidden="true"></div></div></div>
   <div class="cierre__tira papel"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div>
     <p>Adrian Torres Salon · Coral Gables<b>The Color <em>Edit</em></b><span class="lema"><span class="l-es">La firma de la luz</span><span class="l-en" lang="en">The signature of light</span></span></p>
     <a class="boton l-es" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener">Reserva tu cita</a><a class="boton l-en" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener">Book your appointment</a>
@@ -2065,67 +2074,52 @@ const Sonido = (() => {
 })();
 </script>
 <script>
-/* ─── CIERRE: LAS FLORES DE LA TRENZA SE ABREN ───
-   La última foto llega con las flores cerradas (capullos de la versión cerrada de la misma foto, solo sobre cada flor) y,
-   cuando la foto ya está a la vista, se abren una a una de arriba abajo, a lo largo de la trenza. Al terminar queda la foto original. */
+/* ─── CIERRE: LA CORONA FLORECE ───
+   La última foto llega con la corona en capullos y, cuando ya está bien a la vista, las flores se abren poco a poco: cinco fotos
+   de la misma toma (solo la corona, con el borde suave) se funden una en otra bajo un resplandor cálido. Al final queda la foto
+   original y la luz pasa por el cabello. (A la foto se le agregó pared lisa a la izquierda para que la tarjeta no tape el cabello.) Con «reducir movimiento» se ve directamente la foto abierta. */
 (() => {
   const sec = document.getElementById('cierre'), caja = sec && sec.querySelector('.cierre__foto'); if (!caja) return;
-  const cap = caja.querySelector('.cierre__capullos'), cv = caja.querySelector('.cierre__flor'), mueve = caja.querySelector('.cierre__mueve'); if (!cap) return;
-  const IW = 1672, IH = 941;
-  const FL = [[656.0,119.8,50.8],[708.6,137.7,50.5],[662.7,172.7,50.2],[709.2,195.3,45.4],[662.2,230.1,49.8],[608.1,231.4,54.3],[829.0,244.0,50.0],[717.8,253.4,50.7],[588.3,273.1,48.6],[784.0,273.4,50.4],[657.4,280.0,51.0],[853.7,280.4,50.2],[733.1,302.3,50.3],[687.0,324.4,50.7],[830.1,328.6,51.4],[765.6,348.7,50.2],[793.2,380.5,52.8],[814.8,417.6,42.1],[770.1,451.4,58.1],[683.8,473.9,30.9],[734.7,481.0,59.3],[685.4,548.2,58.0],[738.4,604.8,50.8],[693.4,613.5,57.4],[760.5,648.9,56.7],[591.9,656.8,23.1],[570.7,664.2,26.4],[665.5,687.6,51.5],[709.3,699.7,53.5],[616.2,704.6,46.9],[560.8,710.6,23.5],[639.1,734.9,54.1],[695.8,798.5,55.0],[652.7,804.6,46.0],[688.4,860.0,50.8],[757.1,869.6,54.4],[782.3,895.5,50.6]];   // [x, y, radio] en px de la foto
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DUR = 1800, ret = FL.map(([x, y], i) => (y / IH) * 2200 + ((i * 97) % 220)), TOTAL = Math.max(...ret) + DUR;
-  const quitar = () => { cap.remove(); if (cv) cv.remove(); caja.classList.remove('espera'); };
-  // la foto abierta no se ve hasta que están los capullos (si fallan, queda la foto abierta y listo)
+  const mueve = caja.querySelector('.cierre__mueve'), base = caja.querySelector('.cierre__abierta'), F = [...caja.querySelectorAll('.cierre__fase')], luz = caja.querySelector('.cierre__resplandor');
+  const abierta = () => { sec.dataset.abierto = '1'; sec.dispatchEvent(new Event('cierre-abierto')); };
+  const quitar = () => { F.forEach(f => f.remove()); if (luz) luz.remove(); caja.classList.remove('espera'); abierta(); };
+  if (!F.length || !base || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) { quitar(); return; }
+  const IW = 1564, IH = 756, CX = 690, CY = 250, CR = 310;   // centro y radio de la corona en la foto
+  const ok = im => im.complete && im.naturalWidth > 0;
+  const esperar = im => new Promise(r => { if (ok(im)) return r(true); im.addEventListener('load', () => r(true), { once: true }); im.addEventListener('error', () => r(false), { once: true }); });
+  const fundir = (el, de, a, dur) => new Promise(r => { const an = el.animate([{ opacity: de }, { opacity: a }], { duration: dur, easing: 'cubic-bezier(.45, .05, .35, 1)', fill: 'forwards' });
+    an.onfinish = an.oncancel = () => { el.style.opacity = a; an.cancel(); r(); }; });
+  const pausa = ms => new Promise(r => setTimeout(r, ms));
+  // la foto abierta no se ve hasta que llegan los capullos (si fallan, queda la foto abierta y listo)
   caja.classList.add('espera');
-  const listo = () => cap.complete && cap.naturalWidth > 0;
-  cap.addEventListener('load', () => caja.classList.remove('espera'), { once: true });
-  cap.addEventListener('error', quitar, { once: true });
-  if (listo()) caja.classList.remove('espera');
+  esperar(F[0]).then(b => { if (b) caja.classList.remove('espera'); else quitar(); });
+  const ponLuz = () => {
+    const W = mueve.offsetWidth, H = mueve.offsetHeight, op = getComputedStyle(base).objectPosition.split(/\s+/).map(v => v.endsWith('%') ? parseFloat(v) / 100 : .5);
+    const s = Math.max(W / IW, H / IH), ox = (W - IW * s) * (op[0] ?? .5), oy = (H - IH * s) * (op[1] ?? .5), r = CR * s;
+    Object.assign(luz.style, { left: (ox + CX * s - r).toFixed(1) + 'px', top: (oy + CY * s - r).toFixed(1) + 'px', width: (2 * r).toFixed(1) + 'px', height: (2 * r).toFixed(1) + 'px' });
+  };
+  const PASO = 1150, ENTRE = 260;
   let hecho = false;
-  const abrir = () => {
-    if (hecho || !cap.isConnected) return;
-    if (!listo()) { setTimeout(abrir, 300); return; }
-    hecho = true;
-    const ctx = cv && cv.getContext('2d');
-    if (calmo || !ctx) { cap.style.transition = 'opacity .9s ease'; cap.style.opacity = '0'; setTimeout(quitar, 1000); return; }
-    const W0 = mueve.offsetWidth, H0 = mueve.offsetHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-    const W = cv.width = Math.round(W0 * dpr), H = cv.height = Math.round(H0 * dpr);
-    const op = getComputedStyle(cap).objectPosition.split(/\s+/).map(v => v.endsWith('%') ? parseFloat(v) / 100 : .5);
-    const s = Math.max(W / IW, H / IH), ox = (W - IW * s) * (op[0] ?? .5), oy = (H - IH * s) * (op[1] ?? .5);
-    const t0 = performance.now();
-    const cuadro = now => {
-      const tau = now - t0;
-      ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(cap, ox, oy, IW * s, IH * s);
-      ctx.globalCompositeOperation = 'destination-out';
-      const brillos = [];
-      FL.forEach(([x, y, rr], i) => {
-        const q = Math.min(1, Math.max(0, (tau - ret[i]) / DUR)); if (q <= 0) return;
-        const cx = ox + x * s, cy = oy + y * s, R = rr * s, suave = R * .4;
-        const e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, fin = R + suave, rad = fin * e;
-        const g = ctx.createRadialGradient(cx, cy, Math.max(0, rad - suave), cx, cy, Math.max(.01, rad));
-        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, fin + 2, 0, 6.2832); ctx.fill();
-        const des = q < .6 ? 0 : (q - .6) / .4; if (des > 0) { ctx.fillStyle = `rgba(0,0,0,${(des * des * (3 - 2 * des)).toFixed(3)})`; ctx.beginPath(); ctx.arc(cx, cy, fin + 2, 0, 6.2832); ctx.fill(); }
-        if (q < 1) brillos.push([cx, cy, R, Math.sin(Math.PI * q)]);
-      });
-      ctx.globalCompositeOperation = 'source-over';
-      brillos.forEach(([cx, cy, R, k]) => {
-        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.15);
-        g.addColorStop(0, `rgba(255,228,176,${(.20 * k).toFixed(3)})`); g.addColorStop(1, 'rgba(255,228,176,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.15, 0, 6.2832); ctx.fill();
-      });
-      if (tau >= TOTAL) { quitar(); return; }
-      requestAnimationFrame(cuadro);
-    };
-    cuadro(t0); cap.style.visibility = 'hidden';
+  const florecer = async () => {
+    if (hecho || !F[0].isConnected) return; hecho = true;
+    if (!(await esperar(F[0]))) return quitar();
+    if (luz) { ponLuz(); luz.animate([{ opacity: 0 }, { opacity: .9, offset: .14 }, { opacity: .6, offset: .5 }, { opacity: .85, offset: .82 }, { opacity: 0 }],
+      { duration: (F.length - 1) * (PASO + ENTRE) + PASO + 900, easing: 'ease-in-out', fill: 'forwards' }); }
+    let prev = F[0];
+    for (let k = 1; k < F.length; k++) {
+      if (!(await esperar(F[k]))) continue;
+      await fundir(F[k], 0, 1, PASO); prev.style.opacity = '0'; prev = F[k];
+      await pausa(ENTRE);
+    }
+    await esperar(base);
+    await fundir(prev, 1, 0, PASO + 250);
+    quitar();
   };
   // empieza cuando la foto está bien a la vista (y ya terminó de aparecer)
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(abrir, 1500); } }), { threshold: .55 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); setTimeout(florecer, 1400); } }), { threshold: .4 });
     io.observe(sec);
-  } else setTimeout(abrir, 1500);
+  } else setTimeout(florecer, 1400);
 })();
 </script>
 <script>
@@ -2383,11 +2377,13 @@ const Sonido = (() => {
     });
   }
 
-  /* cierre: la trenza */
+  /* cierre: la corona de flores */
   (() => {
     const sec = document.getElementById('cierre'), mueve = sec && sec.querySelector('.cierre__mueve'), img = mueve && mueve.querySelector('.cierre__abierta'); if (!img) return;
-    let b = null; const ir = () => { if (!sec.classList.contains('visto') || b) return; b = haz(mueve, D + 'cierre.webp');
-      lista(img, () => b.pasa({ alto: .4, giro: -5, dur: 3200, retraso: 1500 })); oro(sec.querySelectorAll('.lema'), 1500 + 2100); };
+    let b = null, ya = false;
+    const pasa = () => { if (ya || !b) return; ya = true; lista(img, () => b.pasa({ alto: .4, giro: -5, dur: 3200, retraso: 250 })); oro(sec.querySelectorAll('.lema'), 250 + 2100); };
+    const ir = () => { if (!sec.classList.contains('visto') || b) return; b = haz(mueve, D + 'cierre5.webp'); if (sec.dataset.abierto) pasa(); };
+    sec.addEventListener('cierre-abierto', () => { ir(); pasa(); });   // la luz pasa por el cabello cuando la corona ya se abrió
     new MutationObserver(ir).observe(sec, { attributes: true, attributeFilter: ['class'] }); ir();
   })();
 })();
