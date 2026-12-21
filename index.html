@@ -1208,7 +1208,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   </div>
 </section>
 <section class="cierre" id="cierre" aria-label="Cierre" data-aria-es="Cierre" data-aria-en="Closing">
-  <div class="cierre__foto"><div class="cierre__mueve"><img class="cierre__abierta" src="a/cierre/abierta.webp" width="1564" height="756" alt="Melena larga con balayage rubio en ondas suaves y una corona de flores blancas, amarillas y naranjas; a la derecha, el logo de Adrian Torres Salon" data-alt-en="Long hair with soft blonde balayage waves and a crown of white, yellow and orange flowers; on the right, the Adrian Torres Salon logo" loading="lazy" decoding="async"><img class="cierre__fase" data-f="1" src="a/cierre/f1.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="2" src="a/cierre/f2.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="3" src="a/cierre/f3.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="4" src="a/cierre/f4.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="5" src="a/cierre/f5.webp" width="1564" height="756" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="cierre__resplandor" aria-hidden="true"></div></div></div>
+  <div class="cierre__foto"><div class="cierre__mueve"><img class="cierre__abierta" src="a/cierre/abierta.webp" width="2998" height="1449" alt="Melena larga con balayage rubio en ondas suaves y una corona de flores blancas, amarillas y naranjas; a la derecha, el logo de Adrian Torres Salon" data-alt-en="Long hair with soft blonde balayage waves and a crown of white, yellow and orange flowers; on the right, the Adrian Torres Salon logo" loading="lazy" decoding="async"><img class="cierre__fase" data-f="1" src="a/cierre/f1.webp" width="2998" height="1449" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="2" src="a/cierre/f2.webp" width="2998" height="1449" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="3" src="a/cierre/f3.webp" width="2998" height="1449" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="4" src="a/cierre/f4.webp" width="2998" height="1449" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="5" src="a/cierre/f5.webp" width="2998" height="1449" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="6" src="a/cierre/f6.webp" width="2998" height="1449" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="cierre__fase" data-f="7" src="a/cierre/f7.webp" width="2998" height="1449" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="cierre__resplandor" aria-hidden="true"></div></div></div>
   <div class="cierre__tira papel"><div class="disco" aria-hidden="true"><img src="a/mono.webp" alt=""></div>
     <p>Adrian Torres Salon · Coral Gables<b>The Color <em>Edit</em></b><span class="lema"><span class="l-es">La firma de la luz</span><span class="l-en" lang="en">The signature of light</span></span></p>
     <a class="boton l-es" href="https://wa.me/17865209169?text=Hola%2C%20quisiera%20una%20valoraci%C3%B3n%20para%20mi%20cabello%20y%20conocer%20la%20disponibilidad%20de%20citas." target="_blank" rel="noopener">Reserva tu cita</a><a class="boton l-en" href="https://wa.me/17865209169?text=Hi%2C%20I%27d%20like%20a%20hair%20consultation%20and%20to%20check%20appointment%20availability." target="_blank" rel="noopener">Book your appointment</a>
@@ -2075,7 +2075,7 @@ const Sonido = (() => {
 </script>
 <script>
 /* ─── CIERRE: LA CORONA FLORECE ───
-   La última foto llega con la corona en capullos y, cuando ya está bien a la vista, las flores se abren poco a poco: cinco fotos
+   La última foto llega con la corona en capullos y, cuando ya está bien a la vista, las flores se abren poco a poco: siete fotos
    de la misma toma (solo la corona, con el borde suave) se funden una en otra bajo un resplandor cálido. Al final queda la foto
    original y la luz pasa por el cabello. (A la foto se le agregó pared lisa a la izquierda para que la tarjeta no tape el cabello.) Con «reducir movimiento» se ve directamente la foto abierta. */
 (() => {
@@ -2084,7 +2084,7 @@ const Sonido = (() => {
   const abierta = () => { sec.dataset.abierto = '1'; sec.dispatchEvent(new Event('cierre-abierto')); };
   const quitar = () => { F.forEach(f => f.remove()); if (luz) luz.remove(); caja.classList.remove('espera'); abierta(); };
   if (!F.length || !base || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) { quitar(); return; }
-  const IW = 1564, IH = 756, CX = 690, CY = 250, CR = 310;   // centro y radio de la corona en la foto
+  const IW = 2998, IH = 1449, CX = 1323, CY = 479, CR = 594;   // centro y radio de la corona en la foto
   const ok = im => im.complete && im.naturalWidth > 0;
   const esperar = im => new Promise(r => { if (ok(im)) return r(true); im.addEventListener('load', () => r(true), { once: true }); im.addEventListener('error', () => r(false), { once: true }); });
   const fundir = (el, de, a, dur) => new Promise(r => { const an = el.animate([{ opacity: de }, { opacity: a }], { duration: dur, easing: 'cubic-bezier(.45, .05, .35, 1)', fill: 'forwards' });
@@ -2098,7 +2098,7 @@ const Sonido = (() => {
     const s = Math.max(W / IW, H / IH), ox = (W - IW * s) * (op[0] ?? .5), oy = (H - IH * s) * (op[1] ?? .5), r = CR * s;
     Object.assign(luz.style, { left: (ox + CX * s - r).toFixed(1) + 'px', top: (oy + CY * s - r).toFixed(1) + 'px', width: (2 * r).toFixed(1) + 'px', height: (2 * r).toFixed(1) + 'px' });
   };
-  const PASO = 1150, ENTRE = 260;
+  const PASO = 950, ENTRE = 200;
   let hecho = false;
   const florecer = async () => {
     if (hecho || !F[0].isConnected) return; hecho = true;
