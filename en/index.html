@@ -48,6 +48,21 @@
   "postalCode": "33134",
   "addressCountry": "US"
  },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 25.7470711,
+  "longitude": -80.2613425
+ },
+ "areaServed": [
+  {
+   "@type": "City",
+   "name": "Coral Gables"
+  },
+  {
+   "@type": "City",
+   "name": "Miami"
+  }
+ ],
  "hasMap": "https://www.google.com/maps/search/?api=1&query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134",
  "founder": {
   "@type": "Person",
@@ -178,7 +193,19 @@
    "opens": "09:00",
    "closes": "19:00"
   }
- ]
+ ],
+ "potentialAction": {
+  "@type": "ReserveAction",
+  "name": "Book on WhatsApp",
+  "target": {
+   "@type": "EntryPoint",
+   "urlTemplate": "https://adriantorressalon.com/en/book/",
+   "actionPlatform": [
+    "https://schema.org/DesktopWebPlatform",
+    "https://schema.org/MobileWebPlatform"
+   ]
+  }
+ }
 }
 </script>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
@@ -873,7 +900,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 <header class="barra">
   <a class="marca" href="#p0" data-ir="0" aria-label="Adrian Torres Salon · home" data-aria-es="Adrian Torres Salon · inicio" data-aria-en="Adrian Torres Salon · home"><img src="../a/mono.webp" alt="" width="34" height="34"><span>Adrian Torres<small>Salon</small></span></a>
-  <p class="contador" aria-live="polite"><b id="actual">The Color Edit</b><span id="de"> · 24 páginas</span> <i id="titulo-i">· <span id="titulo-actual">Apertura</span></i></p>
+  <p class="contador" aria-live="polite"><b id="actual">The Color Edit</b><span id="de"> · 24 pages</span> <i id="titulo-i">· <span id="titulo-actual">Opening</span></i></p>
   <nav aria-label="Catálogo · Catalog">
     <button type="button" class="sonido" id="sonido" aria-pressed="false" aria-label="Sound" data-aria-es="Sonido" data-aria-en="Sound"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sonido__txt"><span class="l-en">Sound</span></span></button>
     <button type="button" class="idioma" id="idioma" aria-label="Switch to Spanish · Español" data-aria-es="Cambiar a inglés · English" data-aria-en="Switch to Spanish · Español"><span class="l-en"><i class="alt">ES</i><i class="sep"> · </i><b>EN</b></span></button>
@@ -883,7 +910,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 </header>
 
 <svg class="hilos" id="hilos" aria-hidden="true"></svg>
-<div class="tono" aria-live="polite"><ol><li style="--c:#2B1A11"></li><li style="--c:#5A3520"></li><li style="--c:#7E5532"></li><li style="--c:#A97A4A"></li><li style="--c:#D9B98A"></li><li style="--c:#F0EBE0"></li></ol><b id="tono-nombre">Raíz</b></div>
+<div class="tono" aria-live="polite"><ol><li style="--c:#2B1A11"></li><li style="--c:#5A3520"></li><li style="--c:#7E5532"></li><li style="--c:#A97A4A"></li><li style="--c:#D9B98A"></li><li style="--c:#F0EBE0"></li></ol><b id="tono-nombre">Root</b></div>
 <ol class="hilo" aria-label="Catalog pages" data-aria-es="Páginas del catálogo" data-aria-en="Catalog pages"><li><a href="#p2" data-ir="2"><span><b class="l-en">02 · Hair as a signature</b></span></a></li><li><a href="#p3" data-ir="3"><span><b class="l-en">03 · Adrian Torres · Founder</b></span></a></li><li><a href="#p4" data-ir="4"><span><b class="l-en">04 · Our space</b></span></a></li><li><a href="#p5" data-ir="5"><span><b class="l-en">05 · Our specialties</b></span></a></li><li><a href="#p6" data-ir="6"><span><b class="l-en">06 · Talent has a face</b></span></a></li><li><a href="#p7" data-ir="7"><span><b class="l-en">07 · The team</b></span></a></li><li><a href="#p8" data-ir="8"><span><b class="l-en">08 · Marifer Soto</b></span></a></li><li><a href="#p9" data-ir="9"><span><b class="l-en">09 · Carlos Lemus</b></span></a></li><li><a href="#p10" data-ir="10"><span><b class="l-en">10 · Antony Tavarez</b></span></a></li><li><a href="#p11" data-ir="11"><span><b class="l-en">11 · Ingrid Acosta</b></span></a></li><li><a href="#p12" data-ir="12"><span><b class="l-en">12 · Client care · Paula Avendaño</b></span></a></li><li><a href="#p13" data-ir="13"><span><b class="l-en">13 · Discover the color · Index of work</b></span></a></li><li><a href="#p14" data-ir="14"><span><b class="l-en">14 · The result</b></span></a></li><li><a href="#p15" data-ir="15"><span><b class="l-en">15 · Light in motion · Balayage</b></span></a></li><li><a href="#p16" data-ir="16"><span><b class="l-en">16 · Blondes on another level</b></span></a></li><li><a href="#p17" data-ir="17"><span><b class="l-en">17 · Color is designed</b></span></a></li><li><a href="#p18" data-ir="18"><span><b class="l-en">18 · Tones with character</b></span></a></li><li><a href="#p19" data-ir="19"><span><b class="l-en">19 · The Magic Combo</b></span></a></li><li><a href="#p20" data-ir="20"><span><b class="l-en">20 · Products and treatments</b></span></a></li><li><a href="#p21" data-ir="21"><span><b class="l-en">21 · Signature finish</b></span></a></li><li><a href="#p22" data-ir="22"><span><b class="l-en">22 · Technique and care · Technical detail</b></span></a></li><li><a href="#p23" data-ir="23"><span><b class="l-en">23 · Client reviews</b></span></a></li><li><a href="#p24" data-ir="24"><span><b class="l-en">24 · Book your appointment · Contact</b></span></a></li></ol>
 
 <main id="libro">

@@ -1,7 +1,7 @@
 /* The Color Edit · Adrian Torres Salon
    Hace que la web abra como una app: el teléfono guarda lo esencial al instalarla y cada imagen la primera vez que se ve,
    así la próxima vez abre al instante y funciona aunque no haya conexión. Cada publicación cambia VERSION y borra lo guardado antes. */
-const VERSION = 'tce-202612221655';   // la pone construir.py en cada publicación
+const VERSION = 'tce-202612221830';   // la pone construir.py en cada publicación
 const BASE = ['./', 'manifest.webmanifest', 'a/mono.webp', 'a/portada6.webp', 'a/cardo-italic.woff',
   'a/poppins-300.woff', 'a/poppins-400.woff', 'a/poppins-500.woff', 'a/app/icon-192.png'];
 const MEDIO = /\.(mp4|mp3|m4a|webm)$/i;   // videos y música van directo de la red (se piden por partes)

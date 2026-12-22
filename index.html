@@ -48,6 +48,21 @@
   "postalCode": "33134",
   "addressCountry": "US"
  },
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 25.7470711,
+  "longitude": -80.2613425
+ },
+ "areaServed": [
+  {
+   "@type": "City",
+   "name": "Coral Gables"
+  },
+  {
+   "@type": "City",
+   "name": "Miami"
+  }
+ ],
  "hasMap": "https://www.google.com/maps/search/?api=1&query=335%20Almeria%20Ave%2C%20Coral%20Gables%2C%20FL%2033134",
  "founder": {
   "@type": "Person",
@@ -178,7 +193,19 @@
    "opens": "09:00",
    "closes": "19:00"
   }
- ]
+ ],
+ "potentialAction": {
+  "@type": "ReserveAction",
+  "name": "Reservar por WhatsApp",
+  "target": {
+   "@type": "EntryPoint",
+   "urlTemplate": "https://adriantorressalon.com/reservar/",
+   "actionPlatform": [
+    "https://schema.org/DesktopWebPlatform",
+    "https://schema.org/MobileWebPlatform"
+   ]
+  }
+ }
 }
 </script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
