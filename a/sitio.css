@@ -62,6 +62,10 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .enlace { font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--line); padding: .6em 0; margin-left: 1.2em; }
 .cta { margin: 3rem 0 0; padding: 1.8rem; background: var(--card); border-radius: 4px; box-shadow: 0 14px 36px -20px rgba(30, 16, 6, .5); }
 .cta h2 { margin-top: 0; }
+.dejar { margin: 2rem 0 0; }
+.dejar .enlace { margin-left: 0; }
+.no-existe { list-style: none; margin: 0 0 2rem; padding: 0; }
+.no-existe li { padding: .7em 0; border-bottom: 1px solid rgba(195, 164, 125, .35); }
 .cta__botones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 0; margin: 0; }
 .pie { background: #160f0a; color: rgba(238, 232, 223, .86); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px;
   padding: 40px max(18px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
