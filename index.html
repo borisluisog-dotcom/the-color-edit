@@ -1480,18 +1480,19 @@ const Sonido = (() => {
     ['cepillo_redondo', 13, 'flota', .85, -8], ['navaja', 14, 'flota', .82, -6, -.22], ['peine_cola', 14, 'flota', .8, 4, .23], ['peine_largo', 16, 'flota', .95, 3, -.24],
     ['cortadora', 16, 'flota', .85, -4, .2], ['tarro', 21, 'flota', .6, 0], ['peine_fino', 22, 'flota', .8, 5], ['peine_chico', 23, 'flota', .7, -4],
     ['plancha', 24, 'flota', 1.1, -4],
-    ['sello_oro', 3, 'cruza', .5, 0], ['wella_oil_s', 4, 'cruza', .52, 0], ['k18_s', 7, 'cruza', .43, 0], ['k18_shield_s', 10, 'cruza', .36, 0], ['unite_s', 15, 'cruza', .41, 0], ['olaplex_s', 20, 'cruza', .5, 0]];
+    ['sello_oro', 3, 'cruza', .5, 0], ['wella_oil_s', 4, 'cruza', .52, 0], ['k18_s', 7, 'cruza', .43, 0], ['k18_shield_s', 10, 'cruza', .36, 0], ['unite_s', 15, 'cruza', .41, 0], ['olaplex_s', 20, 'cruza', .5, 0],
+    ['olaplex7_s', 2, 'detras', 0.46, -4, 0, 'bd'], ['k18_oil_s', 3, 'detras', 0.34, 5, 0, 'ai'], ['wella_ur95_s', 4, 'detras', 0.4, -3, 0, 'bi'], ['olaplex4_s', 5, 'detras', 0.4, 4, 0, 'ad'], ['wella_enrich_s', 6, 'detras', 0.34, -5, 0, 'bd'], ['k18_peptide_s', 7, 'detras', 0.38, 3, 0, 'ai'], ['u_oil_s', 8, 'detras', 0.34, -4, 0, 'bi'], ['olaplex5_s', 9, 'detras', 0.44, 5, 0, 'ad'], ['k18_eye_s', 10, 'detras', 0.42, -3, 0, 'bd'], ['wella_fusion_s', 11, 'detras', 0.36, 4, 0, 'ai'], ['boosta_s', 12, 'detras', 0.38, -5, 0, 'bi'], ['k18_mist_s', 13, 'detras', 0.36, 3, 0, 'ad'], ['wella_ur140_s', 14, 'detras', 0.34, -4, 0, 'bd'], ['unite_cond_s', 15, 'detras', 0.4, 5, 0, 'ai'], ['olaplex9_s', 16, 'detras', 0.38, -3, 0, 'bi'], ['unite_tex_s', 20, 'detras', 0.32, 4, 0, 'ad'], ['wella_sugar_s', 21, 'detras', 0.3, -5, 0, 'bd']];   // pegatinas que flotan por detrás de las tarjetas y asoman por una esquina
   const ZG_PROD = new Set(['wella_oil_s', 'k18_s', 'k18_shield_s', 'olaplex_s', 'unite_s', 'sello_oro']);   // los productos (pegatinas) llevan unos pocos pétalos pequeños alrededor
   /* pétalos: [archivo, ancla (página; 3.5 = entre la 3 y la 4), x (fracción del ancho de pantalla), tamaño] */
   // NAVIDAD: pétalos rojos (pr1–pr8) desde la portada hasta el final; para volver a los de siempre, cambiar 'pr' por 'pt' aquí y en los pétalos de los productos
   const ZG_PET = [['pr1', 0.1, 0.96, 0.65], ['pr4', 0.5, 0.15, 0.77], ['pr7', 0.98, 0.9, 0.89], ['pr2', 1.54, 0.11, 1.01], ['pr5', 1.98, 0.84, 0.72], ['pr8', 2.5, 0.07, 0.84], ['pr3', 2.9, 0.91, 0.96], ['pr6', 3.38, 0.16, 0.67], ['pr1', 3.94, 0.85, 0.79], ['pr4', 4.38, 0.12, 0.91], ['pr7', 4.9, 0.92, 1.03], ['pr2', 5.3, 0.08, 0.74], ['pr5', 5.78, 0.86, 0.86], ['pr8', 6.34, 0.04, 0.98], ['pr3', 6.78, 0.93, 0.69], ['pr6', 7.3, 0.13, 0.81], ['pr1', 7.7, 0.87, 0.93], ['pr4', 8.18, 0.09, 1.05], ['pr7', 8.74, 0.94, 0.76], ['pr2', 9.18, 0.05, 0.88], ['pr5', 9.7, 0.88, 1.0], ['pr8', 10.1, 0.14, 0.71], ['pr3', 10.58, 0.95, 0.83], ['pr6', 11.14, 0.1, 0.95], ['pr1', 11.58, 0.89, 0.66], ['pr4', 12.1, 0.06, 0.78], ['pr7', 12.5, 0.96, 0.9], ['pr2', 12.98, 0.15, 1.02], ['pr5', 13.54, 0.9, 0.73], ['pr8', 13.98, 0.11, 0.85], ['pr3', 14.5, 0.84, 0.97], ['pr6', 14.9, 0.07, 0.68], ['pr1', 15.38, 0.91, 0.8], ['pr4', 15.94, 0.16, 0.92], ['pr7', 16.38, 0.85, 1.04], ['pr2', 16.9, 0.12, 0.75], ['pr5', 17.3, 0.92, 0.87], ['pr8', 17.78, 0.08, 0.99], ['pr3', 18.34, 0.86, 0.7], ['pr6', 18.78, 0.04, 0.82], ['pr1', 19.3, 0.93, 0.94], ['pr4', 19.7, 0.13, 0.65], ['pr7', 20.18, 0.87, 0.77], ['pr2', 20.74, 0.09, 0.89], ['pr5', 21.18, 0.94, 1.01], ['pr8', 21.7, 0.05, 0.72], ['pr3', 22.1, 0.88, 0.84], ['pr6', 22.58, 0.14, 0.96], ['pr1', 23.14, 0.95, 0.67], ['pr4', 23.58, 0.1, 0.79]];
   const ZG_PAR = {"pr1": 0.729, "pr2": 1.1692, "pr3": 0.8186, "pr4": 0.5989, "pr5": 0.7368, "pr6": 0.6088, "pr7": 0.7987, "pr8": 0.727, "pt1": 0.729, "pt2": 1.1692, "pt3": 0.8186, "pt4": 0.5989, "pt5": 0.7368, "pt6": 0.6088, "pt7": 0.7987, "pt8": 0.727};
-  const ZG_AR = {"sello_oro": 0.9951, "illumina": 1.7396, "tijeras_oro": 1.1069, "entresacar": 1.4722, "navaja": 1.0369, "cepillo_redondo": 1.3121, "cepillo_madera": 0.954, "secador_oro": 1.3255, "peine_largo": 0.6961, "peine_chico": 0.6885, "cortadora": 0.7128, "olaplex_4": 2.1618, "olaplex_5": 2.1527, "olaplex_8": 0.7351, "olaplex_7": 1.7408, "spray": 1.128, "tarro": 1.0593, "plancha": 0.8722, "rizador": 0.56, "peine_cola": 1.1656, "peine_fino": 1.1368, "pinza1": 0.8775, "pinza2": 0.8438, "wella_oil_s": 1.4975, "k18_s": 1.8256, "k18_shield_s": 2.521, "unite_s": 1.9565, "olaplex_s": 1.4876}, ZG_PAD = {"sello_oro": 0.22, "illumina": 0.2812, "tijeras_oro": 0.1875, "entresacar": 0.25, "navaja": 0.1771, "cepillo_redondo": 0.2239, "cepillo_madera": 0.1704, "secador_oro": 0.2253, "peine_largo": 0.1698, "peine_chico": 0.1704, "cortadora": 0.1696, "olaplex_4": 0.3922, "olaplex_5": 0.3892, "olaplex_8": 0.1821, "olaplex_7": 0.3385, "spray": 0.192, "tarro": 0.1802, "plancha": 0.17, "rizador": 0.17, "peine_cola": 0.1984, "peine_fino": 0.1932, "pinza1": 0.1689, "pinza2": 0.1701, "wella_oil_s": 0.2546, "k18_s": 0.3103, "k18_shield_s": 0.4286, "unite_s": 0.3326, "olaplex_s": 0.2529};
+  const ZG_AR = {"sello_oro": 0.9951, "illumina": 1.7396, "tijeras_oro": 1.1069, "entresacar": 1.4722, "navaja": 1.0369, "cepillo_redondo": 1.3121, "cepillo_madera": 0.954, "secador_oro": 1.3255, "peine_largo": 0.6961, "peine_chico": 0.6885, "cortadora": 0.7128, "olaplex_4": 2.1618, "olaplex_5": 2.1527, "olaplex_8": 0.7351, "olaplex_7": 1.7408, "spray": 1.128, "tarro": 1.0593, "plancha": 0.8722, "rizador": 0.56, "peine_cola": 1.1656, "peine_fino": 1.1368, "pinza1": 0.8775, "pinza2": 0.8438, "wella_oil_s": 1.4975, "k18_s": 1.8256, "k18_shield_s": 2.521, "unite_s": 1.9565, "olaplex_s": 1.4876, "olaplex7_s": 1.5254, "k18_oil_s": 2.381, "wella_ur95_s": 1.7442, "olaplex4_s": 1.7578, "wella_enrich_s": 2.5788, "k18_peptide_s": 2.1378, "u_oil_s": 2.4725, "olaplex5_s": 1.5411, "k18_eye_s": 1.6364, "wella_fusion_s": 2.2727, "boosta_s": 1.9912, "k18_mist_s": 2.2444, "wella_ur140_s": 2.439, "unite_cond_s": 1.711, "olaplex9_s": 1.9438, "unite_tex_s": 2.6627, "wella_sugar_s": 3.125}, ZG_PAD = {"sello_oro": 0.22, "illumina": 0.2812, "tijeras_oro": 0.1875, "entresacar": 0.25, "navaja": 0.1771, "cepillo_redondo": 0.2239, "cepillo_madera": 0.1704, "secador_oro": 0.2253, "peine_largo": 0.1698, "peine_chico": 0.1704, "cortadora": 0.1696, "olaplex_4": 0.3922, "olaplex_5": 0.3892, "olaplex_8": 0.1821, "olaplex_7": 0.3385, "spray": 0.192, "tarro": 0.1802, "plancha": 0.17, "rizador": 0.17, "peine_cola": 0.1984, "peine_fino": 0.1932, "pinza1": 0.1689, "pinza2": 0.1701, "wella_oil_s": 0.2546, "k18_s": 0.3103, "k18_shield_s": 0.4286, "unite_s": 0.3326, "olaplex_s": 0.2529, "olaplex7_s": 0.2593, "k18_oil_s": 0.4048, "wella_ur95_s": 0.2965, "olaplex4_s": 0.2988, "wella_enrich_s": 0.4384, "k18_peptide_s": 0.3634, "u_oil_s": 0.4203, "olaplex5_s": 0.262, "k18_eye_s": 0.2782, "wella_fusion_s": 0.3864, "boosta_s": 0.3385, "k18_mist_s": 0.3815, "wella_ur140_s": 0.4146, "unite_cond_s": 0.2909, "olaplex9_s": 0.3305, "unite_tex_s": 0.4527, "wella_sugar_s": 0.5312};
   const ZG_METAL = new Set(['pinza1', 'pinza2', 'tijeras_oro', 'entresacar', 'navaja', 'cepillo_redondo', 'cortadora', 'secador_oro', 'peine_largo', 'peine_fino', 'peine_chico', 'tarro', 'rizador', 'plancha', 'spray']);
   const zgAtras = document.getElementById('zg-atras'), zgFrente = document.getElementById('zg-frente');
   const zr = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const zss = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const ZG = ZG_DEF.map((d, i) => ({ n: d[0], p: d[1], modo: d[2], f: d[3], r: d[4], dy: d[5] || 0, el: null, on: false, w: 0,
+  const ZG = ZG_DEF.map((d, i) => ({ n: d[0], p: d[1], modo: d[2], f: d[3], r: d[4], dy: d[5] || 0, esq: d[6] || 'ad', el: null, on: false, w: 0,
     fr: [0, 1, 2, 3].map(k => .7 + zr(i * 7 + k) * .6), ph: [0, 1, 2, 3].map(k => zr(i * 13 + k + 50) * 6.283) }));
   ZG.forEach((o, i) => { if (ZG_PROD.has(o.n)) o.pet = [0, 1, 2, 3].map(k => ({ n: 'pr' + (1 + (i * 3 + k * 5) % 8), y0: (k - 1.5) * .25 + (zr(i * 5 + k) - .5) * .12,
     ph: zr(i * 9 + k + 400) * 6.283, v: (.22 + zr(i * 4 + k + 500) * .18) * (k % 2 ? -1 : 1), f: .72 + zr(i * 6 + k + 600) * .45, el: null, fr: false })); });
@@ -1622,9 +1623,10 @@ const Sonido = (() => {
       l.style.webkitMaskImage = l.style.maskImage = 'url(' + dir + o.n + '.webp)';
       o.luz = document.createElement('b'); l.appendChild(o.luz); el.appendChild(l);
     }
-    zgFrente.append(sh, el); o.el = el; o.sh = sh;
+    const capa = o.modo === 'detras' ? zgAtras : zgFrente;   // las pegatinas de 'detras' quedan por debajo de las páginas y las tarjetas
+    capa.append(sh, el); o.el = el; o.sh = sh;
     if (o.pet) o.pet.forEach(q => { const p = document.createElement('img'); p.className = 'zg-pp'; p.alt = ''; p.decoding = 'async';
-      p.src = (chico ? 'a/zg/m/' : 'a/zg/') + q.n + '.webp'; zgFrente.appendChild(p); q.el = p; });
+      p.src = (chico ? 'a/zg/m/' : 'a/zg/') + q.n + '.webp'; capa.appendChild(p); q.el = p; });
   }
   function zgOcultar(o) { if (o.on) { o.el.style.visibility = o.sh.style.visibility = 'hidden'; if (o.pet) o.pet.forEach(q => q.el.style.visibility = 'hidden'); o.on = false; } }
   function zgPetalo(o, y, T, A) {
@@ -1717,7 +1719,25 @@ const Sonido = (() => {
       if (Math.abs(dP) > 1.15) return zgOcultar(o);
       const pw = v.pg.r - v.pg.l, ph = v.pg.b - v.pg.t, lado = P[i0].izq ? 1 : -1, ar = ZG_AR[o.n];
       let w, cx, cy, rz, rx = 0, ry = 0, sc = 1, op, sdx, sdy, sop, ssc = 1;
-      {
+      if (o.modo === 'detras') {
+        // pegatina por detrás de la tarjeta: asoma por una esquina y, al llegar su página, sale un poco de atrás
+        const r = v.nt; if (!r) return zgOcultar(o);
+        const der = o.esq[1] === 'd', arr = o.esq[0] === 'a', hx = der ? 1 : -1, vy = arr ? -1 : 1;
+        w = (nar ? Math.min(vw * .7, 300) : base) * o.f; const h = w * ar;
+        const vis = 1 - zss(Math.abs(dP), .06, .7);   // 0: escondida detrás de la tarjeta; 1: asomada
+        if (nar) {   // teléfono: asoma en el hueco entre la tarjeta y la página de al lado
+          cx = der ? r.r - w * .62 : r.l + w * .62;
+          const hueco = arr ? (v.pg.b + r.t) / 2 : r.b + 46;
+          cy = hueco - vy * h * .32 * (1 - vis);
+        } else { cx = (der ? r.r : r.l) + hx * w * (.2 * vis - .3 * (1 - vis)); cy = (arr ? r.t : r.b) + vy * h * (.14 * vis - .22 * (1 - vis)); }
+        cx += A * Math.sin(T * .3 * o.fr[0] + o.ph[0]) * 7;
+        cy += A * Math.sin(T * .33 * o.fr[1] + o.ph[1]) * 9 + dP * vh * .06;   // detrás, se mueve un poco más lento: se siente más lejos
+        rz = o.r + A * Math.sin(T * .21 * o.fr[2] + o.ph[2]) * 4;
+        rx = A * Math.sin(T * .29 * o.fr[3] + o.ph[3]) * 3; ry = A * Math.sin(T * .24 * o.fr[0] + o.ph[2]) * 4;
+        op = 1 - zss(Math.abs(dP), .55, 1);
+        const alt = .22 + A * Math.sin(T * .33 * o.fr[1] + o.ph[1]) * .04;
+        sdx = -(16 + 44 * alt); sdy = 22 + 60 * alt; ssc = 1 + .12 * alt; sop = op * .78;
+      } else {
         const gL = lado > 0 ? v.pg.r + 36 : 24, gR = lado > 0 ? vw - 74 : v.pg.l - 36, gw = gR - gL;
         const hay = gw / 1.2 >= 120;                              // hay espacio libre al costado de la página (también en el teléfono girado)
         if (!hay && o.modo === 'flota') return zgOcultar(o);
