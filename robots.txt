@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /fuente.html
 
 Sitemap: https://adriantorressalon.com/sitemap.xml

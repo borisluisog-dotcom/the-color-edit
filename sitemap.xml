@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://adriantorressalon.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
     <image:image><image:loc>https://adriantorressalon.com/p/02.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/03.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/04.webp</image:loc></image:image>
@@ -19,12 +23,231 @@
     <image:image><image:loc>https://adriantorressalon.com/p/15.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/16.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/17.webp</image:loc></image:image>
-    <image:image><image:loc>https://adriantorressalon.com/p/18.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/19.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/20.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/21.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/22.webp</image:loc></image:image>
-    <image:image><image:loc>https://adriantorressalon.com/p/23.webp</image:loc></image:image>
     <image:image><image:loc>https://adriantorressalon.com/p/24.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/05.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/06.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/07.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/08.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/09.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/10.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/11.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/12.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/13.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/14.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/15.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/16.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/17.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/19.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/20.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/21.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/22.webp</image:loc></image:image>
+    <image:image><image:loc>https://adriantorressalon.com/p/en/24.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/servicios/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/servicios/balayage/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/balayage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/balayage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/balayage/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/services/balayage/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/balayage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/balayage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/balayage/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/servicios/airtouch/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/airtouch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/airtouch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/airtouch/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/services/airtouch/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/airtouch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/airtouch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/airtouch/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/servicios/rubios/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/rubios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/blondes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/rubios/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/services/blondes/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/rubios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/blondes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/rubios/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/servicios/correccion-de-color/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/correccion-de-color/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/color-correction/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/correccion-de-color/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/services/color-correction/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/correccion-de-color/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/color-correction/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/correccion-de-color/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/servicios/maquillaje/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/maquillaje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/makeup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/maquillaje/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/services/makeup/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/maquillaje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/makeup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/maquillaje/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/servicios/tratamientos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/tratamientos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/treatments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/tratamientos/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/services/treatments/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/servicios/tratamientos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/services/treatments/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/servicios/tratamientos/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/equipo/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/equipo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/team/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/equipo/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/team/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/equipo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/team/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/equipo/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/resenas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/resenas/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/reviews/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/resenas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/resenas/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/reservar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/reservar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/book/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/reservar/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/book/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/reservar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/book/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/reservar/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/privacidad/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/privacidad/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/terminos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/terminos/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://adriantorressalon.com/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://adriantorressalon.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adriantorressalon.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adriantorressalon.com/terminos/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>
