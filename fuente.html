@@ -395,7 +395,9 @@ main { position: relative; z-index: 1; }
 .r23__g > .firma-luz--halo { mix-blend-mode: screen; opacity: .45; }
 /* texto de cada página del catálogo en HTML: lo leen los lectores de pantalla y los buscadores; en pantalla manda la imagen */
 .transcrita { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
-.pie__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4em 1.4em; font-size: .78rem; }
+.pie__nav { justify-self: center; width: 100%; max-width: 760px; padding-top: clamp(22px, 3.5vh, 32px); position: relative; }
+.pie__nav::before { content: ""; position: absolute; left: 50%; top: 0; width: min(180px, 36vw); height: 1px; translate: -50% 0; background: linear-gradient(90deg, transparent, rgba(230, 201, 151, .7), transparent); }
+.pie__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: .55em 1.6em; font-size: .78rem; }
 .pie__nav ul.l-es, .pie__nav ul.l-en { display: flex; }
 html[lang="es"] .pie__nav ul.l-en, html[lang="en"] .pie__nav ul.l-es { display: none; }
 .pie__nav a { color: inherit; text-decoration-color: rgba(176, 141, 99, .6); text-underline-offset: .25em; }
